@@ -513,3 +513,10 @@ img { display: block; max-width: 100%; }
 
 /* Allow touch interaction on the orbital illustration without blocking vertical page scroll. */
 .orbital-visual { touch-action: pan-y; }
+
+
+/* Keep the hero action clickable above the interactive orbital artwork. */
+.hero-scroll-link { pointer-events: auto; }
+@media (min-width: 761px) {
+  .hero-copy h1 { font-size: clamp(4.5rem, 8.4vw, 8.4rem); }
+}

@@ -52,9 +52,9 @@ a{color:inherit;text-decoration:none} a:hover,summary:hover{color:var(--accent)}
 .case figcaption.caption{color:var(--text-dim);margin-top:8px}
 .pager{padding:44px 0 80px;align-items:flex-start}.pager a{max-width:47%;font-weight:600}.pager small{display:block;margin-bottom:7px}.pager a:last-child{text-align:right}
 @media(max-width:680px){.chapter{grid-template-columns:1fr;padding:25px 0}.case{width:89%}.pager{font-size:.86rem}.chapter p{font-size:1rem}}
-</style></head><body><div id="reading"></div><nav><a href="index.html">Seoyoon Lee</a><a href="index.html#work-foot">← 프로젝트 목록</a></nav>
-<main class="case"><header><small>2026 · NARASPACE</small><h1>Orbital Footprint</h1><p class="subtitle">위성 위치·자세와 지형 기반 촬영 범위 예측 및 영상 정합</p></header><div class="facts"><b>예측 영역 → 지도 정합 → 방향별 오차</b><span>Python / Java / Orekit / Rugged</span></div>
-<section class="chapter"><span class="num">OVERVIEW</span><div><h2>촬영 위치 오차 분석</h2><p>위성 상태 정보로 계산한 촬영 범위와 실제 영상의 위치 비교. 기준 지도에서 공통 지점을 찾아 계획 대비 편차를 정량화하는 도구 개발</p></div></section><figure class="lab">
+</style><style>.worknav{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0 54px}.worknav a{padding:16px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}.worknav b,.credit,.groupnum{color:var(--accent);font:500 .85rem/1.6 var(--font-mono)}.worknav strong,.worknav small{display:block;margin-top:10px;word-break:keep-all}.worknav strong{font-size:1.12rem}.worknav small{color:var(--text-dim);line-height:1.6}.worknav a:hover{border-color:var(--accent);color:var(--accent)}.workgroup{scroll-margin-top:100px;margin:50px 0}.workgroup h3.groupname{font-size:clamp(22px,3vw,36px);margin:6px 0 18px}.row-meta .credit{font-family:inherit;word-break:keep-all;white-space:normal}.evidence summary{cursor:pointer;color:var(--accent);padding:16px 0;font-size:.95rem;line-height:1.5}.evidence{margin:16px 0;border-block:1px solid var(--line)}@media(max-width:850px){.worknav{grid-template-columns:1fr 1fr;gap:12px}.worknav strong{font-size:1rem}}</style></head><body><div id="reading"></div><nav><a href="index.html">Seoyoon Lee</a><a href="index.html#work-foot">← 프로젝트 목록</a></nav>
+<main class="case"><header><small>2026 · 나라스페이스 · 위성운용팀</small><h1>Orbital Footprint</h1><p class="subtitle">위성 위치·자세와 지형 기반 촬영 범위 예측 및 영상 정합</p></header><div class="facts"><b>예측 영역 → 지도 정합 → 방향별 오차</b><span>Python / Java / Orekit / Rugged</span></div>
+<section class="chapter"><span class="num">OVERVIEW</span><div><h2>촬영 위치 오차 분석</h2><p>위성 상태 정보로 계산한 촬영 범위와 실제 영상의 위치 비교. 기준 지도에서 공통 지점을 찾아 계획 대비 편차를 정량화하는 도구 개발</p></div></section><details class="evidence"><summary>촬영 범위 시뮬레이션 열기</summary><figure class="lab">
         <div class="map">
           <svg viewBox="0 0 480 260" role="img" aria-label="가상의 지형 위에 계획 영역과 이동한 촬영 영역을 겹쳐 표시한 모식도">
             <defs>
@@ -82,7 +82,7 @@ a{color:inherit;text-decoration:none} a:hover,summary:hover{color:var(--accent)}
           <div class="result">계획 영역 포함률 <strong id="coverage"></strong><button type="button" id="align">중심 맞추기</button></div>
           <p class="note">가상 데이터 · 동일 면적의 직사각형을 평행 이동한 예시</p>
         </figcaption>
-      </figure>
+      </figure></details>
 <section class="chapter"><span class="num">01 / 06</span><div><h2>Orekit · Rugged 기반 지형 교차 계산</h2><p>HK API 담당자와 입력 데이터 형식 협의. 위성 위치와 자세를 바탕으로 센서 시선과 ASTER GDEM 지형의 교점을 계산하고 촬영 범위 시각화 담당</p></div></section>
 <section class="chapter"><span class="num">02 / 06</span><div><h2>푸시브룸 · 프레임 센서 모델링</h2><p>푸시브룸 센서는 시간순 촬영선을 연결한 띠 형태로, 프레임 카메라는 장면별 다각형으로 표현. GeoJSON 변환 후 Cesium과 2D 지도에서 비교</p></div></section>
 <section class="chapter"><span class="num">03 / 06</span><div><h2>SIFT · FLANN · BFMatcher · RANSAC</h2><p>촬영 영상과 지도에서 SIFT 특징점 추출. 촬영선을 따라 펼친 연속 영상에는 FLANN, 개별 프레임에는 BFMatcher 적용. RANSAC으로 대응점의 기하 일관성을 검증하고 축척·회전·위치 편차 확인</p></div></section>

@@ -7,8 +7,8 @@
   --text: #eceef1;
   --text-dim: #a7afba;
   --text-faint: #7b8591;
-  --accent: #ffb224;
-  --accent-ink: #1a1200;
+  --accent: #19cfc8;
+  --accent-ink: #032325;
   --scan: #74ecdf;
   --navy-bar: #0b1220;
   --font-display: Archivo, "IBM Plex Sans KR", system-ui, sans-serif;
@@ -28,8 +28,8 @@
   --text: #0e1116;
   --text-dim: #414a56;
   --text-faint: #5d6672;
-  --accent: #a85200;
-  --accent-ink: #fff8ef;
+  --accent: #007775;
+  --accent-ink: #f5ffff;
   --scan: #0d6672;
   color-scheme: light;
 }
@@ -62,7 +62,9 @@ svg { display: block; }
 
 .progress-bar {
   position: fixed; z-index: 200; inset: 0 0 auto;
-  height: 2px; background: var(--accent);
+  height: 4px;
+  background: linear-gradient(90deg, #19cfc8, #399bae 30%, #5275a0 52%, #694c91 74%, #7e2983 96%);
+  pointer-events: none;
   transform: scaleX(0); transform-origin: left;
 }
 .site-header {
@@ -89,7 +91,7 @@ svg { display: block; }
 }
 .site-nav > a::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0;
-  height: 1px; background: #ffb224; transform: scaleX(0);
+  height: 1px; background: var(--accent); transform: scaleX(0);
   transform-origin: left; transition: transform .4s var(--ease-out);
 }
 .site-nav > a:hover,.site-nav > a[aria-current] { color: #fff; }
@@ -101,7 +103,7 @@ svg { display: block; }
   color: #e9eff0; background: rgba(255,255,255,.04);
   transition: color .2s,border-color .2s,background .2s,transform .15s;
 }
-.theme-toggle:hover { color: #1a1200; background: #ffb224; border-color: #ffb224; }
+.theme-toggle:hover { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
 .theme-toggle:active { transform: scale(.94); }
 .theme-toggle svg { width: 17px; height: 17px; }
 .icon-sun { display: none; }

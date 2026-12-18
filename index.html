@@ -74,29 +74,83 @@
 
 <section class="experience section" id="experience">
       <div class="section-heading"><div><div class="section-kicker">02 / 업무 역량</div><p class="section-overline">나라스페이스 · 위성운용팀 / 딥오토.ai</p><h2>실제 업무에서<br><span class="accent">시스템을 이해하고 구현했습니다.</span></h2></div><p class="heading-note">위성 운용 현장의 반복 업무를 자동화하고, 위성의 궤도·자세·지형 정보를 결합해 촬영 영역을 계산하는 업무를 수행했습니다. 도면 AI 업무에서는 관심 영역을 정의하고 프롬프트를 설계해 구조화 정보를 추출했습니다.</p></div>
-      <div class="work-grid">
-        <article class="work-card work-feature">
-          <div class="work-index">01 · NARASPACE</div><div class="work-label">위성운용팀 · 지상 소프트웨어</div>
+      <article class="work-card work-feature sat-feature">
+          <div class="work-index">01 · 핵심 프로젝트 / 나라스페이스</div>
+          <div class="work-label">위성운용팀 · 궤도·자세 기반 지상 투영 및 촬영 검증</div>
+          <h3>Sat Footprint<br><span class="sat-subtitle">위성이 실제로 촬영한 영역을 계산하고, 영상으로 검증하다.</span></h3>
+          <p>위성의 위치·자세 텔레메트리(HK), 센서 모델, 지형 고도(DEM)를 결합해 지상 촬영 영역을 계산하고, 운용 계획과 실제 촬영 영상을 지도 위에서 비교하는 웹 도구를 구현했습니다. 단순한 궤도 시각화를 넘어 촬영 영역 산출 → 2D·3D 시각화 → 실제 영상 정합 → 촬영 위치·시각 오차 분석으로 기능을 확장했습니다.</p>
+          <div class="sat-flow" aria-label="시스템 처리 흐름">
+            <div><small>입력 데이터</small><b>HK · 센서 모델 · DEM</b><span>위치 / 자세 / 시간 / 지형</span></div><i>→</i>
+            <div><small>지상 투영</small><b>Orekit + Rugged</b><span>시선 벡터와 지표 교차</span></div><i>→</i>
+            <div><small>촬영 영역</small><b>Footprint</b><span>GeoJSON · 촬영선 · 폴리곤</span></div><i>→</i>
+            <div><small>실제 촬영 검증</small><b>영상 정합</b><span>SIFT · RANSAC · 오프셋</span></div>
+          </div>
+          <div class="sat-visual-grid">
+            <div class="sat-visual">
+              <div class="visual-head"><span>01 / DEM 기반 지상 투영</span><span>O1A · O1B · G2A</span></div>
+              <svg viewBox="0 0 620 230" role="img" aria-label="위성 궤도, 카메라 시선, DEM 지표면과 촬영 영역을 나타낸 개념도">
+                <defs><linearGradient id="orbitGrad" x1="0" x2="1"><stop offset="0" stop-color="#5a9fa5"/><stop offset="1" stop-color="#8962a5"/></linearGradient></defs>
+                <path d="M22 45 Q310 -8 590 44" fill="none" stroke="url(#orbitGrad)" stroke-width="2.4" stroke-dasharray="7 6"/>
+                <g transform="translate(300 38)"><rect x="-24" y="-12" width="48" height="24" rx="4" fill="#26252b"/><rect x="-65" y="-9" width="34" height="18" fill="#7c9eae"/><rect x="31" y="-9" width="34" height="18" fill="#7c9eae"/><path d="M-5 12 L0 23 L5 12" fill="#a16ab3"/></g>
+                <path d="M280 63 L180 175 L420 175 L320 63" fill="#9a75b5" opacity=".13" stroke="#8d62a5" stroke-width="1.8"/>
+                <path d="M20 190 L90 178 L145 185 L205 161 L265 173 L330 154 L390 170 L455 151 L520 166 L600 154 L600 218 L20 218Z" fill="#dce8df" stroke="#8ca69b" stroke-width="1.4"/>
+                <path d="M180 175 L420 175" stroke="#76539a" stroke-width="4" stroke-linecap="round"/>
+                <path d="M180 175 L180 185 M420 175 L420 185" stroke="#76539a" stroke-width="2"/>
+                <text x="300" y="202" font-size="12" fill="#5b6d62" text-anchor="middle">DEM 지표면에 투영된 촬영 영역</text>
+                <text x="300" y="18" font-size="11" fill="#6d6480" text-anchor="middle">위성 위치 · 자세 · 센서 시선(LOS)</text>
+              </svg>
+              <p>HK 위치·자세와 센서 시선(LOS)을 지구 좌표계로 변환하고, Rugged를 통해 DEM 지표면과 교차시켜 촬영 영역의 위·경도를 계산했습니다.</p>
+            </div>
+            <div class="sat-visual">
+              <div class="visual-head"><span>02 / 촬영 계획 vs 실제</span><span>CAPTURE COMPARE</span></div>
+              <svg viewBox="0 0 620 230" role="img" aria-label="계획된 촬영 footprint와 영상 정합 결과를 지도 위에서 비교하는 개념도">
+                <rect x="28" y="18" width="564" height="190" rx="8" fill="#eef1ec"/>
+                <path d="M35 70 L585 70 M35 125 L585 125 M35 180 L585 180 M120 20 L120 205 M250 20 L250 205 M380 20 L380 205 M510 20 L510 205" stroke="#d4ddd5" stroke-width="1"/>
+                <path d="M105 48 L450 48 L468 100 L123 100Z" fill="#d69a43" fill-opacity=".23" stroke="#c28b38" stroke-width="2.5"/>
+                <path d="M145 92 L490 92 L505 145 L160 145Z" fill="#4c9a83" fill-opacity=".22" stroke="#398c75" stroke-width="2.5"/>
+                <path d="M290 74 L290 117" stroke="#34323a" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <path d="M285 112 L290 119 L295 112" fill="none" stroke="#34323a" stroke-width="1.5"/>
+                <text x="300" y="38" font-size="11" fill="#9a6b23" text-anchor="middle">계획 Footprint / HK 예측</text>
+                <text x="330" y="164" font-size="11" fill="#28745f" text-anchor="middle">영상 정합 결과 / 실제 촬영</text>
+                <rect x="42" y="188" width="10" height="10" fill="#d69a43"/><text x="58" y="197" font-size="10" fill="#555">계획</text>
+                <rect x="112" y="188" width="10" height="10" fill="#4c9a83"/><text x="128" y="197" font-size="10" fill="#555">정합 결과</text>
+              </svg>
+              <p>계획 촬영 구간과 실제 영상의 위치를 동일 지도에서 비교하고, 두 영역의 차이를 진행 방향(Along-track)과 횡방향(Cross-track) 오차로 나눠 해석했습니다.</p>
+            </div>
+          </div>
+          <div class="sat-detail-grid">
+            <div><span class="detail-no">A / FOOTPRINT ENGINE</span><h4>궤도·자세·지형을 반영한 지상 투영</h4><ul><li>O1A·O1B 푸시브룸 센서의 연속 촬영선(Strip), G2A 프레임 카메라의 사각형(Stamp) 모델 구분</li><li>HK 정제 및 시각·좌표·쿼터니언 규약 적용</li><li>ASTER GDEM(ASTGTMV003) 타일 확보·캐시</li><li>Orekit 궤도·자세 계산과 Rugged DEM 광선-지표 교차</li><li>GeoJSON 촬영 영역과 3D Cesium / 2D MapLibre 지도 시각화</li></ul></div>
+            <div><span class="detail-no">B / IMAGE REGISTRATION</span><h4>실제 촬영 영상과 지도 정합</h4><ul><li>16비트 TIF → 8비트 변환, 축소, 줄무늬 제거, 0.5~99.5% 대비 스트레칭</li><li>HK 촬영선 기반 영상의 지도 격자 투영</li><li>SIFT 특징점 추출 → FLANN 최근접 매칭 → 거리비 검사</li><li>RANSAC 기반 유사변환 추정 및 인라이어·축척·회전·표적 거리 검증</li><li>Along / Cross 오프셋과 지상 속도 기반 시각 오프셋 계산</li></ul></div>
+          </div>
+          <div class="sat-band">
+            <div><small>O1A · O1B</small><strong>푸시브룸 영상</strong><span>스트립 전체를 지도 격자에 투영한 뒤 SIFT 정합</span></div>
+            <div><small>G2A</small><strong>프레임 영상</strong><span>프레임별 지도 정합 결과를 활용한 촬영 위치 비교</span></div>
+            <div><small>공통 검증</small><strong>정합 품질 판정</strong><span>인라이어 수, 공간 분포, 위치·회전·축척 조건</span></div>
+          </div>
+          <div class="sat-metrics">
+            <div><small>O1A 정합</small><strong>8 / 15</strong><span>시도 건수 대비 성공</span><em>성공률 53%</em></div>
+            <div><small>O1B 정합</small><strong>29 / 43</strong><span>시도 건수 대비 성공</span><em>성공률 67%</em></div>
+            <div><small>정합 핵심 지표</small><strong>12+</strong><span>최소 인라이어 기준</span><em>기하 검증 통과</em></div>
+            <div><small>정합 후 분석</small><strong>Along / Cross</strong><span>위치 오차 성분 분리</span><em>시간 오프셋 환산</em></div>
+          </div>
+          <div class="sat-insight"><b>기술적 판단과 한계 분석</b><p>영상 전체를 촬영선의 첫 구간 변환으로 지도에 투영했을 때, 구간별 변환을 적용한 방식보다 인라이어가 더 많이 확보되는 사례를 확인했습니다. 반면 구름·저대비·단조로운 지표에서는 특징점 부족으로 정합이 실패할 수 있고, 산악 지역에서는 DEM을 반영하지 않은 지도 정합의 한계가 나타날 수 있음을 정리했습니다.</p></div>
+          <div class="chips"><span>Python</span><span>OpenCV</span><span>SIFT</span><span>FLANN</span><span>RANSAC</span><span>Orekit</span><span>Rugged</span><span>ASTER GDEM</span><span>GeoJSON</span><span>Cesium</span><span>MapLibre</span></div>
+          <div class="project-note">성과 수치는 2026년 9~11월 정합 시도 기록 기준입니다. O1A 15건 중 8건, O1B 43건 중 29건 성공. G2A 프레임 정합은 별도 geolocator 서비스와 연동되는 구조이므로, 직접 구현한 O1A/O1B 정합 로직과 외부 서비스 연동 범위를 구분해 설명합니다. 본 프로젝트의 지형 투영은 정사보정이 아닌 DEM 기반 광선-지표 교차 계산이며, 촬영 비교 정합은 지도 기반 평면 지오레퍼런싱입니다.</div>
+        </article>
+        <article class="work-card">
+          <div class="work-index">02 · NARASPACE</div><div class="work-label">위성운용팀 · 지상 소프트웨어</div>
           <h3>위성 운용 및 데이터 처리</h3>
           <p>위성 패스 전·중·후의 관제 절차를 수행하고, 미션 스케줄과 지상국 안테나 예약, 세션 데이터 처리 과정을 경험했습니다.</p>
           <div class="work-steps"><div><b>패스 전</b><span>당일 패스 일정 및 안테나 예약 확인<br>예정 임무 확인과 업로드 준비</span></div><div><b>패스 중</b><span>AOS~LOS 링크 상태·텔레메트리 모니터링<br>미션 업로드 및 이상 징후 보고</span></div><div><b>패스 후</b><span>수신 결과 기록 및 세션 데이터 처리<br>FarEarth 업로드, EM·HK 데이터 관리</span></div></div>
           <div class="chips"><span>MPS</span><span>지상국 예약</span><span>TC/TM</span><span>CCSDS SPP</span><span>CRC16</span></div>
         </article>
         <article class="work-card">
-          <div class="work-index">02 · 자동화 개발</div><div class="work-label">단독 개발 · 업무 효율 개선</div>
+          <div class="work-index">03 · 자동화 개발</div><div class="work-label">단독 개발 · 업무 효율 개선</div>
           <h3>E3T Detector</h3>
           <p>매주 반복되던 탑재체 데이터 확인 작업을 자동화하는 도구를 개발했습니다.</p>
           <ol><li>PL0 / PL1 ZIP 파일 자동 인식</li><li>달력에서 시험 기간 설정</li><li>시험 중단 구간 및 ID 범위 탐지</li><li>로그 확인 후 결과를 복사해 스프레드시트에 반영</li></ol>
           <div class="work-result"><strong>10분 → 30초</strong><span>기존 수작업 절차의 자동화 목표 시간</span></div>
           <div class="chips"><span>Python</span><span>ZIP 처리</span><span>데이터 파싱</span><span>업무 자동화</span></div>
-        </article>
-        <article class="work-card">
-          <div class="work-index">03 · 공간 계산 파이프라인</div><div class="work-label">협업 개발 · 담당 기능 구현</div>
-          <h3>Orbital Footprint 시각화</h3>
-          <p>위성의 궤도·자세 정보와 실제 지형 고도를 반영해 촬영 영역을 계산하고 지도에 표시하는 기능을 구현했습니다.</p>
-          <ol><li>ASTGTMV003 DEM 타일과 Orekit/Rugged 연동</li><li>요청 좌표 인근 DEM 타일을 필요한 범위만 확보·병합하는 방식 설계</li><li>AOI·미션 데이터 서버 연동 및 임무 선택 시 촬영 영역 갱신</li><li>실시간 공간 스트리밍, 촬영 영역 폴리곤 지도 시각화</li><li>촬영 영역 GeoJSON 추출</li></ol>
-          <div class="chips"><span>DEM</span><span>Orekit</span><span>Rugged</span><span>Ray–Terrain Intersection</span><span>GeoJSON</span></div>
-          <div class="project-note">HK API는 협업자가 개발했으며, 본인은 API를 파이프라인에 연동하고 footprint 계산·시각화 기능을 담당했습니다.</div>
         </article>
         <article class="work-card">
           <div class="work-index">04 · DEEPAUTO.AI</div><div class="work-label">Agent AI Engineer 인턴</div>
@@ -107,7 +161,7 @@
           <div class="project-note">프로젝트 산출물은 현재 보유하고 있지 않아, 기억과 확인 가능한 업무 범위만 기술했습니다. 모델 성능이나 최종 납품 결과는 기재하지 않았습니다.</div>
         </article>
       </div>
-      <div class="work-footnote">위성 운용·데이터 처리 경험은 위성 시스템의 실제 운용 맥락을 이해하는 기반이며, 공간 계산 파이프라인은 궤도·자세·DEM·좌표계·공간 시각화를 연결한 직접 구현 경험입니다.</div></section>
+      <div class="work-footnote">위성 운용·데이터 처리 경험은 위성 시스템의 실제 운용 맥락을 이해하는 기반이며, Sat Footprint는 궤도·자세·지형·위성영상 정합·공간 시각화를 연결한 핵심 구현 사례입니다.</div></section>
 
 <section class="learning section" id="study">
       <div class="section-kicker">03 / STUDY</div>

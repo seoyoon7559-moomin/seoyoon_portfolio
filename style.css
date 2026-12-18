@@ -764,3 +764,31 @@ nav .nav-contact{margin-left:2px}
 :root[data-theme="day"] #footprintScan{opacity:.82}
 :root[data-theme="day"] .scan-sweep rect:first-child{fill:#467f70}
 @media(prefers-reduced-motion:reduce){.scan-sweep,.tile-flash{animation:none}}
+
+/* Four primary project domains */
+.project-categories{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:34px 0 22px}
+.project-category{position:relative;min-height:138px;padding:18px 17px 17px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:9px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border:1px solid var(--line);border-radius:14px;color:var(--text);cursor:pointer;transition:transform .25s,border-color .25s,background .25s}
+.project-category:hover{transform:translateY(-3px);border-color:var(--accent)}
+.project-category.active{background:linear-gradient(145deg,rgba(155,194,174,.16),rgba(255,255,255,.035));border-color:var(--accent);box-shadow:inset 0 0 0 1px rgba(155,194,174,.12)}
+.category-no{font:9px 'DM Mono',monospace;letter-spacing:.09em;color:var(--accent)}
+.project-category strong{font-size:14px;line-height:1.45;font-weight:650}
+.project-category small{font-size:10px;line-height:1.5;color:var(--text-faint)}
+.project-category i{position:absolute;right:14px;top:14px;font-style:normal;color:var(--accent);font-size:15px}
+.project-card.hidden{display:none}
+.sat-project-art{position:relative;min-height:290px;overflow:hidden;background:radial-gradient(ellipse at 65% 70%,#315b58 0%,#1b3339 35%,#111a22 76%);display:flex;align-items:center;justify-content:center}
+.sat-mini-orbit{position:absolute;inset:0;overflow:hidden}
+.mini-earth{position:absolute;width:245px;height:245px;border-radius:50%;right:8%;bottom:-115px;background:radial-gradient(circle at 35% 25%,#8eaa8d 0 5%,#416f6b 28%,#183646 70%,#0c1824 100%);box-shadow:inset -28px -15px 35px rgba(0,0,0,.5),0 0 40px rgba(91,191,172,.13);border:1px solid rgba(171,222,205,.4)}
+.mini-earth:after{content:"";position:absolute;inset:0;border-radius:50%;background-image:radial-gradient(rgba(220,246,222,.55) .8px,transparent 1px);background-size:6px 6px;opacity:.28}
+.mini-satellite{position:absolute;top:22%;left:29%;z-index:3;color:#d6e9d9;font-size:24px;text-shadow:0 0 15px #a2ead6}
+.mini-fov{position:absolute;z-index:2;left:31%;top:29%;width:44%;height:45%;background:linear-gradient(180deg,rgba(163,231,211,.02),rgba(163,231,211,.18));clip-path:polygon(0 0,100% 0,78% 100%,22% 100%);border-left:1px solid rgba(172,240,218,.65);border-right:1px solid rgba(172,240,218,.65)}
+.mini-footprint{position:absolute;z-index:4;right:23%;bottom:22%;width:105px;height:24px;border:1px solid #b3e9d4;border-radius:50%;background-image:radial-gradient(#d7f7e9 .8px,transparent 1px);background-size:6px 6px;background-color:rgba(130,208,183,.24);box-shadow:0 0 18px rgba(142,234,203,.3);transform:rotate(-8deg)}
+.sat-project-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,15,20,.12),transparent 55%,rgba(10,15,20,.1));pointer-events:none}
+.project-detail-link{display:inline-flex;align-items:center;gap:18px;margin-top:18px;padding:11px 15px;border:1px solid var(--line-strong);border-radius:30px;color:var(--text);font-size:11px;text-decoration:none;transition:border-color .2s,background .2s}
+.project-detail-link:hover{border-color:var(--accent);background:rgba(155,194,174,.1)}
+.project-detail-link b{color:var(--accent);font-size:15px}
+:root[data-theme="day"] .project-category{background:linear-gradient(145deg,#f5f4ee,#eaece3);border-color:#d0d3c9;color:#27342c}
+:root[data-theme="day"] .project-category.active{background:linear-gradient(145deg,#e0e9df,#f4f3ed);border-color:#9aab96}
+:root[data-theme="day"] .sat-project-art{background:radial-gradient(ellipse at 65% 70%,#b7d0c1 0%,#dce7dc 38%,#e9ece3 78%)}
+:root[data-theme="day"] .mini-earth{border-color:#8da99b}
+@media(max-width:1050px){.project-categories{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.project-categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.project-category{min-height:125px;padding:15px 12px}.project-category strong{font-size:12px}.project-category small{font-size:9px}.sat-project-art{min-height:230px}}

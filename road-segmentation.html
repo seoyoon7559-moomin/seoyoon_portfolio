@@ -1,0 +1,64 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>경량 도로 분할과 BEV 변환 · Seoyoon Lee</title>
+<script>
+    (() => {
+      let theme = "night";
+      try {
+        theme = localStorage.getItem("seoyoon-portfolio-theme") ||
+          (localStorage.getItem("seoyoon-theme") === "light" ? "day" : "night");
+      } catch (error) {}
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.lab{margin:2rem 0;display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:clamp(20px,4vw,70px);word-break:keep-all}
+.map{background:#0c151e;color:white;text-align:center;font:13px var(--font-body);padding-bottom:16px;overflow:hidden;border-radius:10px}
+.map svg{display:block;width:100%}.map b{color:#19cfc8}
+.lab small,dialog h3{color:var(--accent);font:500 .8rem var(--font-mono)}
+.lab h3{font-size:clamp(20px,2vw,28px);margin:8px 0}
+.lab p{color:var(--text-dim);font-size:.93rem;line-height:1.65}
+.lab label{display:block;margin-top:15px;font-size:.88rem}
+.lab output{float:right;font-family:var(--font-mono)}
+.lab input{display:block;width:100%;accent-color:var(--accent);cursor:pointer;margin:6px 0}
+.result{display:flex;align-items:center;gap:10px;font-size:.9rem;margin:18px 0 10px}
+.result strong{color:var(--accent);font:500 1.3rem var(--font-mono)}
+.result button{margin-left:auto;background:none;color:var(--text);border:1px solid var(--line-strong);border-radius:24px;cursor:pointer;padding:6px 12px}
+.result button:hover{border-color:var(--accent)}
+.lab .note{font-size:.78rem}
+dialog h3{margin:1.4rem 0 .4rem;font-family:var(--font-body);font-size:.95rem}
+dialog article p{margin:0 0 10px}
+@media(max-width:850px){.lab{grid-template-columns:1fr}.result{gap:6px}.result button{padding:6px 9px}}
+
+body{word-break:keep-all;overflow-wrap:anywhere}
+#reading{position:fixed;z-index:5;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#19cfc8,#5275a0,#7e2983);transform-origin:left;transform:scaleX(0)}
+nav,.case{width:min(90%,990px);margin:auto}
+nav,.pager{display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav{padding:24px 0;border-bottom:1px solid var(--line);font:600 1rem var(--font-display)}
+nav a:last-child{font:500 .87rem var(--font-body)}
+a{color:inherit;text-decoration:none} a:hover,summary:hover{color:var(--accent)}
+.case header{padding:clamp(42px,7vw,86px) 0 32px}
+.case small,.num,.case figcaption.caption{font:500 .8rem/1.6 var(--font-mono);color:var(--accent)}
+.case h1{font:800 clamp(2rem,5.7vw,4.65rem)/1.15 var(--font-display);letter-spacing:-.05em;max-width:20ch;margin:18px 0}
+.case .subtitle{font-size:clamp(1rem,2vw,1.25rem);line-height:1.65;color:var(--text-dim)}
+.case .facts{display:flex;gap:12px 36px;justify-content:space-between;flex-wrap:wrap;border-block:1px solid var(--line);padding:18px 0;font-size:.95rem}
+.facts b{color:var(--accent)}
+.chapter{display:grid;grid-template-columns:25% 1fr;gap:12px;padding:34px 0;border-bottom:1px solid var(--line)}
+.chapter h2{font:600 clamp(1.25rem,2.5vw,1.72rem)/1.4 var(--font-body);letter-spacing:-.03em;margin-bottom:12px}
+.chapter p{line-height:1.95;color:var(--text-dim);font-size:1.05rem}
+.chapter figure{margin:26px 0 0}
+.chapter img{display:block;max-width:100%;max-height:490px;margin:auto}
+.art{display:grid;place-items:center;padding:12px;background:white;border-radius:6px}
+.case figcaption.caption{color:var(--text-dim);margin-top:8px}
+.pager{padding:44px 0 80px;align-items:flex-start}.pager a{max-width:47%;font-weight:600}.pager small{display:block;margin-bottom:7px}.pager a:last-child{text-align:right}
+@media(max-width:680px){.chapter{grid-template-columns:1fr;padding:25px 0}.case{width:89%}.pager{font-size:.86rem}.chapter p{font-size:1rem}}
+</style></head><body><div id="reading"></div><nav><a href="index.html">Seoyoon Lee</a><a href="index.html#work-edge">← 프로젝트 목록</a></nav>
+<main class="case"><header><small>2024 · MindForge</small><h1>경량 도로 분할과 BEV 변환</h1><p class="subtitle">경량 도로 분할과 단안 카메라 기반 BEV 변환 연구 지원</p></header><div class="facts"><b>주행 영역 mIoU +2.1%p · 차선 IoU +3.18%p</b><span>BDD100K · TwinLiteNet · BEV</span></div>
+<section class="chapter"><span class="num">OVERVIEW</span><div><h2>카메라 한 대로 주행 가능한 공간을 어떻게 표현할까?</h2><p>영상에서 도로를 구분하는 문제와 차량을 기준으로 도로가 어디에 놓이는지 추정하는 문제를 나눴습니다. 경량 분할 모델과 카메라 기하를 결합한 연구입니다.</p></div></section>
+<section class="chapter"><span class="num">01 / 04</span><div><h2>연구 질문</h2><p>연산 자원이 제한된 장치에서 주행 영역과 차선을 구분하고, 각 픽셀이 차량에서 얼마나 떨어져 있는지 추정할 수 있을까?</p></div></section>
+<section class="chapter"><span class="num">02 / 04</span><div><h2>담당 범위</h2><p>BDD100K 데이터 전처리, 학습 환경 구성, 구성 요소별 비교 실험과 결과 시각화를 지원했습니다. 단일 영상의 기하 관계를 이용해 분할 결과를 위에서 본 모습(BEV)으로 변환하는 과정을 검토했습니다.</p></div></section>
+<section class="chapter"><span class="num">03 / 04</span><div><h2>연구팀 실험 결과</h2><p>프로젝트 비교표에서 YOLOP 대비 TwinLiteNet의 주행 영역 mIoU는 89.2%에서 91.3%로, 차선 IoU는 27.9%에서 31.08%로 높아졌습니다. 얇은 차선과 넓은 도로의 성능을 따로 살펴봤습니다.</p></div></section>
+<section class="chapter"><span class="num">04 / 04</span><div><h2>좌표 변환의 한계</h2><p>원근 영상에서 멀리 있는 차선은 적은 픽셀로 표현됩니다. 이 영역의 경계 오차는 위에서 내려다본 좌표계로 투영할 때 커질 수 있습니다. 분할 지표와 위치 오차를 구분해 해석해야 하는 이유입니다.</p></div></section>
+<footer class="pager"><a href="dongdaemun-commerce.html"><small>← PREVIOUS</small>동대문구 보행 흐름 및 상권 공간 분석</a><a href="autonomous-robot.html"><small>NEXT →</small>ROS2 기반 자율주행 로봇</a></footer></main><script>function progress(){document.querySelector('#reading').style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))+')'}
+addEventListener('scroll',progress,{passive:true});progress()
+</script></body></html>

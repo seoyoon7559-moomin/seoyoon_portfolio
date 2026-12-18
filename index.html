@@ -15,7 +15,7 @@
 <body>
   <div class="progress" id="progress"></div>
   <header class="topbar">
-    <a class="brand" href="#home" aria-label="Seoyoon Lee home"><span class="brand-mark">SL.</span><span>Seoyoon Lee<span class="brand-sub">NARASPACE · SATELLITE OPERATIONS</span></span></a>
+    <a class="brand" href="#home" aria-label="Seoyoon Lee home"><span class="brand-mark">SL.</span><span>이서윤<span class="brand-sub">SEOYOON LEE · NARASPACE</span></span></a>
     <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span></button>
     <nav id="nav">
       <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#study">Study</a><a href="#capabilities">Skills</a><a href="#story">About</a>
@@ -30,7 +30,7 @@
     <div class="hero-grid-overlay"></div><div class="hero-stars"></div>
     <svg class="orbital-scene" id="orbitalScene" viewBox="0 0 900 700" role="presentation">
       <defs>
-        <radialGradient id="planetFill" cx="38%" cy="34%"><stop offset="0" stop-color="#477b79"/><stop offset=".42" stop-color="#244b58"/><stop offset=".78" stop-color="#142b3d"/><stop offset="1" stop-color="#08121e"/></radialGradient>
+        <radialGradient id="planetFill" cx="34%" cy="28%"><stop offset="0" stop-color="#77918a"/><stop offset=".22" stop-color="#496e70"/><stop offset=".52" stop-color="#234653"/><stop offset=".82" stop-color="#102637"/><stop offset="1" stop-color="#07111e"/></radialGradient><linearGradient id="satBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0eee2"/><stop offset=".48" stop-color="#9daea8"/><stop offset="1" stop-color="#53666b"/></linearGradient><linearGradient id="solarPanel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#285c70"/><stop offset=".5" stop-color="#397f91"/><stop offset="1" stop-color="#173e54"/></linearGradient><pattern id="earthTexture" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".65" fill="#d2e5d8" opacity=".22"/><circle cx="9" cy="8" r=".5" fill="#b5d4c9" opacity=".16"/></pattern>
         <linearGradient id="fovFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9be7d7" stop-opacity=".02"/><stop offset="1" stop-color="#9be7d7" stop-opacity=".28"/></linearGradient>
         <clipPath id="planetClip"><circle cx="610" cy="435" r="245"/></clipPath>
         <clipPath id="footprintClip"><ellipse id="footprintClipShape" cx="585" cy="335" rx="82" ry="17"/></clipPath>
@@ -63,11 +63,11 @@
         </g>
       </g>
       <g id="satelliteModel" transform="translate(350 170) rotate(-12)">
-        <path d="M-17-11H17V11H-17Z" fill="#d4d9d5" stroke="#f1f4ec" stroke-width="1"/>
-        <path d="M-17-7H-57V7H-17M17-7H57V7H17" fill="#477f8c" stroke="#9cd4cf" stroke-width="1"/>
+        <path d="M-17-11H17V11H-17Z" fill="url(#satBody)" stroke="#d8e4df" stroke-width="1"/><path d="M-12-7H12V7H-12Z" fill="#344a50" stroke="#93aaa5" stroke-width=".7"/><path d="M-9-4H9M-9 0H9M-9 4H9M-4-6V6M4-6V6" stroke="#a7c3bc" stroke-opacity=".35" stroke-width=".55"/>
+        <path d="M-17-7H-57V7H-17M17-7H57V7H17" fill="url(#solarPanel)" stroke="#9cd4cf" stroke-width="1"/><path d="M-49-7V7M-39-7V7M-29-7V7M29-7V7M39-7V7M49-7V7M-57 0H-17M17 0H57" stroke="#b8e6df" stroke-opacity=".55" stroke-width=".65"/>
         <path d="M-51-4H-23M23-4H51" stroke="#b8e6df" stroke-opacity=".6"/>
         <path d="M0 11V23M-7 23H7" stroke="#d8bd8c" stroke-width="2"/>
-        <circle r="3" fill="#f3d9a5"/>
+        <circle r="3" fill="#f3d9a5"/><path d="M0-11V-19M-4-19H4" stroke="#d9e4dc" stroke-width="1"/><circle cx="0" cy="-20" r="2" fill="#d8c49b"/>
       </g>
       <circle cx="350" cy="170" r="20" fill="none" stroke="#a4e8dc" stroke-opacity=".45"/>
       <circle cx="350" cy="170" r="3" fill="#b5f0df"/>
@@ -79,20 +79,20 @@
     <div class="hero-crosshair"></div>
   </div>
   <div class="hero-content">
-    <p class="hero-index">PORTFOLIO <span>2026</span> <i></i> SEOYOON LEE</p>
-    <p class="hero-eyebrow"><span class="pulse"></span> SATELLITE · COMPUTER VISION · GEO AI</p>
-    <h1 class="hero-name">Seoyoon<br><em>Lee.</em></h1>
-    <p class="hero-korean-name">이서윤 <span>SEOYOON LEE</span></p>
-    <p class="hero-lede">위성 운용의 현장 경험을 바탕으로<br>위성영상과 공간정보를 분석하고, AI로 연결합니다.</p>
-    <div class="hero-role-line"><span>나라스페이스</span><b>위성운용팀</b><i></i><span>서울시립대학교</span><b>기계정보공학</b></div>
+    <p class="hero-index">PORTFOLIO <span>2026</span> <i></i> GEO AI & SATELLITE VISION</p>
+    <p class="hero-eyebrow"><span class="pulse"></span> SATELLITE OPERATIONS · GEO AI</p>
+    <h1 class="hero-name">이서윤</h1>
+    <p class="hero-korean-name">Seoyoon Lee</p>
+    <p class="hero-lede">위성영상과 공간정보를 이해하고,<br>컴퓨터 비전과 딥러닝으로 분석합니다.</p>
+    <div class="hero-role-line"><span>나라스페이스</span><b>위성운용팀</b><i></i><span>기계정보공학</span></div>
     <div class="hero-focus">
-      <div><small>01 / AI & COMPUTER VISION</small><b>Deep Learning · Detection · Segmentation</b></div>
-      <div><small>02 / SATELLITE IMAGE</small><b>Remote Sensing · Image Processing</b></div>
-      <div><small>03 / GEO-SPATIAL</small><b>GIS · Spatial Analysis · Visualization</b></div>
+      <div><small>AI · COMPUTER VISION</small><b>딥러닝 · 객체 탐지 · 영상 분할</b></div>
+      <div><small>REMOTE SENSING</small><b>위성영상 처리 · 초해상화 이해</b></div>
+      <div><small>GEO-SPATIAL</small><b>GIS · 공간 분석 · 지도 시각화</b></div>
     </div>
-    <div class="hero-links"><a class="hero-primary glass-cta" href="#experience">Explore Portfolio <span>↘</span></a><a href="mailto:seoyoon7559@gmail.com">Email ↗</a><a href="https://github.com/seoyoon7559-moomin" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+    <div class="hero-links"><a class="hero-primary glass-cta" href="#projects">프로젝트 보기 <span>↘</span></a><a href="mailto:seoyoon7559@gmail.com">이메일 ↗</a><a href="https://github.com/seoyoon7559-moomin" target="_blank" rel="noreferrer">GitHub ↗</a></div>
   </div>
-  <div class="hero-footer"><span>이서윤 · 나라스페이스 위성운용팀</span><span>FROM SATELLITE OPERATIONS TO GEO AI</span><span class="scroll-cue"><i></i> SCROLL TO EXPLORE</span></div>
+  <div class="hero-footer"><span>이서윤 · Seoyoon Lee</span><span>위성 운용에서 Geo AI로</span><span class="scroll-cue"><i></i> SCROLL</span></div>
 </section>
 
 <section class="experience section" id="experience">

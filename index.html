@@ -141,7 +141,7 @@ dialog:has(.viewer){width:min(92vw,840px);max-height:90svh;padding:clamp(16px,3v
 dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1px solid var(--line)}
 @media(max-width:760px){.proof-grid{grid-template-columns:1fr;gap:32px}.plate{max-height:250px}.hero-skills{letter-spacing:0;font-size:clamp(.56rem,2.65vw,.78rem)}.site-nav{gap:2vw}.site-nav>a{font-size:clamp(10px,2.8vw,13px)}.paper img{height:32svh}}
 .study-text a{display:inline-block;font-size:.9rem;text-decoration:none}.proof,.row-inner{display:block;color:inherit;text-decoration:none}a.row-inner{display:grid}.row:target{scroll-margin-top:90px}.row-inner:hover .row-title-text{color:var(--accent)}.proof:focus-visible,.row-inner:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-</style><style>.worknav{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0 54px}.worknav a{padding:16px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}.worknav b,.credit,.groupnum{color:var(--accent);font:500 .85rem/1.6 var(--font-mono)}.worknav strong,.worknav small{display:block;margin-top:10px;word-break:keep-all}.worknav strong{font-size:1.12rem}.worknav small{color:var(--text-dim);line-height:1.6}.worknav a:hover{border-color:var(--accent);color:var(--accent)}.workgroup{scroll-margin-top:100px;margin:50px 0}.workgroup h3.groupname{font-size:clamp(22px,3vw,36px);margin:6px 0 18px}.row-meta .credit{font-family:inherit;word-break:keep-all;white-space:normal}.evidence summary{cursor:pointer;color:var(--accent);padding:16px 0;font-size:.95rem;line-height:1.5}.evidence{margin:16px 0;border-block:1px solid var(--line)}@media(max-width:850px){.worknav{grid-template-columns:1fr 1fr;gap:12px}.worknav strong{font-size:1rem}}</style></head>
+</style><style>.worknav{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0 54px}.worknav a{padding:16px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}.worknav b,.credit,.groupnum{color:var(--accent);font:500 .85rem/1.6 var(--font-mono)}.worknav strong,.worknav small{display:block;margin-top:10px;word-break:keep-all}.worknav strong{font-size:1.12rem}.worknav small{color:var(--text-dim);line-height:1.6}.worknav a:hover{border-color:var(--accent);color:var(--accent)}.workgroup{scroll-margin-top:100px;margin:50px 0}.workgroup h3.groupname{font-size:clamp(22px,3vw,36px);margin:6px 0 18px}.row-meta .credit{font-family:inherit;word-break:keep-all;white-space:normal}.evidence summary{cursor:pointer;color:var(--accent);padding:16px 0;font-size:.95rem;line-height:1.5}.evidence{margin:16px 0;border-block:1px solid var(--line)}@media(max-width:850px){.worknav{grid-template-columns:1fr 1fr;gap:12px}.worknav strong{font-size:1rem}}</style><style>.worknav strong{overflow-wrap:anywhere}.hero-skills{line-height:1.8;text-wrap:balance;white-space:normal}.workgroup .groupname{overflow-wrap:anywhere}@media(max-width:420px){.worknav strong{font-size:clamp(.78rem,3.8vw,1rem)}}</style></head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <div class="progress-bar" id="scrollProgress" aria-hidden="true"></div>
@@ -152,7 +152,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
         <span class="title-full">Seoyoon Lee</span><span class="title-short" aria-hidden="true">SL</span>
       </a>
       <nav class="site-nav" id="siteNav" aria-label="Main navigation">
-        <a href="#engineering">GeoAI</a>
+        <a href="#engineering">Work</a>
                 <a href="#projects">Analysis</a>
         <a href="#study">Study</a>
         <a href="#experience">Experience</a>
@@ -278,7 +278,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
       <div class="hero-inner">
         
         <h1 class="hero-name"><span class="hero-name-line">Seoyoon</span> <span class="hero-name-line">Lee</span></h1>
-        <p class="hero-lede">위성 운용 · 촬영 범위 예측 · 영상 정합<br>위성영상 기반 변화 탐지와 공간 분석</p><div class="hero-skills">Satellite Operations　/　Computer Vision　/　GIS</div>
+        <p class="hero-lede">위성 운용 · 촬영 범위 예측 · 영상 정합<br>위성영상 기반 변화 탐지와 공간 분석</p><div class="hero-skills">Satellite Operations · GeoDeepLearning · AI Development · GEO Analysis</div>
         
         <div class="hero-links">
           <a href="https://github.com/seoyoon7559-moomin" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
@@ -308,16 +308,24 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
         <div><h2>Selected Work</h2></div>
         
       </header>
-      <div class="worknav"><a href="#foot"><b>01 ↘</b><strong>Sat Footprint</strong><small>위성 기하 모델링 · 영상 정합</small></a><a href="#lake"><b>02 ↘</b><strong>Remote Sensing</strong><small>위성영상 전처리 · 결빙 영역 분할</small></a><a href="#vision"><b>03 ↘</b><strong>자율주행 AI 개발</strong><small>도로·차선 분할 · 센서 융합</small></a><a href="#projects"><b>04 ↘</b><strong>GIS · Geo Analysis</strong><small>교통 수요 예측 · 공간 통계</small></a></div><div class="workgroup" id="foot"><span class="groupnum">01 / 04</span><h3 class="groupname">Sat Footprint</h3><ul class="rows"><li class="row is-lead" id="work-foot">
+      <div class="worknav"><a href="#foot"><b>01 ↘</b><strong>Satellite Operations</strong><small>촬영 범위 예측 · 영상 정합 · 시험 자동화</small></a><a href="#lake"><b>02 ↘</b><strong>GeoDeepLearning</strong><small>Landsat · 이중 인코더 U-Net</small></a><a href="#vision"><b>03 ↘</b><strong>AI Development</strong><small>자율주행 · 도로 분할 · 결점 분류</small></a><a href="#projects"><b>04 ↘</b><strong>GEO Analysis</strong><small>교통 수요 예측 · 공간 통계</small></a></div><div class="workgroup" id="foot"><span class="groupnum">01 / 04</span><h3 class="groupname">Satellite Operations</h3><ul class="rows"><li class="row is-lead" id="work-foot">
           <a class="row-inner" href="orbital-footprint.html">
-            <h3 class="row-title"><span class="row-title-text">Orbital Footprint</span></h3>
+            <h3 class="row-title"><span class="row-title-text">Sat Footprint</span></h3>
             <div class="row-body">
               <p class="row-desc">위성 위치·자세와 지형 기반 촬영 범위 예측 및 영상 정합</p>
               
             </div>
             <div class="row-meta"><b class="credit">나라스페이스 · 위성운용팀</b><span>2026 · NARASPACE</span><span>Python / Java / Orekit / Rugged</span><span>DEM / GeoJSON / Cesium</span></div>
             <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </a></li></ul></div><div class="workgroup" id="lake"><span class="groupnum">02 / 04</span><h3 class="groupname">Remote Sensing</h3><ul class="rows"><li class="row" id="work-lake">
+          </a></li><li class="row" id="work-detector">
+          <a class="row-inner" href="payload-detector.html">
+            <h3 class="row-title"><span class="row-title-text">E3T Detector</span></h3>
+            <div class="row-body">
+              <p class="row-desc">탑재체 시험 중단 구간과 데이터 ID 자동 탐지</p>
+            </div>
+            <div class="row-meta"><span>2026 · NARASPACE</span><span>Python · ZIP Parsing · Automation</span><strong class="row-metric">10 min → 30 sec</strong></div>
+            <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a></li></ul></div><div class="workgroup" id="lake"><span class="groupnum">02 / 04</span><h3 class="groupname">GeoDeepLearning</h3><ul class="rows"><li class="row" id="work-lake">
           <a class="row-inner" href="landsat-lake.html">
             <h3 class="row-title"><span class="row-title-text">백두산 천지호 위성영상 모니터링</span></h3>
             <div class="row-body">
@@ -325,7 +333,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
             </div>
             <div class="row-meta"><b class="credit">서울시립대학교 원격탐사연구실 LARS · 학부 인턴</b><span>Landsat 7 / 8 / 9</span><span>Landsat · PyTorch · U-Net</span><span>1,672 augmented samples</span></div>
             <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </a></li></ul></div><div class="workgroup" id="vision"><span class="groupnum">03 / 04</span><h3 class="groupname">자율주행 AI 개발</h3><ul class="rows"><li class="row" id="work-edge"><a class="row-inner" href="road-segmentation.html"><h3 class="row-title"><span class="row-title-text">경량 도로 분할과 BEV 변환</span></h3><div class="row-body"><p class="row-desc">경량 도로 분할과 단안 카메라 기반 BEV 변환 연구 지원</p></div><div class="row-meta"><b class="credit">마인드포지 AI 연구소 · 개발 보조 인턴</b><span>Computer Vision</span><span>BDD100K · TwinLiteNet · BEV</span><span>연구 지원</span></div><svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li><li class="row" id="work-drive">
+          </a></li></ul></div><div class="workgroup" id="vision"><span class="groupnum">03 / 04</span><h3 class="groupname">AI Development</h3><ul class="rows"><li class="row" id="work-edge"><a class="row-inner" href="road-segmentation.html"><h3 class="row-title"><span class="row-title-text">경량 도로 분할과 BEV 변환</span></h3><div class="row-body"><p class="row-desc">경량 도로 분할과 단안 카메라 기반 BEV 변환 연구 지원</p></div><div class="row-meta"><b class="credit">마인드포지 AI 연구소 · 개발 보조 인턴</b><span>Computer Vision</span><span>BDD100K · TwinLiteNet · BEV</span><span>연구 지원</span></div><svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li><li class="row" id="work-drive">
           <a class="row-inner" href="autonomous-robot.html">
             <h3 class="row-title"><span class="row-title-text">ROS2 기반 자율주행 로봇</span></h3>
             <div class="row-body">
@@ -333,7 +341,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
             </div>
             <div class="row-meta"><b class="credit">2023 전국 자율주행 로봇 레이스 대회 · 1위</b><span>Robotics</span><span>ROS2 · LiDAR · SLAM · Jetson</span></div>
             <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </a></li></ul></div><div class="workgroup" id="projects"><span class="groupnum">04 / 04</span><h3 class="groupname">GIS · Geo Analysis</h3><ul class="rows"><li class="row" id="work-bus">
+          </a></li><li class="row" id="work-beans"><a class="row-inner" href="bean-inspection.html"><h3 class="row-title"><span class="row-title-text">생두 결점 분류를 위한 데이터 구축</span></h3><div class="row-body"><p class="row-desc">결점 유형별 촬영·라벨링과 클래스별 오분류 분석</p></div><div class="row-meta"><b class="credit">마인드포지 AI 연구소 · 개발 보조 인턴</b><span>2024 · MindForge</span><span>Labeling · Classification</span><span>학습 데이터 및 실험 지원</span></div><svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li></ul></div><div class="workgroup" id="projects"><span class="groupnum">04 / 04</span><h3 class="groupname">GEO Analysis</h3><ul class="rows"><li class="row" id="work-bus">
           <a class="row-inner" href="wanju-transit.html">
             <h3 class="row-title"><span class="row-title-text">완주군 버스 수요 예측 및 노선 최적화</span></h3>
             <div class="row-body">
@@ -449,20 +457,12 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
             <div class="row-meta"><b class="credit">연세대학교 우주비행역학 및 제어 연구실 · 학부 인턴</b><span>2025 · YONSEI UNIVERSITY</span><span>Astrodynamics · MATLAB</span></div>
             <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </a></li>
-<li class="row" id="work-detector">
-          <a class="row-inner" href="payload-detector.html">
-            <h3 class="row-title"><span class="row-title-text">E3T Detector</span></h3>
-            <div class="row-body">
-              <p class="row-desc">탑재체 시험 중단 구간과 데이터 ID 자동 탐지</p>
-            </div>
-            <div class="row-meta"><span>2026 · NARASPACE</span><span>Python · ZIP Parsing · Automation</span><strong class="row-metric">10 min → 30 sec</strong></div>
-            <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </a></li>
+
 <li class="row" id="work-gm"><a class="row-inner" href="vehicle-validation.html"><h3 class="row-title"><span class="row-title-text">차량 사양 조합 검증 자동화</span></h3><div class="row-body"><p class="row-desc">사양 조합별 필수·배제 조건 검증과 대시보드 개발</p></div><div class="row-meta"><b class="credit">GM Technical Center Korea · Engineering Operation 인턴</b><span>2026 · GM Technical Center Korea</span><span>Python · Validation</span><span>검증 시간 56.67% 단축</span></div><svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
 </ul>
       <h3 class="extra-title">AI Applications</h3>
 <ul class="rows">
-<li class="row" id="work-beans"><a class="row-inner" href="bean-inspection.html"><h3 class="row-title"><span class="row-title-text">생두 결점 분류를 위한 데이터 구축</span></h3><div class="row-body"><p class="row-desc">결점 유형별 촬영·라벨링과 클래스별 오분류 분석</p></div><div class="row-meta"><b class="credit">마인드포지 AI 연구소 · 개발 보조 인턴</b><span>2024 · MindForge</span><span>Labeling · Classification</span><span>학습 데이터 및 실험 지원</span></div><svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+
 <li class="row" id="work-fashion">
           <a class="row-inner" href="fashion-multilabel.html">
             <h3 class="row-title"><span class="row-title-text">T.P.O Fashion Prediction</span></h3>

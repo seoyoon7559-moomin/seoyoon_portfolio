@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#292a27">
-  <meta name="description" content="이서윤 — Satellite Intelligence, GeoAI & Geospatial Engineering Portfolio">
-  <title>Seoyoon Lee | Satellite Intelligence & GeoAI</title>
+  <meta name="description" content="이서윤 — 나라스페이스 위성운용팀. AI 개발 및 공간 분석 직무 역량 포트폴리오">
+  <title>이서윤 | AI 개발 · 공간 분석 포트폴리오</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,11 +15,11 @@
 <body>
   <div class="progress" id="progress"></div>
   <header class="topbar">
-    <a class="brand" href="#home" aria-label="Seoyoon Lee home"><span class="brand-mark">SL</span><span>SEOYOON LEE<span class="brand-sub">GEOAI / REMOTE SENSING</span></span></a>
+    <a class="brand" href="#home" aria-label="Seoyoon Lee home"><span class="brand-mark">SL</span><span>이서윤<span class="brand-sub">나라스페이스 · 위성운용팀</span></span></a>
     <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span></button>
     <nav id="nav">
-      <a href="#about">ABOUT</a><a href="#capabilities">CAPABILITIES</a><a href="#projects">PROJECTS</a><a href="#experience">EXPERIENCE</a><a href="#study">STUDY</a>
-      <a class="nav-contact" href="mailto:seoyoon7559@gmail.com">CONTACT ↗</a>
+      <a href="#story">소개</a><a href="#capabilities">직무 역량</a><a href="#projects">프로젝트</a><a href="#experience">업무 경험</a><a href="#study">학습·실습</a>
+      <a class="nav-contact" href="mailto:seoyoon7559@gmail.com">연락하기 ↗</a>
     </nav>
   </header>
 
@@ -27,47 +27,56 @@
     <section class="hero section" id="home">
       <div class="hero-atmosphere"></div>
       <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> AI DEVELOPMENT · SPATIAL ANALYSIS · 2026</div>
-        <p class="hero-index">PORTFOLIO / SEOYOON LEE</p>
-        <h1>AI Development<br><em>&amp; Spatial Analysis.</em></h1>
-        <p class="hero-lead">위성영상 연구와 컴퓨터 비전 프로젝트, GIS 공간분석 경험을 바탕으로 데이터의 특성을 이해하고 적합한 분석 방법을 적용해 왔습니다.</p>
-        <div class="hero-focus"><span>REMOTE SENSING</span><i></i><span>AI / COMPUTER VISION</span><i></i><span>GIS / SPATIAL ANALYSIS</span></div>
-        <div class="hero-actions"><a class="button button-light" href="#projects">RESEARCH &amp; PROJECTS <b>↘</b></a><a class="text-link" href="#about">ABOUT ME <span>→</span></a></div>
-        <div class="hero-credentials"><span>UNIVERSITY OF SEOUL</span><span>B.Eng. MECHANICAL &amp; INFORMATION ENGINEERING</span><span>GEOINFORMATICS MINOR</span></div>
+        <div class="eyebrow"><span class="pulse"></span> AI 개발 · 공간 분석 직무 역량 포트폴리오</div>
+        <p class="hero-index">PORTFOLIO / 2026</p>
+        <h1>이서윤<br><em>위성영상과 공간정보를 이해하는 엔지니어</em></h1>
+        <p class="hero-lead">위성운용 현장에서 위성과 지상 시스템을 경험하고, 대학과 프로젝트에서는 위성영상 분석·컴퓨터 비전·공간정보 처리를 공부하고 구현했습니다. 데이터의 특성을 이해하고, 문제에 맞는 분석 방법을 설계하는 역량을 쌓아가고 있습니다.</p>
+        <div class="hero-current"><span class="current-dot"></span><b>현재 소속</b> 나라스페이스 · 위성운용팀</div>
+        <div class="hero-focus"><span>컴퓨터 비전</span><i></i><span>딥러닝 모델</span><i></i><span>위성영상·공간 분석</span></div>
+        <div class="hero-actions"><a class="button button-light" href="#capabilities">직무 역량 보기 <b>↘</b></a><a class="text-link" href="#story">관심을 갖게 된 계기 <span>→</span></a></div>
+        <div class="hero-credentials"><span>서울시립대학교</span><span>기계정보공학 전공</span><span>공간정보공학 부전공</span></div>
       </div>
       <div class="hero-visual">
         <figure class="hero-figure glass-panel">
-          <div class="figure-head"><span>FIG. 01</span><span>SELECTED RESEARCH OUTPUTS</span><span>2023—2025</span></div>
-          <img src="assets/field-evidence.webp" alt="이서윤의 백두산 위성영상 분할 결과와 컴퓨터 비전 세그멘테이션 실험 이미지">
-          <figcaption><span>(a) Landsat-derived mask</span><span>(b) Modified U-Net output</span><span>(c) Vision segmentation</span></figcaption>
-          <div class="figure-source">ORIGINAL FIGURES FROM PROJECT PORTFOLIO · NOT STOCK IMAGERY</div>
+          <div class="figure-head"><span>연구 자료 01</span><span>직접 수행한 프로젝트 결과</span><span>2023—2025</span></div>
+          <img src="assets/field-evidence.webp" alt="백두산 위성영상 분할 및 컴퓨터 비전 프로젝트의 실제 결과 이미지">
+          <figcaption><span>(가) 위성영상 영역 분할</span><span>(나) 딥러닝 예측 결과</span><span>(다) 영상 인식 실험</span></figcaption>
+          <div class="figure-source">기존 연구·프로젝트 자료에서 발췌한 원본 이미지</div>
         </figure>
-        <div class="glass-note note-top"><small>EARTH OBSERVATION</small><strong>LANDSAT 7 / 8 / 9</strong><span>WINTER IMAGE SERIES</span></div>
-        <div class="glass-note note-bottom"><small>DEEP LEARNING</small><strong>MODIFIED U-NET</strong><span>SEGMENTATION · CHANGE ANALYSIS</span></div>
-        <div class="hero-coordinate">37°33′ N&nbsp; / &nbsp;128°00′ E<br><span>GEO-SPATIAL REFERENCE</span></div>
+        <div class="glass-note note-top"><small>위성영상 연구</small><strong>LANDSAT 7 / 8 / 9</strong><span>백두산 겨울철 영상 분석</span></div>
+        <div class="glass-note note-bottom"><small>딥러닝 적용</small><strong>MODIFIED U-NET</strong><span>영상 분할 · 영역 탐지</span></div>
+        <div class="hero-coordinate">AI 개발 · 공간 분석<br><span>관측 데이터에서 활용 가능한 정보로</span></div>
       </div>
-      <div class="hero-bottom"><span>AI DEVELOPMENT / SPATIAL ANALYSIS / REMOTE SENSING</span><span>SCROLL TO EXPLORE ↓</span><span>01 / 06</span></div>
+      <div class="hero-bottom"><span>이서윤 · 나라스페이스 위성운용팀</span><span>프로젝트와 연구 경험 ↓</span><span>01 / 06</span></div>
     </section>
 
-    <section class="intro section" id="about">
-      <div class="section-kicker">01 / ABOUT</div>
-      <div class="intro-content">
-        <p class="section-overline">A CONNECTED VIEW OF DATA & THE EARTH</p>
-        <h2>From raw data<br>to <span class="accent">spatial insight.</span></h2>
-        <div class="intro-columns">
-          <p>저는 기계정보공학을 전공하고 공간정보공학을 부전공하며, 영상과 공간 데이터를 기술적으로 해석하는 기반을 쌓았습니다. 원격탐사 수업과 위성영상 연구를 통해 센서·밴드·영상처리의 원리를 익혔고, 딥러닝과 GIS 프로젝트를 통해 분석 방법을 확장했습니다.</p>
-          <p>이후 위성운용 환경에서 실제 위성 데이터와 지상 시스템을 다루고, 산업용 도면의 특정 영역에서 정보를 추출하는 AI 업무도 경험했습니다. 서로 다른 데이터 도메인을 연결하되, 각 문제에 적합한 방법을 선택하는 엔지니어를 지향합니다.</p>
+    <section class="intro section story-section" id="story">
+      <div class="section-kicker">01 / 시작하게 된 계기</div>
+      <div class="story-layout">
+        <div class="story-copy">
+          <p class="section-overline">위성영상이 사람들의 삶에 기여할 수 있다는 가능성</p>
+          <h2>지구를 관측하는 기술이<br><span class="accent">세상을 바꿀 수 있다고</span><br>생각했습니다.</h2>
+          <p>처음 인공위성에 매력을 느낀 건 플래닛 랩스(Planet Labs) 공동창업자 윌 마셜(Will Marshall)의 테드 강연을 접하면서였습니다.</p>
+          <p>작은 위성 여러 대가 지구를 반복해서 관측하고, 그 영상이 농업·재난 대응·환경 변화 파악에 활용될 수 있다는 이야기가 인상 깊었습니다. 위성은 단순히 우주에 머무는 기계가 아니라, 지구에서 일어나는 변화를 더 잘 이해하고 필요한 결정을 돕는 도구가 될 수 있었습니다.</p>
+          <p>그때부터 위성영상이 사람들의 삶에 실제로 도움이 되는 일을 하고 싶다고 생각했습니다. 위성을 만드는 기술뿐 아니라, 위성이 보내온 데이터를 해석하고 의미 있는 정보로 바꾸는 과정에도 관심을 갖게 되었습니다.</p>
+          <div class="story-quote">“보이지 않으면, 바꿀 수도 없습니다.”<small>위성 관측 데이터에 관심을 갖게 된 출발점</small></div>
         </div>
-        <div class="fact-row"><div><strong>01</strong><span>Satellite & Remote Sensing</span></div><div><strong>02</strong><span>AI & Image Understanding</span></div><div><strong>03</strong><span>GIS & Spatial Computing</span></div></div>
-
-        <div class="profile-panel">
-          <div class="profile-title"><span>PROFILE / 2026</span><span>SEOYOON LEE</span></div>
-          <div class="profile-details">
-            <div><small>EDUCATION</small><strong>University of Seoul</strong><span>B.Eng. · Mechanical & Information Engineering</span><span>Minor · Geoinformatics Engineering</span></div>
-            <div><small>GRADUATION</small><strong>August 2025</strong><span>GPA 3.72 / 4.5</span></div>
-            <div><small>FOCUS</small><strong>Satellite AI & GeoAI</strong><span>Remote Sensing · Computer Vision · GIS</span></div>
-            <div><small>CONTACT</small><strong><a href="mailto:seoyoon7559@gmail.com">seoyoon7559@gmail.com ↗</a></strong><span><a href="https://github.com/seoyoon7559-moomin" target="_blank" rel="noreferrer">GitHub Profile ↗</a></span></div>
+        <div class="story-media">
+          <div class="story-video">
+            <iframe src="https://www.youtube-nocookie.com/embed/UHkEbemburs?rel=0" title="윌 마셜의 TED 강연 - 작은 위성으로 지구의 변화를 관측하다" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
           </div>
+          <div class="video-caption"><span>영감이 된 강연 · 윌 마셜, TED</span><a href="https://www.ted.com/talks/will_marshall_tiny_satellites_show_us_the_earth_as_it_changes_in_near_real_time" target="_blank" rel="noreferrer">강연 소개 보기 ↗</a></div>
+          <div class="story-caption">위성으로 지구를 관측하는 일에서 출발해, 영상 속 정보를 분석하고 실제 문제 해결에 연결하는 일로 관심을 넓혀왔습니다.</div>
+        </div>
+      </div>
+      <div class="story-path"><div><small>관심의 시작</small><b>위성 관측</b><span>지구의 변화를 보다</span></div><i>→</i><div><small>학습과 연구</small><b>영상 분석</b><span>데이터에서 특징을 찾다</span></div><i>→</i><div><small>현재</small><b>AI · 공간 분석</b><span>정보를 해석하고 활용하다</span></div></div>
+      <div class="profile-panel">
+        <div class="profile-title"><span>기본 정보</span><span>SEOYOON LEE</span></div>
+        <div class="profile-details">
+          <div><small>현재 소속</small><strong>나라스페이스</strong><span>위성운용팀</span><span>위성 운용 및 지상 소프트웨어 업무</span></div>
+          <div><small>학력</small><strong>서울시립대학교</strong><span>기계정보공학 전공</span><span>공간정보공학 부전공 · 2025년 8월 졸업</span></div>
+          <div><small>학업 성취</small><strong>평점 3.72 / 4.5</strong><span>원격탐사 A+</span><span>GIS 관련 교과목 A+</span></div>
+          <div><small>연락처</small><strong><a href="mailto:seoyoon7559@gmail.com">seoyoon7559@gmail.com ↗</a></strong><span><a href="https://github.com/seoyoon7559-moomin" target="_blank" rel="noreferrer">깃허브 ↗</a></span></div>
         </div>
       </div>
     </section>

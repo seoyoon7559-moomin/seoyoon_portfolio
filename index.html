@@ -3,29 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#292a27">
-  <meta name="description" content="이서윤 — 위성영상·컴퓨터 비전·공간정보 프로젝트와 위성운용 업무 경험 포트폴리오">
-  <title>Seoyoon Lee — Geo AI & Satellite Vision Portfolio</title>
+  <meta name="theme-color" content="#101a22">
+  <meta name="description" content="이서윤 — 나라스페이스 위성운용팀">
+  <title>이서윤 | 나라스페이스</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
-<body>
-  <div class="progress" id="progress"></div>
-  <header class="topbar">
-    <a class="brand" href="#home" aria-label="Seoyoon Lee home"><span class="brand-mark">SL.</span><span>이서윤<span class="brand-sub">SEOYOON LEE · NARASPACE</span></span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span></button>
-    <nav id="nav">
-      <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#study">Study</a><a href="#capabilities">Skills</a><a href="#story">About</a>
-      <button class="theme-toggle glass-circle" id="themeToggle" type="button" aria-label="주간 모드로 전환" aria-pressed="false"><span class="theme-icon">☼</span></button>
-    </nav>
+<body class="minimal-portfolio">
+  <header class="minimal-topbar">
+    <div class="minimal-brand"><strong>이서윤</strong><span>나라스페이스 · 위성운용팀</span></div>
+    <button class="theme-toggle glass-circle" id="themeToggle" type="button" aria-label="주간 모드로 전환" aria-pressed="false"><span class="theme-icon">☼</span></button>
   </header>
-
   <main>
-
-<section class="hero section profile-hero" id="home" aria-label="Introduction">
+    <section class="hero section profile-hero minimal-hero" id="home" aria-label="이서윤 포트폴리오">
   <div class="hero-space" id="heroSpace" aria-hidden="true">
     <div class="hero-grid-overlay"></div><div class="hero-stars"></div>
     <svg class="orbital-scene" id="orbitalScene" viewBox="0 0 900 700" role="presentation">
@@ -78,225 +70,13 @@
     <div class="hero-live-readout"><span>SIMULATED ORBITAL VIEW</span><b id="heroCoordinates">FIELD OF VIEW · ACTIVE</b><small>MOVE POINTER TO STEER SENSOR</small></div>
     <div class="hero-crosshair"></div>
   </div>
-  <div class="hero-content">
-    <p class="hero-index">PORTFOLIO <span>2026</span> <i></i> GEO AI & SATELLITE VISION</p>
-    <p class="hero-eyebrow"><span class="pulse"></span> SATELLITE OPERATIONS · GEO AI</p>
-    <h1 class="hero-name">이서윤</h1>
-    <p class="hero-korean-name">Seoyoon Lee</p>
-    <p class="hero-lede">위성영상과 공간정보를 이해하고,<br>컴퓨터 비전과 딥러닝으로 분석합니다.</p>
-    <div class="hero-role-line"><span>나라스페이스</span><b>위성운용팀</b><i></i><span>기계정보공학</span></div>
-    <div class="hero-focus">
-      <div><small>AI · COMPUTER VISION</small><b>딥러닝 · 객체 탐지 · 영상 분할</b></div>
-      <div><small>REMOTE SENSING</small><b>위성영상 처리 · 초해상화 이해</b></div>
-      <div><small>GEO-SPATIAL</small><b>GIS · 공간 분석 · 지도 시각화</b></div>
-    </div>
-    <div class="hero-links"><a class="hero-primary glass-cta" href="#projects">프로젝트 보기 <span>↘</span></a><a href="https://github.com/seoyoon7559-moomin" target="_blank" rel="noreferrer">GitHub ↗</a></div>
-  </div>
-</div>
-  <div class="hero-footer"><span>이서윤 · Seoyoon Lee</span><span>위성 운용에서 Geo AI로</span><span class="scroll-cue"><i></i> SCROLL</span></div>
-</section>
-
-<section class="experience section" id="experience">
-      <div class="section-heading"><div><div class="section-kicker">01 / EXPERIENCE</div><p class="section-overline">나라스페이스 · 위성운용팀 / 딥오토.ai</p><h2>실제 업무에서<br><span class="accent">시스템을 이해하고 구현했습니다.</span></h2></div><p class="heading-note">위성 운용 현장의 반복 업무를 자동화하고, 위성의 궤도·자세·지형 정보를 결합해 촬영 영역을 계산하는 업무를 수행했습니다. 도면 AI 업무에서는 관심 영역을 정의하고 프롬프트를 설계해 구조화 정보를 추출했습니다.</p></div>
-      <div class="work-grid">
-      <article class="work-card work-feature sat-feature">
-          <div class="work-index">01 · 핵심 프로젝트 / 나라스페이스</div>
-          <div class="work-label">위성운용팀 · 궤도·자세 기반 지상 투영 및 촬영 검증</div>
-          <h3>Sat Footprint<br><span class="sat-subtitle">위성이 실제로 촬영한 영역을 계산하고, 영상으로 검증하다.</span></h3>
-          <p>위성의 위치·자세 텔레메트리(HK), 센서 모델, 지형 고도(DEM)를 결합해 지상 촬영 영역을 계산하고, 운용 계획과 실제 촬영 영상을 지도 위에서 비교하는 웹 도구를 구현했습니다. 단순한 궤도 시각화를 넘어 촬영 영역 산출 → 2D·3D 시각화 → 실제 영상 정합 → 촬영 위치·시각 오차 분석으로 기능을 확장했습니다.</p>
-          <div class="sat-flow" aria-label="시스템 처리 흐름">
-            <div><small>입력 데이터</small><b>HK · 센서 모델 · DEM</b><span>위치 / 자세 / 시간 / 지형</span></div><i>→</i>
-            <div><small>지상 투영</small><b>Orekit + Rugged</b><span>시선 벡터와 지표 교차</span></div><i>→</i>
-            <div><small>촬영 영역</small><b>Footprint</b><span>GeoJSON · 촬영선 · 폴리곤</span></div><i>→</i>
-            <div><small>실제 촬영 검증</small><b>영상 정합</b><span>SIFT · RANSAC · 오프셋</span></div>
-          </div>
-          <div class="sat-visual-grid">
-            <div class="sat-visual">
-              <div class="visual-head"><span>01 / DEM 기반 지상 투영</span><span>O1A · O1B · G2A</span></div>
-              <svg viewBox="0 0 620 230" role="img" aria-label="위성 궤도, 카메라 시선, DEM 지표면과 촬영 영역을 나타낸 개념도">
-                <defs><linearGradient id="orbitGrad" x1="0" x2="1"><stop offset="0" stop-color="#5a9fa5"/><stop offset="1" stop-color="#8962a5"/></linearGradient></defs>
-                <path d="M22 45 Q310 -8 590 44" fill="none" stroke="url(#orbitGrad)" stroke-width="2.4" stroke-dasharray="7 6"/>
-                <g transform="translate(300 38)"><rect x="-24" y="-12" width="48" height="24" rx="4" fill="#26252b"/><rect x="-65" y="-9" width="34" height="18" fill="#7c9eae"/><rect x="31" y="-9" width="34" height="18" fill="#7c9eae"/><path d="M-5 12 L0 23 L5 12" fill="#a16ab3"/></g>
-                <path d="M280 63 L180 175 L420 175 L320 63" fill="#9a75b5" opacity=".13" stroke="#8d62a5" stroke-width="1.8"/>
-                <path d="M20 190 L90 178 L145 185 L205 161 L265 173 L330 154 L390 170 L455 151 L520 166 L600 154 L600 218 L20 218Z" fill="#dce8df" stroke="#8ca69b" stroke-width="1.4"/>
-                <path d="M180 175 L420 175" stroke="#76539a" stroke-width="4" stroke-linecap="round"/>
-                <path d="M180 175 L180 185 M420 175 L420 185" stroke="#76539a" stroke-width="2"/>
-                <text x="300" y="202" font-size="12" fill="#5b6d62" text-anchor="middle">DEM 지표면에 투영된 촬영 영역</text>
-                <text x="300" y="18" font-size="11" fill="#6d6480" text-anchor="middle">위성 위치 · 자세 · 센서 시선(LOS)</text>
-              </svg>
-              <p>HK 위치·자세와 센서 시선(LOS)을 지구 좌표계로 변환하고, Rugged를 통해 DEM 지표면과 교차시켜 촬영 영역의 위·경도를 계산했습니다.</p>
-            </div>
-            <div class="sat-visual">
-              <div class="visual-head"><span>02 / 촬영 계획 vs 실제</span><span>CAPTURE COMPARE</span></div>
-              <svg viewBox="0 0 620 230" role="img" aria-label="계획된 촬영 footprint와 영상 정합 결과를 지도 위에서 비교하는 개념도">
-                <rect x="28" y="18" width="564" height="190" rx="8" fill="#eef1ec"/>
-                <path d="M35 70 L585 70 M35 125 L585 125 M35 180 L585 180 M120 20 L120 205 M250 20 L250 205 M380 20 L380 205 M510 20 L510 205" stroke="#d4ddd5" stroke-width="1"/>
-                <path d="M105 48 L450 48 L468 100 L123 100Z" fill="#d69a43" fill-opacity=".23" stroke="#c28b38" stroke-width="2.5"/>
-                <path d="M145 92 L490 92 L505 145 L160 145Z" fill="#4c9a83" fill-opacity=".22" stroke="#398c75" stroke-width="2.5"/>
-                <path d="M290 74 L290 117" stroke="#34323a" stroke-width="1.5" stroke-dasharray="4 4"/>
-                <path d="M285 112 L290 119 L295 112" fill="none" stroke="#34323a" stroke-width="1.5"/>
-                <text x="300" y="38" font-size="11" fill="#9a6b23" text-anchor="middle">계획 Footprint / HK 예측</text>
-                <text x="330" y="164" font-size="11" fill="#28745f" text-anchor="middle">영상 정합 결과 / 실제 촬영</text>
-                <rect x="42" y="188" width="10" height="10" fill="#d69a43"/><text x="58" y="197" font-size="10" fill="#555">계획</text>
-                <rect x="112" y="188" width="10" height="10" fill="#4c9a83"/><text x="128" y="197" font-size="10" fill="#555">정합 결과</text>
-              </svg>
-              <p>계획 촬영 구간과 실제 영상의 위치를 동일 지도에서 비교하고, 두 영역의 차이를 진행 방향(Along-track)과 횡방향(Cross-track) 오차로 나눠 해석했습니다.</p>
-            </div>
-          </div>
-          <div class="sat-detail-grid">
-            <div><span class="detail-no">A / FOOTPRINT ENGINE</span><h4>궤도·자세·지형을 반영한 지상 투영</h4><ul><li>O1A·O1B 푸시브룸 센서의 연속 촬영선(Strip), G2A 프레임 카메라의 사각형(Stamp) 모델 구분</li><li>HK 정제 및 시각·좌표·쿼터니언 규약 적용</li><li>ASTER GDEM(ASTGTMV003) 타일 확보·캐시</li><li>Orekit 궤도·자세 계산과 Rugged DEM 광선-지표 교차</li><li>GeoJSON 촬영 영역과 3D Cesium / 2D MapLibre 지도 시각화</li></ul></div>
-            <div><span class="detail-no">B / IMAGE REGISTRATION</span><h4>실제 촬영 영상과 지도 정합</h4><ul><li>16비트 TIF → 8비트 변환, 축소, 줄무늬 제거, 0.5~99.5% 대비 스트레칭</li><li>HK 촬영선 기반 영상의 지도 격자 투영</li><li>SIFT 특징점 추출 → FLANN 최근접 매칭 → 거리비 검사</li><li>RANSAC 기반 유사변환 추정 및 인라이어·축척·회전·표적 거리 검증</li><li>Along / Cross 오프셋과 지상 속도 기반 시각 오프셋 계산</li></ul></div>
-          </div>
-          <div class="sat-band">
-            <div><small>O1A · O1B</small><strong>푸시브룸 영상</strong><span>스트립 전체를 지도 격자에 투영한 뒤 SIFT 정합</span></div>
-            <div><small>G2A</small><strong>프레임 영상</strong><span>프레임별 지도 정합 결과를 활용한 촬영 위치 비교</span></div>
-            <div><small>공통 검증</small><strong>정합 품질 판정</strong><span>인라이어 수, 공간 분포, 위치·회전·축척 조건</span></div>
-          </div>
-          <div class="sat-metrics">
-            <div><small>O1A 정합</small><strong>8 / 15</strong><span>시도 건수 대비 성공</span><em>성공률 53%</em></div>
-            <div><small>O1B 정합</small><strong>29 / 43</strong><span>시도 건수 대비 성공</span><em>성공률 67%</em></div>
-            <div><small>정합 핵심 지표</small><strong>12+</strong><span>최소 인라이어 기준</span><em>기하 검증 통과</em></div>
-            <div><small>정합 후 분석</small><strong>Along / Cross</strong><span>위치 오차 성분 분리</span><em>시간 오프셋 환산</em></div>
-          </div>
-          <div class="sat-insight"><b>기술적 판단과 한계 분석</b><p>영상 전체를 촬영선의 첫 구간 변환으로 지도에 투영했을 때, 구간별 변환을 적용한 방식보다 인라이어가 더 많이 확보되는 사례를 확인했습니다. 반면 구름·저대비·단조로운 지표에서는 특징점 부족으로 정합이 실패할 수 있고, 산악 지역에서는 DEM을 반영하지 않은 지도 정합의 한계가 나타날 수 있음을 정리했습니다.</p></div>
-          <div class="chips"><span>Python</span><span>OpenCV</span><span>SIFT</span><span>FLANN</span><span>RANSAC</span><span>Orekit</span><span>Rugged</span><span>ASTER GDEM</span><span>GeoJSON</span><span>Cesium</span><span>MapLibre</span></div>
-          <div class="project-note">성과 수치는 2026년 9~11월 정합 시도 기록 기준입니다. O1A 15건 중 8건, O1B 43건 중 29건 성공. G2A 프레임 정합은 별도 geolocator 서비스와 연동되는 구조이므로, 직접 구현한 O1A/O1B 정합 로직과 외부 서비스 연동 범위를 구분해 설명합니다. 본 프로젝트의 지형 투영은 정사보정이 아닌 DEM 기반 광선-지표 교차 계산이며, 촬영 비교 정합은 지도 기반 평면 지오레퍼런싱입니다.</div>
-        </article>
-        <article class="work-card">
-          <div class="work-index">02 · NARASPACE</div><div class="work-label">위성운용팀 · 지상 소프트웨어</div>
-          <h3>위성 운용 및 데이터 처리</h3>
-          <p>위성 패스 전·중·후의 관제 절차를 수행하고, 미션 스케줄과 지상국 안테나 예약, 세션 데이터 처리 과정을 경험했습니다.</p>
-          <div class="work-steps"><div><b>패스 전</b><span>당일 패스 일정 및 안테나 예약 확인<br>예정 임무 확인과 업로드 준비</span></div><div><b>패스 중</b><span>AOS~LOS 링크 상태·텔레메트리 모니터링<br>미션 업로드 및 이상 징후 보고</span></div><div><b>패스 후</b><span>수신 결과 기록 및 세션 데이터 처리<br>FarEarth 업로드, EM·HK 데이터 관리</span></div></div>
-          <div class="chips"><span>MPS</span><span>지상국 예약</span><span>TC/TM</span><span>CCSDS SPP</span><span>CRC16</span></div>
-        </article>
-        <article class="work-card">
-          <div class="work-index">03 · 자동화 개발</div><div class="work-label">단독 개발 · 업무 효율 개선</div>
-          <h3>E3T Detector</h3>
-          <p>매주 반복되던 탑재체 데이터 확인 작업을 자동화하는 도구를 개발했습니다.</p>
-          <ol><li>PL0 / PL1 ZIP 파일 자동 인식</li><li>달력에서 시험 기간 설정</li><li>시험 중단 구간 및 ID 범위 탐지</li><li>로그 확인 후 결과를 복사해 스프레드시트에 반영</li></ol>
-          <div class="work-result"><strong>10분 → 30초</strong><span>기존 수작업 절차의 자동화 목표 시간</span></div>
-          <div class="chips"><span>Python</span><span>ZIP 처리</span><span>데이터 파싱</span><span>업무 자동화</span></div>
-        </article>
-        <article class="work-card">
-          <div class="work-index">04 · DEEPAUTO.AI</div><div class="work-label">Agent AI Engineer 인턴</div>
-          <h3>플랜트 도면의 구조화 정보 추출</h3>
-          <p>플랜트 도면 전체를 한 번에 입력하는 대신, Anchor Box로 관심 영역을 먼저 지정하고 잘라낸 뒤 해당 영역에 맞는 프롬프트를 설계했습니다.</p>
-          <ol><li>도면 내 Anchor Box 영역 지정</li><li>관심 영역(ROI) 크롭 및 입력 구성</li><li>노즐 각도와 테이블 정보 추출을 위한 프롬프트 설계</li></ol>
-          <div class="chips"><span>도면 AI</span><span>Anchor Box</span><span>ROI</span><span>프롬프트 설계</span><span>정보 추출</span></div>
-          <div class="project-note">프로젝트 산출물은 현재 보유하고 있지 않아, 기억과 확인 가능한 업무 범위만 기술했습니다. 모델 성능이나 최종 납품 결과는 기재하지 않았습니다.</div>
-        </article>
-      </div>
-      <div class="work-footnote">위성 운용·데이터 처리 경험은 위성 시스템의 실제 운용 맥락을 이해하는 기반이며, Sat Footprint는 궤도·자세·지형·위성영상 정합·공간 시각화를 연결한 핵심 구현 사례입니다.</div></section>
-
-<section class="projects section" id="projects">
-      <div class="section-heading"><div><div class="section-kicker">02 / PROJECT</div><p class="section-overline">프로젝트</p><h2>직접 수행한 연구와 프로젝트를<br><span class="accent">결과와 과정 중심으로 정리했습니다.</span></h2></div><p class="heading-note">위성영상 분석, 딥러닝 모델 실험, 공간정보 분석, 컴퓨터 비전 및 AI 업무 경험을 중심으로 구성했습니다. 직접 수행한 범위와 학습한 내용을 구분했습니다.</p></div>
-      <div class="project-categories" role="group" aria-label="프로젝트 분야 선택">
-        <button class="project-category active" data-filter="all"><span class="category-no">00 / OVERVIEW</span><strong>전체 프로젝트</strong><small>연구부터 실제 업무까지</small><i>↗</i></button>
-        <button class="project-category" data-filter="remote"><span class="category-no">01 / REMOTE SENSING</span><strong>위성영상 · 원격탐사</strong><small>위성영상 전처리 · 딥러닝 분할</small><i>↗</i></button>
-        <button class="project-category" data-filter="satellite"><span class="category-no">02 / SATELLITE SYSTEM</span><strong>위성 시스템 · 영상기하</strong><small>Sat Footprint · 촬영 영역 검증</small><i>↗</i></button>
-        <button class="project-category" data-filter="ai"><span class="category-no">03 / AI & COMPUTER VISION</span><strong>AI · 컴퓨터 비전</strong><small>분류 · 도면 정보 추출 · 자율주행</small><i>↗</i></button>
-        <button class="project-category" data-filter="geo"><span class="category-no">04 / GEO-SPATIAL</span><strong>공간정보 분석</strong><small>공간통계 · GIS · 지도 시각화</small><i>↗</i></button>
-      </div>
-      <div class="project-grid">
-        <article class="project-card project-large" data-category="remote">
-          <div class="project-art art-real-figure"><div class="art-caption">FIG. 02 / LANDSAT · MODIFIED U-NET</div><img src="assets/field-evidence.webp" alt="백두산 위성영상 분할 및 딥러닝 예측 결과"><span class="art-coordinate">BAEKDUSAN<br>WINTER SERIES · 1999–2023</span></div>
-          <div class="project-info"><div class="project-meta"><span>RESEARCH · REMOTE SENSING AI</span><span>01 / 07</span></div><h3>백두산 천지호 화산 활동 모니터링</h3><p>Landsat 위성영상과 Modified U-Net을 활용해 백두산 천지호 겨울철 얼음 영역의 변화와 이상지역을 탐지한 연구.</p><ul><li>1999–2023년 겨울철(12–3월) Landsat-7/8/9 영상 111장 수집</li><li>Landsat-7 줄무늬 보간 및 대기 보정 수행</li><li>Threshold 0.4 기반 후보 영역 추출 및 수동 라벨링</li><li>Train/Test 8:2 분리, 데이터 증강으로 1,672개 학습 샘플 구성</li><li>이중 인코더 구조의 Modified U-Net 적용</li></ul><div class="chips"><span>Landsat</span><span>PyTorch</span><span>Modified U-Net</span><span>Segmentation</span></div><div class="result-callout"><strong>111</strong><span>satellite scenes</span><strong>1,672</strong><span>augmented samples</span></div><div class="project-note">기존 발표자료에 R=0.9968로 기록된 결과는 지표의 산출 정의와 검증 방식을 확인한 뒤 상세 공개할 예정입니다.</div></div>
-        </article>
-        <article class="project-card project-large sat-project-card" data-category="satellite">
-          <div class="project-art sat-project-art"><div class="art-caption">FIG. 03 / SATELLITE GEOMETRY & IMAGE REGISTRATION</div><div class="sat-mini-orbit"><span class="mini-satellite">✦</span><span class="mini-fov"></span><span class="mini-earth"></span><span class="mini-footprint"></span></div><span class="art-coordinate">ORBIT · ATTITUDE · DEM<br>→ GROUND FOOTPRINT</span></div>
-          <div class="project-info"><div class="project-meta"><span>NARASPACE · SATELLITE OPERATIONS</span><span>02 / 07</span></div><h3>Sat Footprint<br><span class="sat-subtitle">위성 촬영 영역 산출과 실제 영상 정합</span></h3><p>위성의 궤도·자세 정보와 센서 모델, 지형 데이터를 결합해 지상 촬영 영역을 계산하고, 실제 촬영 영상과 비교·검증한 사내 프로젝트입니다.</p><ul><li>HK 텔레메트리·센서 모델·DEM 기반 지상 투영</li><li>O1A·O1B 푸시브룸 촬영선 및 G2A 프레임 촬영 영역 모델링</li><li>GeoJSON·2D/3D 지도 기반 Footprint 시각화</li><li>SIFT·FLANN·RANSAC 기반 영상 정합 및 촬영 위치 오차 분석</li></ul><div class="chips"><span>Orekit</span><span>Rugged</span><span>DEM</span><span>OpenCV</span><span>SIFT</span><span>RANSAC</span><span>GeoJSON</span></div><a class="project-detail-link" href="#experience">프로젝트 수행 과정과 기술적 기여 보기 <b>↗</b></a><div class="project-note">나라스페이스 위성운용팀에서 수행한 업무입니다. 상세 구현 내용과 분석 결과는 Experience 섹션에 정리했습니다.</div></div>
-        </article>
-        <article class="project-card" data-category="ai"><div class="research-plate"><div class="plate-kicker">FIG. 04 / MODEL EXPERIMENT</div><div class="plate-flow"><span>CNN</span><b>→</b><span>ResNet50</span><b>→</b><span>Query2Label</span></div><div class="plate-result"><strong>0.875</strong><span>REPORTED BEST mAP</span></div><small>FIVE-LABEL FASHION CLASSIFICATION</small></div><div class="project-info"><div class="project-meta"><span>AI · COMPUTER VISION</span><span>03 / 07</span></div><h3>상황별 의류 이미지 분류 모델</h3><p>사용자 의상 이미지의 특징을 추출해 비즈니스·하객·데이트·운동·컴포트 5가지 상황을 멀티라벨로 분류.</p><ul><li>커스텀 이미지 데이터 직접 수집·라벨링</li><li>Base / Augment-1 / Augment-2 데이터 증강 비교</li><li>CNN → ResNet50 → Transformer(Query2Label) 실험</li><li>Query2Label에 Encoder를 추가해 전체 아키텍처 재구성</li><li>모델·데이터 증강·하이퍼파라미터별 mAP 비교 및 Early Stopping 적용</li></ul><div class="chips"><span>CNN</span><span>ResNet50</span><span>Transformer</span><span>Multi-label</span></div><div class="result-callout"><strong>0.875</strong><span>best mAP · Query2Label</span></div></div></article>
-        <article class="project-card" data-category="ai"><div class="research-plate"><div class="plate-kicker">FIG. 05 / DOCUMENT AI WORKFLOW</div><div class="plate-flow vertical"><span>ANCHOR BOX / ROI</span><b>↓</b><span>REGION CROP</span><b>↓</b><span>PROMPT DESIGN</span><b>↓</b><span>NOZZLE ANGLE · TABLE</span></div><small>PLANT ENGINEERING DRAWING</small></div><div class="project-info"><div class="project-meta"><span>DEEPAUTO.AI · AI ENGINEERING</span><span>04 / 07</span></div><h3>플랜트 도면 정보 추출</h3><p>플랜트 도면의 Anchor Box 영역을 먼저 지정·크롭한 뒤, 해당 영역을 AI 입력으로 전달하고 노즐 각도와 테이블 정보를 추출하기 위한 프롬프트를 설계.</p><ul><li>도면 내 관심 영역(Anchor Box) 지정 및 분리</li><li>영역 맥락을 반영한 프롬프트 설계</li><li>노즐 각도 및 테이블 정보 등 구조화 대상 정의</li></ul><div class="chips"><span>Anchor Box / ROI</span><span>Prompt Design</span><span>Document AI</span></div><div class="project-note">프로젝트 산출물은 보유하고 있지 않아, 확인 가능한 실제 수행 업무와 본인의 기여 범위만 기술했습니다.</div></div></article>
-        <article class="project-card" data-category="geo"><div class="research-plate"><div class="plate-kicker">FIG. 06 / SPATIAL ANALYSIS</div><div class="plate-grid"><span>SPATIAL DATA</span><span>MORAN’S I</span><span>GWR</span><span>RMSE</span></div><div class="plate-result"><strong>QGIS</strong><span>ARCGIS · R / sf · sp</span></div><small>ADMINISTRATIVE DONG & GRID-BASED ANALYSIS</small></div><div class="project-info"><div class="project-meta"><span>GEOSPATIAL · SPATIAL ANALYTICS</span><span>05 / 07</span></div><h3>공간정보 분석 및 공간통계</h3><p>공간정보 딥러닝 교과목에서 A를 취득하며 공간 데이터와 딥러닝의 결합을 학습. 별도 GIS 분석 프로젝트에서는 행정동·격자 데이터를 활용해 공간 패턴을 분석.</p><ul><li>공간정보 딥러닝 이론 및 실습 학습 (A)</li><li>행정동·격자 Shapefile 기반 공간 데이터 처리</li><li>Moran’s I 공간 자기상관 및 GWR 분석</li><li>RMSE 기반 모델 성능 비교, Bagging 결과 검토</li><li>강남·서초 등 지역별 공간적 이질성 해석</li></ul><div class="chips"><span>GIS</span><span>Moran’s I</span><span>GWR</span><span>R / sf</span><span>RMSE</span></div><div class="project-note">교과목의 세부 실습 주제와 사용 모델은 강의 자료를 추가 확인해 구체화할 예정입니다.</div></div></article>
-        <article class="project-card" data-category="ai system"><div class="project-art art-real-camera"><div class="art-caption">FIG. 03 / SINGLE-VIEW GEOMETRY</div><img src="assets/camera-geometry.webp" alt="카메라 영상의 도로 평면 및 거리 추정 기하학 연구 도식"><span class="art-coordinate">CAMERA GEOMETRY<br>→ BEV RECONSTRUCTION</span></div><div class="project-info"><div class="project-meta"><span>ROBOTICS · TEAM PROJECT</span><span>06 / 07</span></div><h3>스테레오 비전 기반 자율주행</h3><p>Stereo Vision의 Disparity Map을 Bird’s-eye View로 변환하고, 장애물 회피 경로 탐색 및 보행 보조 시스템에 적용한 팀 프로젝트.</p><ul><li>CGI-STEREO 기반 Disparity Map 생성</li><li>3D 포인트를 BEV로 변환해 전방 장애물 영역 파악</li><li>Global Map과 경로 탐색 결과를 결합</li><li>팀장으로 개발 조율 및 전국 경진대회 참가</li></ul><div class="chips"><span>Stereo Vision</span><span>BEV</span><span>Jetson Nano</span><span>Arduino</span></div><div class="result-callout"><strong>1st</strong><span>2023 national competition</span></div></div></article>
-        <article class="project-card" data-category="ai"><div class="research-plate"><div class="plate-kicker">FIG. 07 / SYSTEM TEST RESULTS</div><div class="plate-grid metrics"><span><b>&lt;40%</b>HUMIDITY</span><span><b>47 dB</b>NOISE</span><span><b>800→608g</b>DRYING MASS</span><span><b>22.5%</b>PTC IMPROVEMENT</span></div><small>AI CLASSIFICATION · SENSOR FEEDBACK · THERMAL CONTROL</small></div><div class="project-info"><div class="project-meta"><span>CAPSTONE · EMBEDDED AI</span><span>2024</span></div><h3>AI 신발 분류·건조 시스템</h3><p>신발 이미지 분류 결과를 센서·펠티어·히터 제어와 연동해 신발 종류에 맞는 건조·제습 모드를 선택하는 시스템 개발.</p><ul><li>MobileNet 기반 신발 분류 기능 적용</li><li>Arduino, Raspberry Pi, DHT22 센서 연동</li><li>온습도 및 건조 성능 측정, 하드웨어 개선</li></ul><div class="chips"><span>MobileNet</span><span>Arduino</span><span>Raspberry Pi</span><span>IoT</span></div><div class="result-callout"><strong>47 dB</strong><span>measured noise</span><strong>800 → 608 g</strong><span>sample drying mass</span></div></div></article>
-      </div>
-    </section>
-
-<section class="learning section" id="study">
-      <div class="section-kicker">03 / STUDY</div>
-      <div class="learning-head"><div><p class="section-overline">학습 · 실습 · 성취</p><h2>기초를 배우고,<br><span class="accent">실습으로 확인했습니다.</span></h2></div><p>학습한 이론과 실제 실습 내용을 중심으로 정리했습니다. 교과목 성적은 학업 성취를, 실습 항목은 직접 다뤄본 데이터와 도구를 보여줍니다.</p></div>
-      <div class="study-grid">
-        <article class="study-card study-feature">
-          <div class="study-top"><span>01 / 원격탐사</span><span>수강 성적 · A+</span></div>
-          <h3>원격탐사 · 위성영상의 관측 원리와 처리</h3>
-          <p>원격탐사 과목에서 A+를 취득했습니다. Landsat TM 영상을 이용해 밴드별 자료를 불러오고, 기준점(GCP)과 검사점(CP)을 선정해 Affine 변환 기반 기하보정을 실습했습니다.</p>
-          <div class="study-columns"><div><b>STUDIED</b><ul><li>다분광 원격탐사와 파장대별 특성</li><li>Landsat 및 고해상도 위성 센서 특성</li><li>광학·열적외선·레이더 원격탐사 기초</li><li>영상 좌표와 지도 좌표, 기하 왜곡</li></ul></div><div><b>HANDS-ON</b><ul><li>BIL / BIP / BSQ 형식의 밴드 자료 Import</li><li>GCP·CP 선정과 영상 내 균등 분포</li><li>1차 다항식(Affine) 변환 적용</li><li>기준영상 대비 보정 결과 및 오차 확인</li></ul></div></div>
-          <div class="study-tags"><span>Multispectral</span><span>Landsat</span><span>GCP</span><span>Geometric Correction</span><span>Image Registration</span></div>
-        </article>
-        <article class="study-card">
-          <div class="study-top"><span>02 / 공간정보 딥러닝</span><span>ACADEMIC ACHIEVEMENT</span></div>
-          <h3>공간정보 딥러닝</h3>
-          <p>공간정보 딥러닝 과목에서 A를 취득했습니다. 공간 데이터의 특성과 딥러닝 기반 분석 방법을 함께 학습했으며, 세부 실습 주제와 결과물은 강의 자료를 바탕으로 추가 정리할 예정입니다.</p>
-          <div class="achievement"><strong>A</strong><span>COURSE GRADE</span></div>
-          <div class="study-tags"><span>Spatial Data</span><span>Deep Learning</span><span>Computer Vision</span></div>
-          <small class="study-footnote">공간정보와 딥러닝의 접점 및 공간 데이터 기반 AI 분석 방법을 학습했습니다.</small>
-        </article>
-        <article class="study-card">
-          <div class="study-top"><span>03 / GIS · 공간 분석</span><span>ACADEMIC ACHIEVEMENT</span></div>
-          <h3>GIS · 공간정보 분석 및 시각화</h3>
-          <p>QGIS와 ArcGIS를 다루는 GIS 관련 교과목(QGIS·ArcGIS)에서 A+를 취득했습니다. 공간빅데이터마이닝 과목에서는 A를 받았으며, 공간 데이터 분석과 시각화의 기반을 쌓았습니다.</p>
-          <div class="achievement"><strong>A+</strong><span>GIS COURSEWORK · A+</span></div>
-          <div class="study-columns"><div><b>TOOLS</b><ul><li>QGIS 기반 공간 데이터 처리</li><li>ArcGIS 기반 공간 분석</li><li>Shapefile 등 벡터 데이터 활용</li></ul></div><div><b>APPLICATION</b><ul><li>공간 데이터 시각화 및 지도 제작</li><li>행정구역·격자 단위 데이터 분석</li><li>공간통계 및 지역별 패턴 해석</li></ul></div></div>
-          <div class="study-tags"><span>QGIS</span><span>ArcGIS</span><span>Shapefile</span><span>Spatial Analysis</span><span>Cartography</span><span>Spatial Big Data Mining · A</span></div>
-        </article>
-        <article class="study-card">
-          <div class="study-top"><span>04 / 컴퓨터 비전</span><span>동아리 활동 · 2년</span></div>
-          <h3>컴퓨터 비전 동아리 · 기초 학습에서 자율주행 영상 분석까지</h3>
-          <p>2년간 컴퓨터 비전 동아리에서 영상 처리와 인식의 기초를 학습하고, 자율주행 영상 분석 및 Stereo Vision 기반 프로젝트로 경험을 확장했습니다.</p>
-          <div class="study-columns"><div><b>FOUNDATION</b><ul><li>컴퓨터 비전 및 영상처리 기초 학습</li><li>이미지 데이터와 시각적 특징 이해</li><li>객체 인식·환경 인식 관련 학습</li></ul></div><div><b>APPLICATION</b><ul><li>자율주행 영상 데이터 분석</li><li>Stereo Vision 및 Disparity Map 기반 깊이 정보 활용</li><li>BEV 변환과 주행 경로 인식 프로젝트로 확장</li></ul></div></div>
-          <div class="study-tags"><span>Computer Vision</span><span>Autonomous Driving</span><span>Stereo Vision</span><span>BEV</span></div>
-          <small class="study-footnote">세부 알고리즘과 본인 담당 범위는 동아리 활동 기록 및 프로젝트 자료를 확인해 구체화할 예정입니다.</small>
-        </article>
-      </div>
-      <div class="learning-subhead"><span>추가 학습 방향</span><p>AI 개발·공간 분석 직무와 연결되는 학습 주제</p></div>
-      <div class="notes-grid"><a href="#capabilities"><span>AI / 01</span><strong>Semantic Segmentation</strong><small>U-Net · Encoder-Decoder · IoU / mIoU</small><b>↗</b></a><a href="#capabilities"><span>AI / 02</span><strong>Crop & Irrigation Mapping</strong><small>Time series · Optical / SAR fusion</small><b>↗</b></a><a href="#capabilities"><span>AI / 03</span><strong>Image Restoration</strong><small>Cloud / Gap masking · Inpainting · Super-resolution</small><b>↗</b></a><a href="#capabilities"><span>GEO / 01</span><strong>Raster Data Engineering</strong><small>GDAL · Rasterio · GeoTIFF · CRS</small><b>↗</b></a><a href="#capabilities"><span>GEO / 02</span><strong>SAR Processing</strong><small>Backscatter · Speckle · Calibration</small><b>↗</b></a><a href="#capabilities"><span>GEO / 03</span><strong>Model Evaluation</strong><small>IoU · F1 · mAP · PSNR / SSIM</small><b>↗</b></a></div>
-    </section>
-
-<section class="capabilities section" id="capabilities">
-      <div class="section-heading"><div><div class="section-kicker">04 / SKILLS</div><p class="section-overline">AI 개발팀 · 공간 분석팀</p><h2>프로젝트와 학습으로 쌓은<br><span class="accent">기술 기반을 정리했습니다.</span></h2></div><p class="heading-note">현재 위성운용팀에서 쌓은 위성·지상 시스템 이해를 바탕으로, 기존 연구와 프로젝트에서 확보한 영상 분석 및 공간정보 역량을 AI 개발·공간 분석 업무로 확장하고자 합니다.</p></div>
-      <div class="capability-intro"><b>핵심 기술 흐름</b><span>영상 데이터 이해 → 전처리·모델 적용 → 결과 검증 → 공간적 해석</span></div>
-      <div class="cap-grid">
-        <article class="cap-card featured"><div class="cap-number">01</div><div class="cap-icon">◉</div><h3>컴퓨터 비전 · 딥러닝</h3><p>이미지에서 특징을 추출하고, 객체와 영역을 인식하는 모델의 원리와 학습 과정을 이해합니다.</p><ul><li>합성곱 신경망(CNN)</li><li>이미지 분류 및 다중 라벨 분류</li><li>객체 탐지(Object Detection)</li><li>영상 분할(Semantic Segmentation)</li><li>학습 데이터 구성·증강·검증</li></ul><div class="skill-evidence"><b>프로젝트 경험</b><span>Modified U-Net · ResNet50 · Query2Label · MobileNet · 자율주행 영상 분석</span></div><span class="cap-foot">모델 구조 · 학습 · 성능 평가</span></article>
-        <article class="cap-card"><div class="cap-number">02</div><div class="cap-icon">⌖</div><h3>위성영상 처리 · 영상 복원</h3><p>광학 위성영상의 특성과 전처리 과정을 학습하고, 영상 품질 개선과 분석을 위한 주요 기술을 이해합니다.</p><ul><li>광학·다중분광 영상 특성</li><li>방사·기하 보정 및 영상 정합</li><li>결측 영역 탐지와 복원 개념</li><li>초해상화(Super-Resolution)</li><li>SAR 영상 특성 및 광학영상과의 차이</li></ul><div class="skill-evidence"><b>학습·확장 분야</b><span>원격탐사 A+ · Landsat 기반 위성영상 연구 · 초해상화 및 SAR 처리 원리 학습</span></div><span class="cap-foot">센서 특성 · 전처리 · 영상 복원</span></article>
-        <article class="cap-card"><div class="cap-number">03</div><div class="cap-icon">⌘</div><h3>추정 알고리즘 · 공간 분석</h3><p>영상과 공간 데이터에서 패턴을 찾아내고, 분석 결과를 좌표와 지도 위에서 해석합니다.</p><ul><li>객체 위치·크기·상태 추정</li><li>시계열 변화 및 지표 기반 추정</li><li>공간 자기상관(Moran’s I)</li><li>지리가중회귀(GWR) 및 오차 평가</li><li>래스터·벡터 처리와 지도 시각화</li></ul><div class="skill-evidence"><b>프로젝트·교과 경험</b><span>공간빅데이터마이닝 A · GIS 교과목 A+ · QGIS · ArcGIS · R</span></div><span class="cap-foot">공간 데이터 · 알고리즘 · 해석</span></article>
-      </div>
-      <div class="skill-status"><span><i class="status-dot done"></i> 실제 프로젝트·실습 경험</span><span><i class="status-dot study"></i> 교과·이론 학습 및 이해</span><span><i class="status-dot next"></i> 실무 적용을 위한 확장 분야</span></div>
-      <div class="capability-note">※ 객체 탐지, 초해상화, 결측 복원, 추정 알고리즘은 직무 연관성이 높은 기술 영역으로 구분했습니다. 직접 구현한 프로젝트와 학습·이해 단계는 각 프로젝트 상세에서 별도로 표시합니다.</div>
-    </section>
-
-<section class="intro section story-section" id="story">
-      <div class="section-kicker">참고 · 관심의 출발점</div>
-      <div class="story-layout">
-        <div class="story-copy">
-          <p class="section-overline">위성영상이 사람들의 삶에 기여할 수 있다는 가능성</p>
-          <h2>위성영상이 사람들의 삶에<br><span class="accent">도움이 될 수 있다고</span><br>생각했습니다.</h2>
-          <p>처음 인공위성에 매력을 느낀 건 플래닛 랩스(Planet Labs) 공동창업자 윌 마셜(Will Marshall)의 테드 강연을 접하면서였습니다.</p>
-          <p>작은 위성 여러 대가 지구를 반복해서 관측하고, 그 영상이 농업·재난 대응·환경 변화 파악에 활용될 수 있다는 이야기가 인상 깊었습니다. 위성은 단순히 우주에 머무는 기계가 아니라, 지구에서 일어나는 변화를 더 잘 이해하고 필요한 결정을 돕는 도구가 될 수 있었습니다.</p>
-          <p>그때부터 위성영상이 사람들의 삶에 실제로 도움이 되는 일을 하고 싶다고 생각했습니다. 위성을 만드는 기술뿐 아니라, 위성이 보내온 데이터를 해석하고 의미 있는 정보로 바꾸는 과정에도 관심을 갖게 되었습니다.</p>
-          <div class="story-quote">“보이지 않으면, 바꿀 수도 없습니다.”<small>위성 관측 데이터에 관심을 갖게 된 출발점</small></div>
-        </div>
-        <div class="story-media">
-          <div class="story-video">
-            <iframe src="https://www.youtube-nocookie.com/embed/UHkEbemburs?rel=0" title="윌 마셜의 TED 강연 - 작은 위성으로 지구의 변화를 관측하다" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-          </div>
-          <div class="video-caption"><span>영감이 된 강연 · 윌 마셜, TED</span><a href="https://www.ted.com/talks/will_marshall_tiny_satellites_show_us_the_earth_as_it_changes_in_near_real_time" target="_blank" rel="noreferrer">강연 소개 보기 ↗</a></div>
-          <div class="story-caption">위성으로 지구를 관측하는 일에서 출발해, 영상 속 정보를 분석하고 실제 문제 해결에 연결하는 일로 관심을 넓혀왔습니다.</div>
-        </div>
-      </div>
-      <div class="story-path"><div><small>관심의 시작</small><b>위성 관측</b><span>지구의 변화를 보다</span></div><i>→</i><div><small>학습과 연구</small><b>영상 분석</b><span>데이터에서 특징을 찾다</span></div><i>→</i><div><small>현재</small><b>AI · 공간 분석</b><span>정보를 해석하고 활용하다</span></div></div>
-      <div class="profile-panel">
-        <div class="profile-title"><span>기본 정보</span><span>SEOYOON LEE</span></div>
-        <div class="profile-details">
-          <div><small>현재 소속</small><strong>나라스페이스</strong><span>위성운용팀</span><span>위성 운용 및 지상 소프트웨어 업무</span></div>
-          <div><small>학력</small><strong>서울시립대학교</strong><span>기계정보공학 전공</span><span>공간정보공학 부전공 · 2025년 8월 졸업</span></div>
-          <div><small>학업 성취</small><strong>평점 3.72 / 4.5</strong><span>원격탐사 A+</span><span>GIS 관련 교과목 A+</span></div>
-        </div>
+      <div class="minimal-identity">
+        <h1 class="hero-name">이서윤</h1>
+        <p class="hero-korean-name">Seoyoon Lee</p>
+        <p class="minimal-affiliation">나라스페이스 <span>·</span> 위성운용팀</p>
       </div>
     </section>
   </main>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="script.js"></script>
 </body>
 </html>

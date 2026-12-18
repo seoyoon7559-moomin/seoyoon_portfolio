@@ -308,22 +308,14 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
         <div><h2>Selected Work</h2></div>
         
       </header>
-      <div class="worknav"><a href="#foot"><b>01 ↘</b><strong>Satellite Operations</strong><small>촬영 범위 예측 · 영상 정합 · 시험 자동화</small></a><a href="#lake"><b>02 ↘</b><strong>GeoDeepLearning</strong><small>Landsat · 이중 인코더 U-Net</small></a><a href="#vision"><b>03 ↘</b><strong>AI Development</strong><small>자율주행 · 도로 분할 · 결점 분류</small></a><a href="#projects"><b>04 ↘</b><strong>GEO Analysis</strong><small>교통 수요 예측 · 공간 통계</small></a></div><div class="workgroup" id="foot"><span class="groupnum">01 / 04</span><h3 class="groupname">Satellite Operations</h3><ul class="rows"><li class="row is-lead" id="work-foot">
+      <div class="worknav"><a href="#foot"><b>01 ↘</b><strong>Satellite Operations</strong><small>위성영상 정합 · Footprint 비교</small></a><a href="#lake"><b>02 ↘</b><strong>GeoDeepLearning</strong><small>Landsat · 이중 인코더 U-Net</small></a><a href="#vision"><b>03 ↘</b><strong>AI Development</strong><small>자율주행 · 도로 분할 · 결점 분류</small></a><a href="#projects"><b>04 ↘</b><strong>GEO Analysis</strong><small>교통 수요 예측 · 공간 통계</small></a></div><div class="workgroup" id="foot"><span class="groupnum">01 / 04</span><h3 class="groupname">Satellite Operations</h3><ul class="rows"><li class="row is-lead" id="work-foot">
           <a class="row-inner" href="orbital-footprint.html">
             <h3 class="row-title"><span class="row-title-text">Sat Footprint</span></h3>
             <div class="row-body">
-              <p class="row-desc">위성 위치·자세와 지형 기반 촬영 범위 예측 및 영상 정합</p>
+              <p class="row-desc">촬영 시각별 Footprint 예측과 위성영상·지도 정합 결과 비교</p>
               
             </div>
-            <div class="row-meta"><b class="credit">나라스페이스 · 위성운용팀</b><span>2026 · NARASPACE</span><span>Python / Java / Orekit / Rugged</span><span>DEM / GeoJSON / Cesium</span></div>
-            <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </a></li><li class="row" id="work-detector">
-          <a class="row-inner" href="payload-detector.html">
-            <h3 class="row-title"><span class="row-title-text">E3T Detector</span></h3>
-            <div class="row-body">
-              <p class="row-desc">탑재체 시험 중단 구간과 데이터 ID 자동 탐지</p>
-            </div>
-            <div class="row-meta"><span>2026 · NARASPACE</span><span>Python · ZIP Parsing · Automation</span><strong class="row-metric">10 min → 30 sec</strong></div>
+            <div class="row-meta"><b class="credit">나라스페이스 · 위성운용팀</b><span>2026 · 위성영상 정합 도구 개발</span><span>SIFT · FLANN · RANSAC</span><span>단일 장면 · 후보 771쌍 중 인라이어 279쌍</span></div>
             <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </a></li></ul></div><div class="workgroup" id="lake"><span class="groupnum">02 / 04</span><h3 class="groupname">GeoDeepLearning</h3><ul class="rows"><li class="row" id="work-lake">
           <a class="row-inner" href="landsat-lake.html">
@@ -331,9 +323,9 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
             <div class="row-body">
               <p class="row-desc">겨울철 Landsat 영상 111장 기반 천지 결빙 영역 분할</p>
             </div>
-            <div class="row-meta"><b class="credit">서울시립대학교 원격탐사연구실 LARS · 학부 인턴</b><span>Landsat 7 / 8 / 9</span><span>Landsat · PyTorch · U-Net</span><span>1,672 augmented samples</span></div>
+            <div class="row-meta"><b class="credit">서울시립대학교 원격탐사연구실 LARS · 학부 인턴</b><span>Landsat 7 / 8 / 9</span><span>Landsat · PyTorch · U-Net</span><span>학습 원본 88장 → 증강 후 1,672개</span></div>
             <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </a></li></ul></div><div class="workgroup" id="vision"><span class="groupnum">03 / 04</span><h3 class="groupname">AI Development</h3><ul class="rows"><li class="row" id="work-edge"><a class="row-inner" href="road-segmentation.html"><h3 class="row-title"><span class="row-title-text">경량 도로 분할과 BEV 변환</span></h3><div class="row-body"><p class="row-desc">경량 도로 분할과 단안 카메라 기반 BEV 변환 연구 지원</p></div><div class="row-meta"><b class="credit">마인드포지 AI 연구소 · 개발 보조 인턴</b><span>Computer Vision</span><span>BDD100K · TwinLiteNet · BEV</span><span>연구 지원</span></div><svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li><li class="row" id="work-drive">
+          </a></li></ul></div><div class="workgroup" id="vision"><span class="groupnum">03 / 04</span><h3 class="groupname">AI Development</h3><ul class="rows"><li class="row" id="work-edge"><a class="row-inner" href="road-segmentation.html"><h3 class="row-title"><span class="row-title-text">경량 도로 분할과 BEV 변환</span></h3><div class="row-body"><p class="row-desc">BDD100K 전처리 · 도로와 차선 분할 비교 실험 · BEV 변환 연구 지원</p></div><div class="row-meta"><b class="credit">마인드포지 AI 연구소 · 개발 보조 인턴</b><span>Computer Vision</span><span>BDD100K · TwinLiteNet · BEV</span><span>모델 비교 · 차선 IoU 27.90% → 31.08%</span></div><svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li><li class="row" id="work-drive">
           <a class="row-inner" href="autonomous-robot.html">
             <h3 class="row-title"><span class="row-title-text">ROS2 기반 자율주행 로봇</span></h3>
             <div class="row-body">

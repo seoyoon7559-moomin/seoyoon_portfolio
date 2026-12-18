@@ -1,0 +1,49 @@
+/* Project reading layout */
+body {word-break:keep-all;overflow-wrap:anywhere}
+body>nav,.case {width:min(88%,832px);margin:auto}
+body>nav {padding:22px 0}
+body>nav a:first-child {font-weight:700;letter-spacing:-.035em}
+body>nav a:last-child {color:var(--text-dim)}
+.case .project-head {padding:clamp(42px,6vw,78px) 0 30px}
+.case .project-head small {font:500 .84rem var(--font-mono);color:var(--accent)}
+.case h1 {margin:14px 0 16px;font:700 clamp(2rem,4.5vw,3.75rem)/1.18 var(--font-display);letter-spacing:-.045em;text-wrap:balance}
+.case .subtitle {font:400 clamp(1.03rem,1.6vw,1.19rem)/1.7 var(--font-body);max-width:41em;color:var(--text-dim);text-wrap:pretty}
+.case .refs {display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.case .refs a {display:inline-flex;align-items:center;min-height:41px;padding:8px 15px;border:1px solid var(--line-strong);border-radius:8px;font:600 .91rem var(--font-body);color:var(--text);text-decoration:none}
+.case .refs a:hover,.case .refs a:focus-visible {border-color:var(--accent);color:var(--accent)}
+.meta {margin:0;display:grid;grid-template-columns:auto 1fr 1fr;gap:20px 38px;border-block:1px solid var(--line-strong);padding:22px 0}
+.meta dt {color:var(--text-dim);font-size:.84rem;margin-bottom:6px}
+.meta dd {margin:0;font-size:.98rem;font-weight:500;line-height:1.55;color:var(--text)}
+.meta div:last-child dd {color:var(--accent)}
+.case .chapter,.case .responsibilities,.case .tech {display:block;margin:0;padding:36px 0;border:0;border-bottom:1px solid var(--line)}
+.case section h2 {margin:0 0 15px;font:700 1.38rem/1.45 var(--font-body);color:var(--text);letter-spacing:-.032em}
+.case .chapter p {font:400 1.04rem/1.88 var(--font-body);color:var(--text-dim);text-wrap:pretty}
+.case .chapter .note,.case .project-head .note {font-size:.87rem}
+.responsibilities ul {list-style:none;display:flex;flex-wrap:wrap;gap:9px;padding:0;margin:0}
+.responsibilities li {padding:7px 13px;background:color-mix(in srgb,var(--accent) 7%,var(--bg));border:1px solid color-mix(in srgb,var(--accent) 22%,var(--bg));border-radius:99px;font:500 .92rem/1.55 var(--font-body);color:var(--text)}
+.case table {width:100%;border-collapse:collapse;line-height:1.75}
+.case th,.case td {border-bottom:1px solid var(--line);padding:12px 16px;text-align:left;vertical-align:top}
+.case th {color:var(--text);font-weight:600;width:24%;background:var(--bg-raise)}
+.case td {color:var(--text-dim)}
+.case .chapter figure {margin:24px 0 0}
+.case figure img,.case figure video {display:block;width:100%;max-width:100%;max-height:70vh;object-fit:contain;border-radius:8px;background:var(--bg-raise)}
+.case .exhibit h3 {color:var(--text);font-weight:500}
+.case .chapter .bars,.case .scores {padding:18px 24px;background:var(--bg-raise);border-radius:10px}
+.case .chapter .bars>div,.case .scores div {font-size:.97rem}
+.case .chapter .bars>div:last-child {margin-bottom:0}
+.case .pager {padding:34px 0 70px;line-height:1.6}
+@media(max-width:680px){
+ .meta {display:block;padding:16px 0}
+ .meta>div {display:grid;grid-template-columns:72px 1fr;gap:8px;align-items:baseline}
+ .meta>div+div {margin-top:10px}
+ .meta dt {margin:0}
+ .meta dd {font-size:.93rem}
+ .case .chapter,.case .responsibilities,.case .tech {padding-block:28px}
+ .case section h2 {font-size:1.24rem}
+ .case .chapter p {font-size:1rem}
+ .case .chapter .bars,.case .scores {padding:12px}
+ .case th,.case td {font-size:.9rem;padding:10px 8px}
+ .case th {width:30%}
+ .case .labels button {font-size:.78rem;padding:7px}
+ .case .responsibilities li {font-size:.86rem;padding:6px 10px}
+}

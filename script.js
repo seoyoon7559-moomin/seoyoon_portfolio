@@ -129,7 +129,7 @@
     footprint.setAttribute("transform","translate("+tx+" "+ty+") rotate("+degrees+") scale("+scale+")");
     satellite.setAttribute("transform", "translate(" + sx + " " + sy + ") rotate(" + (-10 + pointer.x * 10) + ")");
     if (readout) readout.textContent = "16°";
-    if (orbitReadout) orbitReadout.textContent = "LEO · " + (510 + 0.8 * Math.sin(tick * 0.25)).toFixed(1) + " km";
+    if (orbitReadout) orbitReadout.textContent = "LEO · " + (510 + 0.8 * pointer.y + 0.3 * pointer.x).toFixed(1) + " km";
     if (crosshair) crosshair.style.transform = "translate(calc(-50% + " + (pointer.x * 16) + "px), calc(-50% + " + (pointer.y * 16) + "px))";
     if (!document.hidden && !reducedMotion) frame = requestAnimationFrame(render);
   }

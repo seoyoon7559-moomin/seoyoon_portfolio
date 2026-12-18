@@ -696,3 +696,58 @@ html{--pointer-x:0px;--pointer-y:0px}
 :root[data-theme="day"] .hero-live-readout{color:#34473d}
 @media(max-width:760px){.theme-toggle{margin:12px 0 4px;align-self:flex-start}:root[data-theme="day"] .topbar{background:rgba(235,235,227,.95)}.hero-live-readout{right:5%;bottom:10%;transform:scale(.85);transform-origin:right bottom}.hero-crosshair{display:none}}
 @media(prefers-reduced-motion:reduce){.reveal-on-scroll,.project-card,.work-card,.study-card,.cap-card{transition:none;transform:none;opacity:1}.scroll-cue i{animation:none}}
+
+/* --- Refined orbital hero: a designed simulation, not a stock satellite photo --- */
+.profile-hero{background:radial-gradient(ellipse at 78% 46%,#142b32 0%,#0c141b 42%,#090d12 78%);isolation:isolate}
+.hero-space{inset:0 0 0 36%;background:radial-gradient(ellipse at 63% 53%,rgba(55,123,122,.18),transparent 55%);pointer-events:auto;cursor:crosshair}
+.orbital-scene{position:absolute;width:min(76vw,1080px);height:100%;right:-4%;top:0;overflow:visible;filter:drop-shadow(0 0 22px rgba(110,214,198,.08))}
+.planet-surface{animation:planetDrift 34s linear infinite;transform-origin:610px 435px}
+@keyframes planetDrift{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}
+.orbit-track{animation:orbitDash 22s linear infinite}
+.orbit-track-2{animation:orbitDash 28s linear infinite reverse}
+@keyframes orbitDash{to{stroke-dashoffset:-110}}
+#fovBeam{transition:d .24s ease;filter:drop-shadow(0 0 8px rgba(155,231,215,.2))}
+#groundFootprint{transition:cx .24s ease,cy .24s ease}
+#satelliteModel{transition:transform .24s ease}
+.scene-label{font:10px 'DM Mono',monospace;letter-spacing:2px;fill:#b7d9d2}
+.scene-sub{font:8px 'DM Mono',monospace;letter-spacing:1.4px;fill:#82b9b0}
+.hero-crosshair{left:70%;top:52%;pointer-events:none}
+.hero-live-readout{right:5.5%;bottom:17%;z-index:2;pointer-events:none}
+.glass-circle{width:42px;height:42px;display:inline-grid;place-items:center;border-radius:50%;padding:0;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.075);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);color:#edf5f1;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 5px 22px rgba(0,0,0,.12);transition:transform .25s,border-color .25s,background .25s}
+.glass-circle:hover{transform:translateY(-2px) scale(1.04);border-color:rgba(164,232,220,.65);background:rgba(164,232,220,.14)}
+.theme-toggle{cursor:pointer;font-size:18px}
+.theme-icon{font-size:19px;color:#d7eee8}
+nav .nav-contact{border:1px solid rgba(255,255,255,.2);padding:0;color:#e7f2ee;font-size:18px}
+.glass-cta{height:48px;min-width:48px;padding:0 8px 0 19px;border-radius:28px;display:inline-flex;align-items:center;gap:20px;background:rgba(224,244,237,.12)!important;border:1px solid rgba(224,244,237,.24);color:#f3f7f4!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 35px rgba(0,0,0,.14)}
+.glass-cta span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);margin:0!important}
+.topbar{background:rgba(10,15,20,.48);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%)}
+.brand-mark{border-radius:50%;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22);color:#c7e9df}
+nav a{transition:color .2s}
+nav .nav-contact{margin-left:2px}
+.hero-grid-overlay{opacity:.28}
+.hero-stars{opacity:.5}
+.hero-scan{display:none}
+.hero-satellite{display:none}
+.hero-live-readout span{color:#9ce0d2}
+.hero-live-readout b{font-size:10px;color:#e1eee9}
+.hero-live-readout small{color:#8ea69f}
+:root[data-theme="day"] .profile-hero{background:radial-gradient(ellipse at 78% 45%,#d4e5df 0%,#e9eee8 44%,#e4e7df 82%)}
+:root[data-theme="day"] .orbital-scene{filter:drop-shadow(0 12px 35px rgba(38,89,79,.12))}
+:root[data-theme="day"] .scene-label{fill:#365b54}
+:root[data-theme="day"] .scene-sub{fill:#557f75}
+:root[data-theme="day"] .glass-circle{background:rgba(255,255,255,.36);border-color:rgba(46,77,67,.2);color:#344d43;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 5px 22px rgba(45,68,56,.08)}
+:root[data-theme="day"] .theme-icon{color:#557f75}
+:root[data-theme="day"] nav .nav-contact{color:#344d43}
+:root[data-theme="day"] .glass-cta{background:rgba(255,255,255,.4)!important;border-color:rgba(50,86,73,.22);color:#263e35!important}
+:root[data-theme="day"] .glass-cta span{background:rgba(52,92,78,.12)}
+@media(max-width:900px){.orbital-scene{width:82vw;right:-17%}.hero-space{inset:0 0 0 28%}.hero-live-readout{right:3%;bottom:12%}}
+@media(max-width:640px){
+ .profile-hero{min-height:920px;padding-top:125px;align-items:flex-start}
+ .hero-space{inset:36% -10% 5% 0;opacity:.85}
+ .orbital-scene{width:112vw;height:100%;right:-21%;top:0}
+ .hero-content{width:100%;padding-bottom:220px}
+ .hero-live-readout{right:8%;bottom:7%;transform:scale(.82);transform-origin:right bottom}
+ .hero-crosshair{display:none}
+ nav .theme-toggle{align-self:center;margin:12px 0}
+}
+@media(prefers-reduced-motion:reduce){.planet-surface,.orbit-track,.orbit-track-2{animation:none}#fovBeam,#groundFootprint,#satelliteModel{transition:none}}

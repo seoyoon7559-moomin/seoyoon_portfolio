@@ -369,3 +369,33 @@ nav .nav-contact{border-color:rgba(155,77,255,.55)}
 .story-path b{color:#f3eff8}
 .story-path>i{color:#bd8cff}
 @media(max-width:760px){.topbar{background:rgba(5,5,6,.97)}}
+
+
+/* First screen: profile-led composition inspired by the reference portfolio */
+.profile-hero{min-height:760px;display:flex;align-items:center;padding:130px clamp(28px,7vw,110px) 90px}
+.profile-hero-inner{position:relative;z-index:2;width:min(1240px,100%);margin:0 auto;display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(38px,7vw,100px);align-items:center}
+.profile-identity{padding:24px 0}
+.profile-identity .hero-index{font-size:11px;letter-spacing:.16em;margin-bottom:28px;color:#aaa6b1}
+.profile-identity .hero-index span{color:#9b4dff;padding:0 7px}
+.profile-identity .eyebrow{margin-bottom:22px}
+.profile-identity h1{font-size:clamp(76px,10vw,142px);line-height:.98;letter-spacing:-.085em;font-weight:800;margin:0;color:#fff}
+.name-period{color:#a45cff}
+.profile-role{margin:22px 0 0;font-size:18px;letter-spacing:-.03em;color:#e5e1eb}
+.profile-role b{font-weight:700;color:#c69aff;margin-left:7px}
+.profile-intro{font-size:15px;line-height:2;color:#c8c4ce;margin:28px 0 22px;word-break:keep-all}
+.profile-education{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:#9e9aa6;font-size:11px}
+.profile-education i{width:3px;height:3px;border-radius:50%;background:#9b4dff}
+.profile-identity .hero-actions{margin-top:34px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.profile-skills{border:1px solid #393640;background:linear-gradient(145deg,rgba(25,24,30,.96),rgba(13,13,16,.96));padding:25px 28px 20px;box-shadow:0 28px 70px rgba(0,0,0,.28)}
+.profile-skills-head{display:flex;justify-content:space-between;padding-bottom:17px;border-bottom:1px solid #3a3740;font:10px 'DM Mono',monospace;letter-spacing:.12em;color:#aaa6b1}
+.profile-skills-head span:last-child{color:#bd8cff}
+.profile-skill{display:grid;grid-template-columns:40px 1fr;gap:14px;padding:23px 0;border-bottom:1px solid #302e35}
+.profile-skill-no{font:12px 'DM Mono',monospace;color:#bd8cff;padding-top:3px}
+.profile-skill h2{font-size:17px;letter-spacing:-.035em;color:#f7f5fa;margin:0 0 7px}
+.profile-skill p{font-size:12px;line-height:1.7;color:#b5b1bd;margin:0 0 12px}
+.profile-tags{display:flex;gap:6px;flex-wrap:wrap}
+.profile-tags span{font:10px 'DM Mono',monospace;color:#d1b2f3;border:1px solid #51445f;background:#211b29;padding:5px 8px}
+.profile-skill-foot{padding-top:17px;font-size:10px;line-height:1.7;color:#85818d;word-break:keep-all}
+.profile-hero .hero-bottom{position:absolute;left:clamp(28px,7vw,110px);right:clamp(28px,7vw,110px);bottom:24px}
+@media(max-width:900px){.profile-hero{padding-top:115px}.profile-hero-inner{grid-template-columns:1fr;gap:36px}.profile-identity{padding-bottom:0}.profile-skills{max-width:680px}.profile-hero{min-height:auto;padding-bottom:100px}}
+@media(max-width:600px){.profile-hero{padding:105px 22px 85px}.profile-identity h1{font-size:82px}.profile-role{font-size:16px}.profile-intro{font-size:13px}.desktop-break{display:none}.profile-skills{padding:20px 17px}.profile-skill{grid-template-columns:28px 1fr;gap:10px;padding:19px 0}.profile-skill h2{font-size:15px}.profile-hero .hero-bottom{left:22px;right:22px;bottom:18px}.profile-identity .hero-actions{gap:15px}}

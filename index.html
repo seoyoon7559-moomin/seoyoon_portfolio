@@ -1,53 +1,68 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b0d10">
-<meta name="description" content="이서윤 — 나라스페이스 위성운용팀">
-<title>이서윤 | 나라스페이스</title>
-<script>
-(()=>{let t='dark';try{t=localStorage.getItem('seoyoon-theme')||'dark'}catch(e){}document.documentElement.dataset.theme=t})();
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Seoyoon Lee">
+  <title>Seoyoon Lee</title>
+  <script>
+    (() => {
+      let theme = "dark";
+      try { theme = localStorage.getItem("seoyoon-theme") || "dark"; } catch (error) {}
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body class="page-home">
-<header class="site-header">
- <div class="header-inner">
-  <a href="#home" class="site-title" aria-label="이서윤">이서윤</a>
-  <nav class="site-nav" aria-label="테마 설정">
-   <button class="theme-toggle" id="themeToggle" type="button" aria-label="라이트 모드로 전환">
-    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
-    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-   </button>
-  </nav>
- </div>
-</header>
-<main id="main">
-<section class="hero" id="home" aria-label="이서윤 — 나라스페이스 위성운용팀">
- <div class="hero-satellite-image" role="img" aria-label="지구 궤도 위에 떠 있는 대형 관측 위성 이미지"></div>
- <div class="hero-scrim" aria-hidden="true"></div>
- <dl class="hud" aria-hidden="true">
-  <div><dt>MISSION</dt><dd>EARTH OBSERVATION</dd></div>
-  <div><dt>PLATFORM</dt><dd>LEO / OPTICAL</dd></div>
-  <div><dt>SENSOR</dt><dd>FIELD OF VIEW</dd></div>
- </dl>
- <div class="hero-inner">
-  <h1 class="hero-name"><span class="hero-name-line">이서윤</span></h1>
-  <p class="hero-subname">SEOYOON LEE</p>
-  <p class="hero-affiliation">나라스페이스 <span>·</span> 위성운용팀</p>
- </div>
- <p class="hero-hint"><span class="hero-hint-in"><span class="hint-dot"></span> INTERACTIVE ORBITAL SIMULATION <span class="hint-key">MOVE POINTER TO EXPLORE</span></span></p>
-</section>
-</main>
-<script>
-(() => {
- const button=document.getElementById('themeToggle'),root=document.documentElement;
- const apply=theme=>{root.dataset.theme=theme;try{localStorage.setItem('seoyoon-theme',theme)}catch(e){}button.setAttribute('aria-label',theme==='dark'?'라이트 모드로 전환':'다크 모드로 전환')};
- button.addEventListener('click',()=>apply(root.dataset.theme==='dark'?'light':'dark'));
-})();
-</script>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-title" href="#home" aria-label="Seoyoon Lee">SEOYOON LEE</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M20.5 15.4A8.8 8.8 0 0 1 8.6 3.5 8.9 8.9 0 1 0 20.5 15.4Z"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>
+        </svg>
+      </button>
+    </div>
+  </header>
 
-</body></html>
+  <main id="home">
+    <section class="hero" aria-label="Seoyoon Lee">
+      <img
+        class="hero-image"
+        src="https://svs.gsfc.nasa.gov/vis/a010000/a013200/a013259/Landsat9_still_SW2.jpg"
+        alt=""
+        fetchpriority="high"
+      >
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
+        <h1 class="hero-title">Seoyoon Lee</h1>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById("themeToggle");
+      const applyTheme = (theme) => {
+        root.dataset.theme = theme;
+        try { localStorage.setItem("seoyoon-theme", theme); } catch (error) {}
+        button.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+      };
+      button.addEventListener("click", () => {
+        applyTheme(root.dataset.theme === "dark" ? "light" : "dark");
+      });
+      applyTheme(root.dataset.theme || "dark");
+    })();
+  </script>
+</body>
+</html>

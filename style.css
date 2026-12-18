@@ -509,3 +509,7 @@ img { display: block; max-width: 100%; }
 .chat-place { display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:9px;border-top:1px solid rgba(190,220,208,.2);color:#e4eee8; }
 .chat-place b { font:600 15px var(--display);letter-spacing:.1em; }
 .chat-place span { color:#9bb7ad;font:7px var(--mono);letter-spacing:.08em;text-align:right; }
+
+
+/* Allow touch interaction on the orbital illustration without blocking vertical page scroll. */
+.orbital-visual { touch-action: pan-y; }

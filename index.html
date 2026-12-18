@@ -27,7 +27,7 @@
 </header>
 <main id="main">
 <section class="hero" id="home" aria-label="이서윤 — 나라스페이스 위성운용팀">
- <canvas class="hero-canvas" id="spaceCanvas" role="img" aria-label="지구 주위를 공전하는 소형 위성과 지표면에 투영되는 촬영 영역의 3차원 시뮬레이션"></canvas>
+ <div class="hero-satellite-image" role="img" aria-label="지구 궤도 위에 떠 있는 대형 관측 위성 이미지"></div>
  <div class="hero-scrim" aria-hidden="true"></div>
  <dl class="hud" aria-hidden="true">
   <div><dt>MISSION</dt><dd>EARTH OBSERVATION</dd></div>
@@ -49,56 +49,5 @@
  button.addEventListener('click',()=>apply(root.dataset.theme==='dark'?'light':'dark'));
 })();
 </script>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
-const canvas=document.getElementById('spaceCanvas'),hero=canvas.closest('.hero');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
-const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,1.0,9.8);
-scene.add(new THREE.AmbientLight(0x9bb7c9,1.45));
-const key=new THREE.DirectionalLight(0xe2f5ff,2.2);key.position.set(-4,3,5);scene.add(key);
-const rim=new THREE.PointLight(0x3faaa9,22,18);rim.position.set(3,-2,-3);scene.add(rim);
-const earthGroup=new THREE.Group();scene.add(earthGroup);
-const loader=new THREE.TextureLoader();
-const earthMap=loader.load('https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg');earthMap.colorSpace=THREE.SRGBColorSpace;
-const earth=new THREE.Mesh(new THREE.SphereGeometry(2.35,96,96),new THREE.MeshStandardMaterial({map:earthMap,roughness:1,metalness:0}));
-earthGroup.add(earth);
-const cloudMap=loader.load('https://threejs.org/examples/textures/planets/earth_clouds_1024.png');
-const clouds=new THREE.Mesh(new THREE.SphereGeometry(2.375,64,64),new THREE.MeshStandardMaterial({map:cloudMap,transparent:true,opacity:.19,depthWrite:false}));earthGroup.add(clouds);
-const atmosphere=new THREE.Mesh(new THREE.SphereGeometry(2.43,64,64),new THREE.MeshBasicMaterial({color:0x5eaaa9,transparent:true,opacity:.12,side:THREE.BackSide}));earthGroup.add(atmosphere);
-const stars=new THREE.Points(new THREE.BufferGeometry(),new THREE.PointsMaterial({color:0xb8d1d4,size:.018,transparent:true,opacity:.72}));
-const starPos=[];for(let i=0;i<1400;i++){const r=12+Math.random()*15,a=Math.random()*Math.PI*2,z=Math.random()*2-1,q=Math.sqrt(1-z*z);starPos.push(r*q*Math.cos(a),r*z,r*q*Math.sin(a))}
-stars.geometry.setAttribute('position',new THREE.Float32BufferAttribute(starPos,3));scene.add(stars);
-const satellite=new THREE.Group();scene.add(satellite);
-const body=new THREE.Mesh(new THREE.BoxGeometry(.32,.25,.28),new THREE.MeshStandardMaterial({color:0xc5c9bf,metalness:.72,roughness:.3}));satellite.add(body);
-const gold=new THREE.Mesh(new THREE.BoxGeometry(.13,.13,.3),new THREE.MeshStandardMaterial({color:0xb79b68,metalness:.65,roughness:.32}));satellite.add(gold);
-const panelMat=new THREE.MeshStandardMaterial({color:0x24566d,metalness:.55,roughness:.38,emissive:0x092434,emissiveIntensity:.25});
-for(const side of [-1,1]){const panel=new THREE.Mesh(new THREE.BoxGeometry(.86,.035,.48),panelMat);panel.position.x=side*.64;satellite.add(panel);for(let k=0;k<4;k++){const line=new THREE.Mesh(new THREE.BoxGeometry(.012,.04,.48),new THREE.MeshBasicMaterial({color:0x83b6c1}));line.position.set(side*(.3+k*.22),0,0);satellite.add(line)}}
-const antenna=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.48,8),new THREE.MeshStandardMaterial({color:0xd9c69e}));antenna.position.y=.34;satellite.add(antenna);
-const orbit=new THREE.Mesh(new THREE.TorusGeometry(3.25,.006,8,240),new THREE.MeshBasicMaterial({color:0x80b9b4,transparent:true,opacity:.43}));orbit.rotation.x=1.1;orbit.rotation.y=-.32;earthGroup.add(orbit);
-const footprint=new THREE.Group();earthGroup.add(footprint);
-const footprintMesh=new THREE.Mesh(new THREE.CircleGeometry(.34,48),new THREE.MeshBasicMaterial({color:0x9debd6,transparent:true,opacity:.34,side:THREE.DoubleSide,depthWrite:false}));footprint.add(footprintMesh);
-const ring=new THREE.Mesh(new THREE.RingGeometry(.34,.43,64),new THREE.MeshBasicMaterial({color:0xb5f2dc,transparent:true,opacity:.88,side:THREE.DoubleSide}));ring.position.z=.003;footprint.add(ring);
-const grid=new THREE.GridHelper(.62,8,0xc1f6e8,0x9debd6);grid.rotation.x=Math.PI/2;grid.position.z=.006;grid.material.transparent=true;grid.material.opacity=.22;footprint.add(grid);
-const beamMat=new THREE.MeshBasicMaterial({color:0x8fe8d2,transparent:true,opacity:.12,side:THREE.DoubleSide,depthWrite:false});
-const beamGeo=new THREE.BufferGeometry();const beam=new THREE.Mesh(beamGeo,beamMat);scene.add(beam);
-let pointer={x:0,y:0},target={x:0,y:0},t=0;
-hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();target.x=(e.clientX-r.left)/r.width-.5;target.y=(e.clientY-r.top)/r.height-.5});
-hero.addEventListener('pointerleave',()=>{target.x=0;target.y=0});
-function resize(){const w=hero.clientWidth,h=hero.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
-new ResizeObserver(resize).observe(hero);resize();
-function animate(){requestAnimationFrame(animate);t+=.003;pointer.x+=(target.x-pointer.x)*.025;pointer.y+=(target.y-pointer.y)*.025;
- earthGroup.rotation.y=t*.22+pointer.x*.16;earthGroup.rotation.x=-.12+pointer.y*.1;clouds.rotation.y=-t*.018;
- const a=t*.52+pointer.x*.38;const orbitR=3.25;
- satellite.position.set(Math.cos(a)*orbitR,Math.sin(a*1.18)*.62,Math.sin(a)*orbitR*.72);satellite.lookAt(0,0,0);satellite.rotateZ(.24);
- const local=new THREE.Vector3(Math.cos(a)*2.36,Math.sin(a*1.18)*1.65,Math.sin(a)*1.7).normalize().multiplyScalar(2.37);
- footprint.position.copy(local);footprint.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),local.clone().normalize());
- const start=satellite.position.clone(),end=local.clone().applyMatrix4(earthGroup.matrixWorld);
- const p0=start.clone().applyMatrix4(earthGroup.matrixWorld);const mid=p0.clone().add(end).multiplyScalar(.5).add(new THREE.Vector3(0,.35,0));
- beamGeo.setFromPoints([p0,mid,end]);
- stars.rotation.y=-t*.008;
- renderer.render(scene,camera)}
-animate();
-</script>
+
 </body></html>

@@ -84,7 +84,6 @@
   if (!beam || !left || !right || !footprint || !satellite) return;
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = window.matchMedia("(pointer: fine)").matches;
   let pointer = { x: 0, y: 0 };
   let target = { x: 0, y: 0 };
   let frame = 0;
@@ -97,8 +96,11 @@
     const delta = Math.min(40, now - last);
     last = now;
     tick += delta * (reducedMotion ? 0 : 0.00022);
-    pointer.x += (target.x - pointer.x) * 0.075;
-    pointer.y += (target.y - pointer.y) * 0.075;
+    if (reducedMotion) { pointer.x = target.x; pointer.y = target.y; }
+    else {
+      pointer.x += (target.x - pointer.x) * 0.075;
+      pointer.y += (target.y - pointer.y) * 0.075;
+    }
 
     const sx = 430 + Math.sin(tick) * 17 + pointer.x * 38;
     const sy = 168 + Math.cos(tick * 0.72) * 8 + pointer.y * 17;
@@ -143,10 +145,14 @@
   }
   function reset() { target.x = 0; target.y = 0; }
 
-  if (finePointer) {
-    visual.addEventListener("pointermove", onMove);
-    visual.addEventListener("pointerleave", reset);
-  }
+  visual.addEventListener("pointermove", (event) => {
+    onMove(event);
+    if (reducedMotion) render(performance.now());
+  });
+  visual.addEventListener("pointerleave", () => {
+    reset();
+    if (reducedMotion) render(performance.now());
+  });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) cancelAnimationFrame(frame);
     else if (!reducedMotion) { last = 0; frame = requestAnimationFrame(render); }

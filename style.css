@@ -65,7 +65,7 @@ svg { display: block; }
   height: 4px;
   background: linear-gradient(90deg, #19cfc8, #399bae 30%, #5275a0 52%, #694c91 74%, #7e2983 96%);
   pointer-events: none;
-  transform: scaleX(0); transform-origin: left;
+  clip-path: inset(0 100% 0 0);
 }
 .site-header {
   position: fixed; z-index: 100; inset: 0 0 auto;

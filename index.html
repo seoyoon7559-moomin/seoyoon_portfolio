@@ -19,20 +19,20 @@
     <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span></button>
     <nav id="nav">
       <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#study">Study</a><a href="#capabilities">Skills</a><a href="#story">About</a>
-      <a class="nav-contact" href="mailto:seoyoon7559@gmail.com">연락하기 ↗</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="주간 모드로 전환" aria-pressed="false"><span class="theme-icon">☼</span><span class="theme-label">DAY MODE</span></button><a class="nav-contact" href="mailto:seoyoon7559@gmail.com">연락하기 ↗</a>
     </nav>
   </header>
 
   <main>
 
 <section class="hero section profile-hero" id="home" aria-label="Introduction">
-  <div class="hero-space" aria-hidden="true">
+  <div class="hero-space" id="heroSpace" aria-hidden="true"><div class="hero-grid-overlay"></div><div class="hero-stars"></div><div class="hero-crosshair"></div>
     <div class="hero-earth"><img src="https://assets.science.nasa.gov/dynamicimage/assets/science/cds/creative/calendars/2025/nasa-april-2025-pace-thumbnail.jpg?crop=faces%2Cfocalpoint&fit=crop&h=1500&w=2000" alt=""></div>
     <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
     <div class="hero-scan"></div>
     <div class="hero-coordinate coordinate-a">37°34' N<br>127°03' E</div>
     <div class="hero-coordinate coordinate-b">EARTH OBSERVATION<br>GEO · AI · VISION</div>
-    <div class="hero-satellite">✦<span>LEO / ORBITAL VIEW</span></div>
+    <div class="hero-satellite">✦<span>LEO / ORBITAL VIEW</span></div><div class="hero-live-readout"><span>LIVE ORBITAL VIEW</span><b id="heroCoordinates">37.5665° N&nbsp; 126.9780° E</b><small>EARTH OBSERVATION / 550 KM</small></div>
   </div>
   <div class="hero-content">
     <p class="hero-index">PORTFOLIO <span>2026</span> <i></i> SEOYOON LEE</p>
@@ -48,7 +48,7 @@
     </div>
     <div class="hero-links"><a class="hero-primary" href="#experience">Explore Portfolio <span>↘</span></a><a href="mailto:seoyoon7559@gmail.com">Email ↗</a><a href="https://github.com/seoyoon7559-moomin" target="_blank" rel="noreferrer">GitHub ↗</a></div>
   </div>
-  <div class="hero-footer"><span>이서윤 · 나라스페이스 위성운용팀</span><span>FROM SATELLITE OPERATIONS TO GEO AI</span><span>SCROLL TO EXPLORE ↓</span></div>
+  <div class="hero-footer"><span>이서윤 · 나라스페이스 위성운용팀</span><span>FROM SATELLITE OPERATIONS TO GEO AI</span><span class="scroll-cue"><i></i> SCROLL TO EXPLORE</span></div>
 </section>
 
 <section class="experience section" id="experience">

@@ -135,3 +135,80 @@ nav a{color:#667773}nav a:hover{color:#2d7769}nav .nav-contact{color:#39786c;bor
 .plate-grid.metrics>span{display:flex;flex-direction:column;gap:5px;font-size:7px;letter-spacing:.08em}
 .plate-grid.metrics b{font:17px var(--mono);color:#4c8878;letter-spacing:0}
 @media(max-width:600px){.research-plate{height:215px;min-height:215px;padding:20px 16px 15px}.plate-flow{gap:6px}.plate-flow span{padding:8px;font-size:8px}.plate-grid>span{padding:9px}}
+
+
+/* Reference palette: paper gray, charcoal, restrained lime accent.
+   Inspired by the user's original T.P.O project presentation; no synthetic AI decoration. */
+:root{
+ --ink:#292a27;--navy:#292a27;--navy2:#353632;--paper:#eeefeb;--white:#fbfbf8;
+ --muted:#77796f;--line:#d7d8d1;--teal:#718a50;--lime:#b9e63c;--blue:#9da99a;
+}
+body{background:#eeefeb;color:#292a27}
+.topbar{background:rgba(41,42,39,.96);border-bottom:1px solid rgba(255,255,255,.1);box-shadow:none;color:#f5f5ef}
+.brand{color:#f5f5ef}.brand-mark{border-color:#b9e63c;color:#b9e63c}
+.brand-sub{color:#a6a79e}
+nav a{color:#c2c3ba}nav a:hover{color:#c5ec50}
+nav .nav-contact{color:#c5ec50;border-color:rgba(197,236,80,.5)}
+.progress{background:#b9e63c}
+.hero{
+ background-color:#ededeb;color:#292a27;
+ background-image:
+  radial-gradient(rgba(50,50,45,.055) .65px,transparent .65px),
+  linear-gradient(135deg,#f4f4f1 0%,#e9eae7 58%,#e3e5e0 100%);
+ background-size:5px 5px,100% 100%;
+}
+.hero-atmosphere{
+ background-image:linear-gradient(rgba(55,58,49,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(55,58,49,.045) 1px,transparent 1px);
+}
+.eyebrow{color:#596b3d}.pulse{background:#b9e63c;box-shadow:0 0 0 5px rgba(185,230,60,.17)}
+.hero-index{color:#77796f}
+.hero h1{color:#292a27}
+.hero h1 em{color:#647b3f}
+.hero-lead{color:#565950}
+.hero-focus{color:#63675b}
+.hero-focus i{background:#9cae67}
+.button-light{background:#292a27;border:1px solid #292a27;color:#f7f7f1;box-shadow:none}
+.button-light:hover{background:#4a4c42}
+.text-link{color:#55574e}.text-link span{color:#718a50}
+.hero-credentials{color:#77796f}
+.hero-figure{background:rgba(255,255,252,.72);border:1px solid rgba(255,255,255,.92);box-shadow:0 18px 55px rgba(38,39,34,.1),inset 0 1px 0 white}
+.figure-head{color:#707269;border-color:#d9dbd2}
+.hero-figure figcaption{color:#55584d}
+.figure-source{color:#85877d;border-color:#dedfd8}
+.glass-note{background:rgba(250,250,246,.88);border:1px solid #fff;box-shadow:0 10px 30px rgba(38,39,34,.09)}
+.glass-note small{color:#77796f}.glass-note strong{color:#465537}.glass-note span{color:#85877d}
+.hero-coordinate,.hero-coordinate span,.hero-bottom{color:#77796f}
+.intro,.projects,.experience{background:#f7f7f3}
+.capabilities,.remote,.learning{background:#e9eae5}
+.section-kicker{color:#73756a}
+.section-overline{color:#77796f}
+.accent{color:#6b813e}
+.intro h2,.section-heading h2,.map-copy h2,.remote h2,.learning h2,.contact h2{color:#292a27}
+.cap-card{background:#f8f8f4;border-color:#d8d9d1;box-shadow:none;border-radius:3px}
+.cap-card.featured{background:#33342f;color:#f5f5ef}
+.cap-icon{color:#718a50}
+.cap-card li{color:#5f6258}
+.cap-foot{color:#77796f}
+.map-section{background:#343530;color:#f5f5ef}
+.map-copy>p:not(.section-overline){color:#c3c4bb}
+.map-legend{color:#c0c1b7}
+.project-card,.study-card{border-radius:3px;border-color:#d9dad3;box-shadow:none;background:#f9f9f6}
+.project-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(30,31,27,.07)}
+.project-info{background:#f9f9f6}
+.project-info h3{color:#292a27}
+.project-info p,.project-info ul{color:#5d5f56}
+.project-meta{color:#76786e}
+.chips span{background:#f0f1eb;border-color:#d7d9ce;color:#596b3d;border-radius:2px}
+.result-callout strong{color:#637b3e}
+.research-plate{background-color:#e9eae5;background-image:radial-gradient(rgba(50,50,45,.05) .6px,transparent .6px),linear-gradient(135deg,#f2f2ee,#e7e8e2);background-size:5px 5px,100% 100%;border-bottom:1px solid #d4d5cd;color:#4c4e45}
+.plate-kicker{color:#77796f}
+.plate-flow span{border:1px solid #c9cbbf;background:rgba(255,255,250,.75);color:#4d5f34;border-radius:2px}
+.plate-flow b{color:#7a8d4b}
+.plate-result{border-color:#d2d4c9}
+.plate-result strong{color:#647b3e}
+.plate-result span,.research-plate>small{color:#77796f}
+.plate-grid>span{border:1px solid #d0d2c8;background:rgba(255,255,250,.65);color:#596b3d}
+.filter{border-radius:2px;border-color:#d2d4cb;color:#686a60}
+.filter.active{background:#33342f;border-color:#33342f;color:#c5ec50}
+.profile-panel{background:rgba(255,255,250,.72);border:1px solid #fff;border-radius:3px;box-shadow:0 10px 30px rgba(30,31,27,.04)}
+@media(max-width:760px){.topbar{background:rgba(41,42,39,.97)}}

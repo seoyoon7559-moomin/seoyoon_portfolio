@@ -25,24 +25,28 @@
 
   <main>
     <section class="hero section" id="home">
-      <div class="hero-grid"></div>
+      <div class="hero-atmosphere"></div>
       <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> ENGINEERING PORTFOLIO · 2026</div>
-        <h1>Understanding Earth.<br><em>Engineering Intelligence.</em></h1>
-        <p class="hero-lead">위성영상과 공간정보를 이해하고, 데이터를 분석 가능한 형태로 연결하는 엔지니어 이서윤입니다.</p>
-        <div class="hero-tags"><span>REMOTE SENSING</span><span>DEEP LEARNING</span><span>GEOSPATIAL ANALYSIS</span></div>
-        <div class="hero-actions"><a class="button button-light" href="#projects">Explore projects <b>↘</b></a><a class="text-link" href="#about">Discover my approach <span>→</span></a></div>
+        <div class="eyebrow"><span class="pulse"></span> GEOAI · EARTH OBSERVATION · 2026</div>
+        <p class="hero-index">PORTFOLIO / SEOYOON LEE</p>
+        <h1>GeoAI &amp;<br><em>Satellite Imaging.</em></h1>
+        <p class="hero-lead">위성 카메라가 관측한 지구의 신호를 이해하고, 영상 데이터와 공간정보를 AI 분석으로 연결합니다.</p>
+        <div class="hero-focus"><span>REMOTE SENSING</span><i></i><span>COMPUTER VISION</span><i></i><span>SPATIAL ANALYTICS</span></div>
+        <div class="hero-actions"><a class="button button-light" href="#projects">RESEARCH &amp; PROJECTS <b>↘</b></a><a class="text-link" href="#about">ABOUT ME <span>→</span></a></div>
+        <div class="hero-credentials"><span>UNIVERSITY OF SEOUL</span><span>B.Eng. MECHANICAL &amp; INFORMATION ENGINEERING</span><span>GEOINFORMATICS MINOR</span></div>
       </div>
       <div class="hero-visual">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="earth">
-          <div class="earth-shade"></div><div class="earth-grid"></div><div class="earth-pin pin-a"></div><div class="earth-pin pin-b"></div><div class="earth-pin pin-c"></div>
-        </div>
-        <div class="satellite-label label-top"><span class="label-dot"></span> EARTH OBSERVATION <small>DATA → INSIGHT</small></div>
-        <div class="satellite-label label-bottom"><span class="mono">37°33' N</span><small>GEOSPATIAL THINKING</small></div>
-        <div class="coord coord-a">LAND / WATER / ATMOSPHERE</div><div class="coord coord-b">01 — 04 / SYSTEMS</div>
+        <figure class="hero-figure glass-panel">
+          <div class="figure-head"><span>FIG. 01</span><span>SELECTED RESEARCH OUTPUTS</span><span>2023—2025</span></div>
+          <img src="assets/field-evidence.webp" alt="이서윤의 백두산 위성영상 분할 결과와 컴퓨터 비전 세그멘테이션 실험 이미지">
+          <figcaption><span>(a) Landsat-derived mask</span><span>(b) Modified U-Net output</span><span>(c) Vision segmentation</span></figcaption>
+          <div class="figure-source">ORIGINAL FIGURES FROM PROJECT PORTFOLIO · NOT STOCK IMAGERY</div>
+        </figure>
+        <div class="glass-note note-top"><small>EARTH OBSERVATION</small><strong>LANDSAT 7 / 8 / 9</strong><span>WINTER IMAGE SERIES</span></div>
+        <div class="glass-note note-bottom"><small>DEEP LEARNING</small><strong>MODIFIED U-NET</strong><span>SEGMENTATION · CHANGE ANALYSIS</span></div>
+        <div class="hero-coordinate">37°33′ N&nbsp; / &nbsp;128°00′ E<br><span>GEO-SPATIAL REFERENCE</span></div>
       </div>
-      <div class="hero-bottom"><span>SEOUL, REPUBLIC OF KOREA</span><span>SCROLL TO EXPLORE ↓</span><span>01 / 06</span></div>
+      <div class="hero-bottom"><span>GEOAI / SATELLITE IMAGING / GIS</span><span>SCROLL TO EXPLORE ↓</span><span>01 / 06</span></div>
     </section>
 
     <section class="intro section" id="about">
@@ -87,7 +91,7 @@
       <div class="filter-bar" role="group" aria-label="프로젝트 필터"><button class="filter active" data-filter="all">ALL <span>06</span></button><button class="filter" data-filter="ai">AI / VISION</button><button class="filter" data-filter="geo">GEO / REMOTE SENSING</button><button class="filter" data-filter="system">SYSTEMS</button></div>
       <div class="project-grid">
         <article class="project-card project-large" data-category="ai geo">
-          <div class="project-art art-volcano"><div class="art-caption">LANDSAT / MULTISPECTRAL</div><div class="contour c1"></div><div class="contour c2"></div><div class="contour c3"></div><span class="art-cross">+</span><span class="art-coordinate">BAEKDUSAN<br>WINTER SERIES · 1999–2023</span></div>
+          <div class="project-art art-real-figure"><div class="art-caption">FIG. 02 / LANDSAT · MODIFIED U-NET</div><img src="assets/field-evidence.webp" alt="백두산 위성영상 분할 및 딥러닝 예측 결과"><span class="art-coordinate">BAEKDUSAN<br>WINTER SERIES · 1999–2023</span></div>
           <div class="project-info"><div class="project-meta"><span>RESEARCH · REMOTE SENSING AI</span><span>01 / 06</span></div><h3>Baekdusan Volcanic Monitoring</h3><p>Landsat 위성영상과 Modified U-Net을 활용해 백두산 천지호 겨울철 얼음 영역의 변화와 이상지역을 탐지한 연구.</p><ul><li>1999–2023년 겨울철(12–3월) Landsat-7/8/9 영상 111장 수집</li><li>Landsat-7 줄무늬 보간 및 대기 보정 수행</li><li>Threshold 0.4 기반 후보 영역 추출 및 수동 라벨링</li><li>Train/Test 8:2 분리, 데이터 증강으로 1,672개 학습 샘플 구성</li><li>이중 인코더 구조의 Modified U-Net 적용</li></ul><div class="chips"><span>Landsat</span><span>PyTorch</span><span>Modified U-Net</span><span>Segmentation</span></div><div class="result-callout"><strong>111</strong><span>satellite scenes</span><strong>1,672</strong><span>augmented samples</span></div><div class="project-note">기존 발표자료에 R=0.9968로 기록된 결과는 지표의 산출 정의와 검증 방식을 확인한 뒤 상세 공개할 예정입니다.</div></div>
         </article>
         <article class="project-card" data-category="ai"><div class="project-art art-tpo"><div class="art-caption">MULTI-LABEL IMAGE CLASSIFICATION</div><div class="tpo-stack"><span>BUSINESS</span><span>WEDDING</span><span>DATE</span><span>SPORT</span><span>COMFORT</span></div><div class="tpo-model">QUERY<br><b>2</b><br>LABEL</div><div class="tpo-score"><small>BEST mAP</small><strong>0.875</strong></div></div><div class="project-info"><div class="project-meta"><span>AI · COMPUTER VISION</span><span>02 / 06</span></div><h3>T.P.O Fashion AI</h3><p>사용자 의상 이미지의 특징을 추출해 비즈니스·하객·데이트·운동·컴포트 5가지 상황을 멀티라벨로 분류.</p><ul><li>커스텀 이미지 데이터 직접 수집·라벨링</li><li>Base / Augment-1 / Augment-2 데이터 증강 비교</li><li>CNN → ResNet50 → Transformer(Query2Label) 실험</li><li>Query2Label에 Encoder를 추가해 전체 아키텍처 재구성</li><li>모델·데이터 증강·하이퍼파라미터별 mAP 비교 및 Early Stopping 적용</li></ul><div class="chips"><span>CNN</span><span>ResNet50</span><span>Transformer</span><span>Multi-label</span></div><div class="result-callout"><strong>0.875</strong><span>best mAP · Query2Label</span></div></div></article>
@@ -124,7 +128,7 @@
         <article class="study-card">
           <div class="study-top"><span>02 / SPATIAL AI</span><span>ACADEMIC ACHIEVEMENT</span></div>
           <h3>공간정보 딥러닝</h3>
-          <p>공간정보와 딥러닝의 결합을 다루는 교과목을 이수하고 A+를 취득했습니다. 위성·공간 데이터 분석에 딥러닝을 적용하는 기초를 학습했습니다.</p>
+          <p>공간정보와 딥러닝의 결합을 다루는 교과목을 이수하고 A를 취득했습니다. 위성·공간 데이터 분석에 딥러닝을 적용하는 기초를 학습했습니다.</p>
           <div class="achievement"><strong>A</strong><span>COURSE GRADE</span></div>
           <div class="study-tags"><span>Spatial Data</span><span>Deep Learning</span><span>Computer Vision</span></div>
           <small class="study-footnote">공간정보와 딥러닝의 접점 및 공간 데이터 기반 AI 분석 방법을 학습했습니다.</small>

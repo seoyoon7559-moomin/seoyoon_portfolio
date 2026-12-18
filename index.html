@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=b7a9810">
 <style>
 .site-header{height:62px;background:transparent;border:0;box-shadow:none;transition:background .3s}
 .site-header.scrolled{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -65,6 +65,23 @@ dialog small{color:var(--scan);font-family:var(--font-mono)}
 .hero-name-line+span{animation-delay:.09s}.hero-lede{animation-delay:.18s}.hero-links{animation-delay:.27s}
 @keyframes rise{from{opacity:0;transform:translateY(32px)}}
 }
+.lab{margin:2rem 0;display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:clamp(20px,4vw,70px);word-break:keep-all}
+.map{background:#0c151e;color:white;text-align:center;font:13px var(--font-body);padding-bottom:16px;overflow:hidden;border-radius:10px}
+.map svg{display:block;width:100%}.map b{color:#19cfc8}
+.lab small,dialog h3{color:var(--accent);font:500 .8rem var(--font-mono)}
+.lab h3{font-size:clamp(20px,2vw,28px);margin:8px 0}
+.lab p{color:var(--text-dim);font-size:.93rem;line-height:1.65}
+.lab label{display:block;margin-top:15px;font-size:.88rem}
+.lab output{float:right;font-family:var(--font-mono)}
+.lab input{display:block;width:100%;accent-color:var(--accent);cursor:pointer;margin:6px 0}
+.result{display:flex;align-items:center;gap:10px;font-size:.9rem;margin:18px 0 10px}
+.result strong{color:var(--accent);font:500 1.3rem var(--font-mono)}
+.result button{margin-left:auto;background:none;color:var(--text);border:1px solid var(--line-strong);border-radius:24px;cursor:pointer;padding:6px 12px}
+.result button:hover{border-color:var(--accent)}
+.lab .note{font-size:.78rem}
+dialog h3{margin:1.4rem 0 .4rem;font-family:var(--font-body);font-size:.95rem}
+dialog article p{margin:0 0 10px}
+@media(max-width:850px){.lab{grid-template-columns:1fr}.result{gap:6px}.result button{padding:6px 9px}}
 </style></head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -76,8 +93,8 @@ dialog small{color:var(--scan);font-family:var(--font-mono)}
         <span class="title-full">Seoyoon Lee</span><span class="title-short" aria-hidden="true">SL</span>
       </a>
       <nav class="site-nav" id="siteNav" aria-label="Main navigation">
-        <a href="#experience">Experience</a>
-        <a href="#engineering">Engineering</a>
+        <a href="#engineering">GeoAI</a>
+                <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" aria-pressed="false">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
@@ -201,7 +218,7 @@ dialog small{color:var(--scan);font-family:var(--font-mono)}
       <div class="hero-inner">
         
         <h1 class="hero-name"><span class="hero-name-line">Seoyoon</span> <span class="hero-name-line">Lee</span></h1>
-        <p class="hero-lede">위성을 운용하고 촬영한 영상을 분석하는 엔지니어 이서윤입니다. 위성의 위치와 자세로 촬영 범위를 계산하고, 실제 영상과 비교해 목표 지점에서 얼마나 벗어났는지 확인하는 도구를 만듭니다.</p>
+        <p class="hero-lede">나라스페이스에서 위성을 운용하는 이서윤입니다. Landsat 영상으로 백두산 천지의 얼음 변화를 연구했고, 지금은 위성의 궤도와 자세로 예측한 촬영 범위를 실제 영상과 비교하는 도구를 만듭니다.</p>
         
         <div class="hero-links">
           <a href="https://github.com/seoyoon7559-moomin" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
@@ -224,6 +241,75 @@ dialog small{color:var(--scan);font-family:var(--font-mono)}
         <span>LOW EARTH ORBIT / OPTICAL OBSERVATION</span>
         <span>INTERACTIVE ORBITAL SIMULATION</span>
       </div>
+    </section>
+
+    <section class="sec" id="engineering">
+      <header class="sec-head">
+        <div><h2>Satellite &amp; GeoAI</h2></div>
+        
+      </header>
+      <figure class="lab">
+        <div class="map">
+          <svg viewBox="0 0 480 260" role="img" aria-label="가상의 지형 위에 계획 영역과 이동한 촬영 영역을 겹쳐 표시한 모식도">
+            <defs>
+              <pattern id="mesh" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#99ccd6" opacity=".14"/></pattern>
+              <path id="contour" d="M-60 135Q20 145 64 70T180 29T339 63T525 -24"/>
+              <g id="ridge"><use href="#contour" transform="translate(0 0)"/><use href="#contour" transform="translate(4 0.74)"/><use href="#contour" transform="translate(8 2.96)"/><use href="#contour" transform="translate(12 6.66)"/><use href="#contour" transform="translate(16 11.84)"/><use href="#contour" transform="translate(20 18.5)"/><use href="#contour" transform="translate(24 26.64)"/><use href="#contour" transform="translate(28 36.26)"/><use href="#contour" transform="translate(32 47.36)"/><use href="#contour" transform="translate(36 59.94)"/><use href="#contour" transform="translate(40 74)"/><use href="#contour" transform="translate(44 89.53999999999999)"/><use href="#contour" transform="translate(48 106.56)"/><use href="#contour" transform="translate(52 125.06)"/></g>
+            </defs>
+            <rect width="480" height="260" fill="url(#mesh)"/>
+            <g fill="none" stroke="#66abb8" opacity=".25"><use href="#ridge"/><use href="#ridge" transform="rotate(180 240 130)"/></g>
+            <path d="M-10 198C84 142 112 222 192 166S285 162 328 116S412 66 490 105" fill="none" stroke="#305576" stroke-width="12"/>
+            <path d="M70 215V42m-5 7 5-7 5 7" fill="none" stroke="#abc4ce"/>
+            <text x="83" y="52" fill="#abc4ce" font-size="12">비행 방향</text>
+            <rect x="175" y="55" width="130" height="150" stroke="#fff" stroke-dasharray="5 4" fill="#fff" fill-opacity=".04"/>
+            <g id="capture" stroke="#19cfc8" stroke-width="2"><rect x="175" y="55" width="130" height="150" fill="#19cfc8" fill-opacity=".15"/><path d="M231 130h18m-9-9v18"/></g>
+            <circle cx="240" cy="130" r="4" fill="#fff"/>
+          </svg>
+          <div>┄ 계획 영역　 <b>□ 촬영 영역</b></div>
+        </div>
+        <figcaption>
+          <small>ORBITAL FOOTPRINT　/　SIMULATION</small>
+          <h3>계획한 곳을 얼마나 담았을까?</h3>
+          <p>두 방향의 위치 오차를 조절해 계획 영역과 겹치는 면적을 확인해 보세요.</p>
+          <label>진행 방향 <output id="ay"></output><input id="along" type="range" min="-65" max="65" value="23"></label>
+          <label>수직 방향 <output id="ax"></output><input id="cross" type="range" min="-65" max="65" value="36"></label>
+          <div class="result">계획 영역 포함률 <strong id="coverage"></strong><button type="button" id="align">중심 맞추기</button></div>
+          <p class="note">원리 설명용 가상 예시입니다. 동일한 크기의 두 사각형이 평행 이동한다고 가정합니다.</p>
+        </figcaption>
+      </figure>
+      <ul class="rows">
+        <li class="row is-lead">
+          <div class="row-inner">
+            <h3 class="row-title"><span class="row-title-text">Orbital Footprint</span></h3>
+            <div class="row-body">
+              <p class="row-desc">위성의 위치·자세와 센서 모델, 지형 고도 자료로 촬영 범위를 계산했습니다. 이후 실제 영상에서 같은 지점을 찾아 계획과 촬영 결과의 차이를 진행 방향과 그 수직 방향으로 나눠 분석했습니다.</p>
+              
+            </div>
+            <div class="row-meta"><span>2026 · NARASPACE</span><span>Python / Java / Orekit / Rugged</span><span>DEM / GeoJSON / Cesium</span></div>
+            <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </div>
+        </li>
+<li class="row">
+          <div class="row-inner">
+            <h3 class="row-title"><span class="row-title-text">백두산 천지호 위성영상 모니터링</span></h3>
+            <div class="row-body">
+              <p class="row-desc">1999–2023년 겨울철 Landsat-7/-8/-9 영상 111장을 수집·전처리하고 Modified U-Net으로 천지호 얼음 영역의 변화와 이상지역을 탐지했습니다. Threshold 기반 후보 추출, 수동 라벨링, 데이터 증강으로 학습 샘플을 구성했습니다.</p>
+            </div>
+            <div class="row-meta"><span>2023 · REMOTE SENSING</span><span>Landsat · PyTorch · U-Net</span><span>1,672 augmented samples</span></div>
+            <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </div>
+        </li>
+        <li class="row">
+          <div class="row-inner">
+            <h3 class="row-title"><span class="row-title-text">E3T Detector</span></h3>
+            <div class="row-body">
+              <p class="row-desc">매주 반복되던 탑재체 데이터 확인 절차를 자동화했습니다. PL0/PL1 ZIP 파일을 인식하고, 달력에서 시험 기간을 지정하면 중단 구간과 ID 범위를 탐지해 로그 및 복사 가능한 결과로 출력합니다.</p>
+            </div>
+            <div class="row-meta"><span>2026 · NARASPACE</span><span>Python · ZIP Parsing · Automation</span><strong class="row-metric">10 min → 30 sec</strong></div>
+            <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </div>
+        </li>
+      </ul>
     </section>
 
     <section class="sec" id="experience">
@@ -293,30 +379,50 @@ dialog small{color:var(--scan);font-family:var(--font-mono)}
       </article>
     </section>
 
-    <section class="sec" id="engineering">
+    <section class="sec" id="projects">
       <header class="sec-head">
-        <div><h2>Engineering</h2></div>
+        <div><h2>Projects</h2></div>
         
       </header>
       <ul class="rows">
-        <li class="row is-lead">
+        
+        <li class="row">
           <div class="row-inner">
-            <h3 class="row-title"><span class="row-title-text">Sat Footprint</span></h3>
+            <h3 class="row-title"><span class="row-title-text">ROS2 기반 자율주행 로봇</span></h3>
             <div class="row-body">
-              <p class="row-desc">HK 위치·자세, 센서 모델, ASTER GDEM을 연결해 지상 촬영 영역을 계산하는 파이프라인을 개발했습니다. O1A/O1B 푸시브룸 영상의 연속 Strip과 G2A 프레임 카메라의 Stamp를 구분하고, Orekit·Rugged 기반 DEM 교차 계산 결과를 GeoJSON으로 변환해 Cesium 3D 지구본과 2D 지도에서 확인하도록 구성했습니다.</p>
-              <p class="row-detail">계획 촬영과 실제 영상 비교를 위해 영상 전처리, SIFT 특징점 추출, FLANN 매칭, RANSAC 기하 검증을 연결하고 Along-track / Cross-track 오프셋 분석으로 확장했습니다.</p>
+              <p class="row-desc">카메라·LiDAR 기반 Perception, LiDAR–IMU 3D SLAM, 2D costmap과 Navigation, PID 기반 조향·속도 제어를 연결한 자율주행 파이프라인을 팀원들과 개발하고 실제 트랙에서 검증했습니다.</p>
             </div>
-            <div class="row-meta"><span>2026 · NARASPACE</span><span>Python / Java / Orekit / Rugged</span><span>DEM / GeoJSON / Cesium</span></div>
+            <div class="row-meta"><span>2023 · TEAM LEAD</span><span>ROS2 · LiDAR · SLAM · Jetson</span><strong class="row-metric">National 1st Place</strong></div>
             <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </div>
         </li>
         <li class="row">
           <div class="row-inner">
-            <h3 class="row-title"><span class="row-title-text">E3T Detector</span></h3>
+            <h3 class="row-title"><span class="row-title-text">완주군 버스 수요 예측 및 노선 최적화</span></h3>
             <div class="row-body">
-              <p class="row-desc">매주 반복되던 탑재체 데이터 확인 절차를 자동화했습니다. PL0/PL1 ZIP 파일을 인식하고, 달력에서 시험 기간을 지정하면 중단 구간과 ID 범위를 탐지해 로그 및 복사 가능한 결과로 출력합니다.</p>
+              <p class="row-desc">인구·종사자·공공기관 및 버스 이용 데이터를 분석하고 TensorFlow 기반 수요 예측을 바탕으로 신규 정류장 후보와 노선 조정안을 제안했습니다. 프로젝트 팀장으로 일정과 협업을 주도했습니다.</p>
             </div>
-            <div class="row-meta"><span>2026 · NARASPACE</span><span>Python · ZIP Parsing · Automation</span><strong class="row-metric">10 min → 30 sec</strong></div>
+            <div class="row-meta"><span>2023 · LH COMPAS</span><span>TensorFlow · Urban Data</span><strong class="row-metric">3rd Prize</strong></div>
+            <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </div>
+        </li>
+        <li class="row">
+          <div class="row-inner">
+            <h3 class="row-title"><span class="row-title-text">동대문구 보행 흐름 및 상권 공간 분석</span></h3>
+            <div class="row-body">
+              <p class="row-desc">유동인구 약 30만 건과 상권 데이터를 결합해 코로나 전후 보행 흐름·매출 변화를 분석하고, 공간통계와 지리가중 회귀를 활용해 상권 활성화 방향을 제안했습니다.</p>
+            </div>
+            <div class="row-meta"><span>2022 · URBAN MAP ARCHIVING</span><span>QGIS · Python · GWR</span><strong class="row-metric">1st Place</strong></div>
+            <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </div>
+        </li>
+        <li class="row">
+          <div class="row-inner">
+            <h3 class="row-title"><span class="row-title-text">우주물체 궤도 결정 및 자세 제어 시뮬레이션</span></h3>
+            <div class="row-body">
+              <p class="row-desc">Two-Body Dynamics와 Quaternion 기반 모델링으로 우주물체의 상대운동 및 자세 제어 시뮬레이션을 구현하고 궤도역학·자세 표현의 기초를 연구했습니다.</p>
+            </div>
+            <div class="row-meta"><span>2025 · YONSEI UNIVERSITY</span><span>Astrodynamics · MATLAB</span></div>
             <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </div>
         </li>
@@ -393,65 +499,6 @@ dialog small{color:var(--scan);font-family:var(--font-mono)}
         </div>
       </article>
     </section>
-
-    <section class="sec" id="projects">
-      <header class="sec-head">
-        <div><h2>Projects</h2></div>
-        
-      </header>
-      <ul class="rows">
-        <li class="row">
-          <div class="row-inner">
-            <h3 class="row-title"><span class="row-title-text">백두산 천지호 위성영상 모니터링</span></h3>
-            <div class="row-body">
-              <p class="row-desc">1999–2023년 겨울철 Landsat-7/-8/-9 영상 111장을 수집·전처리하고 Modified U-Net으로 천지호 얼음 영역의 변화와 이상지역을 탐지했습니다. Threshold 기반 후보 추출, 수동 라벨링, 데이터 증강으로 학습 샘플을 구성했습니다.</p>
-            </div>
-            <div class="row-meta"><span>2023 · REMOTE SENSING</span><span>Landsat · PyTorch · U-Net</span><span>1,672 augmented samples</span></div>
-            <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </div>
-        </li>
-        <li class="row">
-          <div class="row-inner">
-            <h3 class="row-title"><span class="row-title-text">ROS2 기반 자율주행 로봇</span></h3>
-            <div class="row-body">
-              <p class="row-desc">카메라·LiDAR 기반 Perception, LiDAR–IMU 3D SLAM, 2D costmap과 Navigation, PID 기반 조향·속도 제어를 연결한 자율주행 파이프라인을 팀장으로 개발하고 실제 트랙에서 검증했습니다.</p>
-            </div>
-            <div class="row-meta"><span>2023 · TEAM LEAD</span><span>ROS2 · LiDAR · SLAM · Jetson</span><strong class="row-metric">National 1st Place</strong></div>
-            <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </div>
-        </li>
-        <li class="row">
-          <div class="row-inner">
-            <h3 class="row-title"><span class="row-title-text">완주군 버스 수요 예측 및 노선 최적화</span></h3>
-            <div class="row-body">
-              <p class="row-desc">인구·종사자·공공기관 및 버스 이용 데이터를 분석하고 TensorFlow 기반 수요 예측을 바탕으로 신규 정류장 후보와 노선 조정안을 제안했습니다. 프로젝트 팀장으로 일정과 협업을 주도했습니다.</p>
-            </div>
-            <div class="row-meta"><span>2023 · LH COMPAS</span><span>TensorFlow · Urban Data</span><strong class="row-metric">3rd Prize</strong></div>
-            <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </div>
-        </li>
-        <li class="row">
-          <div class="row-inner">
-            <h3 class="row-title"><span class="row-title-text">동대문구 보행 흐름 및 상권 공간 분석</span></h3>
-            <div class="row-body">
-              <p class="row-desc">유동인구 약 30만 건과 상권 데이터를 결합해 코로나 전후 보행 흐름·매출 변화를 분석하고, 공간통계와 지리가중 회귀를 활용해 상권 활성화 방향을 제안했습니다.</p>
-            </div>
-            <div class="row-meta"><span>2022 · URBAN MAP ARCHIVING</span><span>QGIS · Python · GWR</span><strong class="row-metric">1st Place</strong></div>
-            <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </div>
-        </li>
-        <li class="row">
-          <div class="row-inner">
-            <h3 class="row-title"><span class="row-title-text">우주물체 궤도 결정 및 자세 제어 시뮬레이션</span></h3>
-            <div class="row-body">
-              <p class="row-desc">Two-Body Dynamics와 Quaternion 기반 모델링으로 우주물체의 상대운동 및 자세 제어 시뮬레이션을 구현하고 궤도역학·자세 표현의 기초를 연구했습니다.</p>
-            </div>
-            <div class="row-meta"><span>2025 · YONSEI UNIVERSITY</span><span>Astrodynamics · MATLAB</span></div>
-            <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </div>
-        </li>
-      </ul>
-    </section>
   </main>
 
   <footer class="site-footer" id="contact">
@@ -482,6 +529,39 @@ function explore(e){
 scene.addEventListener('pointermove',explore);
 scene.addEventListener('pointerdown',explore);
 scene.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')scene.classList.remove('active')});
+const el=id=>document.getElementById(id);
+function compareAreas(){
+ const x=Number(el('cross').value),y=Number(el('along').value);
+ el('capture').setAttribute('transform','translate('+x+' '+(-y)+')');
+ el('ax').value=x+' px';el('ay').value=y+' px';
+ el('coverage').textContent=(100*(130-Math.abs(x))*(150-Math.abs(y))/(130*150)).toFixed(1)+'%';
+}
+for(const id of ['cross','along'])el(id).oninput=compareAreas;
+el('align').onclick=()=>{el('cross').value=el('along').value=0;compareAreas()};
+compareAreas();
+const studies={
+ 'E3T Detector':[
+ ['기존 작업','시험 중단 구간을 화면에서 찾고, 압축 파일을 풀어 해당 ID 범위를 확인한 뒤 표에 옮기는 절차를 매주 반복했습니다.'],
+ ['구현','압축 파일 유형을 자동으로 인식하고 선택한 기간의 중단 구간과 ID 범위를 계산하도록 만들었습니다. 담당자가 로그를 확인한 뒤 결과를 복사할 수 있게 했습니다.'],
+ ['결과','중단 구간을 확인하는 작업이 약 10분에서 30초로 줄었습니다.']],
+ 'T.P.O Fashion Prediction':[
+ ['문제 정의','한 벌의 옷이 여러 상황에 어울릴 수 있어, 이미지 한 장에 다섯 가지 상황 중 복수의 라벨을 부여했습니다.'],
+ ['실험과 결과','직접 수집한 이미지로 CNN, ResNet50, Query2Label을 비교했습니다. 실험한 조합 중 Transformer 기반 모델에서 가장 높은 mAP 0.875를 기록했습니다.']],
+ 'AI 신발 분류·건조 시스템':[
+ ['데이터 재구성','공개 데이터로 훈련한 모델은 실제 사용 환경에서 정확도가 약 60%에 머물렀습니다. 다섯 가지 분류 기준을 정하고 직접 모은 이미지로 학습 데이터를 다시 구성했습니다.'],
+ ['제어 시스템 연동','MobileNetV2 전이학습과 클래스 불균형 보정으로 프로젝트 평가에서 분류 정확도 95%를 기록했습니다. Raspberry Pi에서 추론한 결과를 Arduino 제어부에 전달하고 센서 상태와 건조 동작을 확인했습니다.']],
+ 'Orbital Footprint':[
+ ['01　촬영 범위 계산','동료와 HK API의 데이터 형식을 합의하고, 저는 촬영 범위 계산과 시각화를 담당했습니다. 위성 상태 데이터(HK)에서 위치와 자세를 가져와 센서의 시선이 지표면과 만나는 지점을 계산했습니다. Orekit과 Rugged에 ASTER GDEM 고도 자료를 연결해 지형의 높이를 반영했습니다.'],
+ ['02　센서별 처리','푸시브룸 센서는 시간에 따라 한 줄씩 촬영하므로 연속된 띠 형태로, 프레임 카메라는 한 번에 담는 면적을 장면 단위로 표현했습니다. 결과는 GeoJSON으로 내보내 Cesium과 2D 지도에서 확인했습니다.'],
+ ['03　영상 정합과 오차 분석','촬영 영상과 기준 지도에서 SIFT 특징점을 추출했습니다. 연속 촬영 영상은 촬영선을 따라 펴고 FLANN으로, 프레임 영상은 각 장면에서 BFMatcher로 대응점을 찾았습니다. RANSAC으로 기하적으로 일관된 점을 선별하고 축척·회전·위치까지 확인했습니다.'],
+ ['04　위치 차이 해석','연속 촬영 영상의 위치 차이를 위성 진행 방향과 그 수직 방향으로 분해했습니다. 진행 방향의 차이를 지상 이동 속도로 나눠 촬영 시각 차이를 추정했습니다. 자세나 지형 오차도 위치 차이에 영향을 주므로 이 값만으로 원인을 확정할 수는 없습니다.'],
+ ['다음 검증 과제','정합에 사용하지 않은 독립 검사점에서 위치 오차를 측정하고, 지형과 촬영 각도에 따라 오차가 어떻게 달라지는지 비교하고 싶습니다.']],
+ '백두산 천지호 위성영상 모니터링':[
+ ['01　연구 질문','겨울철 백두산 천지에서 얼음이 덮인 영역은 시기별로 어떻게 달라질까? 같은 호수의 변화를 비교하기 위해 1999년부터 2023년까지 Landsat 7·8·9 영상 111장을 수집하고 전처리했습니다.'],
+ ['02　학습 데이터 구축','Landsat 7 영상의 줄무늬 결측을 보간하고 대기 보정을 수행했습니다. 임계값으로 후보 영역을 추출한 뒤 수작업으로 라벨을 만들었습니다. 원본 111장 중 학습용 88장을 증강해 1,672개 샘플을 구성했습니다.'],
+ ['03　영상 분할','이중 인코더 구조의 Modified U-Net으로 픽셀별 얼음 영역을 분할하고, 시기별 분포를 비교했습니다. 구름이 호수를 가리거나 관측 간격이 길어지면 얼음이 변한 시점을 특정하기 어려웠습니다.'],
+ ['다음 검증 과제','원본 촬영일을 기준으로 학습·평가 자료를 분리하고, 센서별로 얼음 경계의 오분류가 얼마나 달라지는지 검증하고 싶습니다.']]
+};
 const panel=document.querySelector('dialog');
 panel.querySelector('button').onclick=()=>panel.close();
 panel.onclick=e=>{if(e.target===panel && (e.clientX<panel.getBoundingClientRect().left||e.clientX>panel.getBoundingClientRect().right||e.clientY<panel.getBoundingClientRect().top||e.clientY>panel.getBoundingClientRect().bottom))panel.close()};
@@ -492,7 +572,12 @@ document.querySelectorAll('.row-inner').forEach(row=>{
  panel.querySelector('small').textContent=[...row.querySelectorAll('.row-meta span')].map(el=>el.textContent).join(' / ');
  panel.querySelector('h2').textContent=btn.textContent;
  panel.querySelector('article').replaceChildren(...Array.from(row.querySelectorAll('.row-body p'),p=>p.cloneNode(true)));
- panel.showModal()
+ const study=studies[btn.textContent.trim()];
+ if(study)panel.querySelector('article').replaceChildren(...study.flatMap(([heading,body])=>{
+ const label=document.createElement('h3'),p=document.createElement('p');
+ label.textContent=heading;p.textContent=body;return [label,p]
+ }));
+ panel.showModal();panel.scrollTop=0
  }
 });
 </script></body>

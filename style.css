@@ -890,3 +890,16 @@ nav .nav-contact{margin-left:2px}
 @media(max-width:900px){.profile-hero{min-height:850px;padding-top:112px;padding-bottom:90px}.profile-hero .hero-content{width:min(640px,82%);margin-left:0}.profile-hero .hero-space{inset:18% 0 0 15%;opacity:.58}.profile-hero .orbital-scene{width:105vw;right:-25%;top:4%}.profile-hero .hero-live-readout{right:5%;bottom:12%}}
 @media(max-width:600px){.profile-hero{min-height:900px;align-items:flex-start;padding:118px 25px 85px}.profile-hero .hero-content{width:100%;padding:0}.profile-hero .hero-name{font-size:clamp(68px,18vw,94px);margin-top:28px}.profile-hero .hero-lede{font-size:14px}.profile-hero .hero-focus>div{grid-template-columns:120px 1fr;gap:8px}.profile-hero .hero-focus b{font-size:9px}.profile-hero .hero-space{inset:40% -26% 0 2%;opacity:.55}.profile-hero .orbital-scene{width:145vw;right:-44%;top:4%}.profile-hero .hero-live-readout{right:7%;bottom:10%;transform:scale(.86);transform-origin:right bottom}.profile-hero .hero-footer{left:25px;right:25px;bottom:17px}}
 @media(prefers-reduced-motion:reduce){.profile-hero .planet-surface,.profile-hero .orbit-track,.profile-hero .scan-sweep{animation:none}}
+
+/* Typography and contrast refinement */
+:root{--font:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',Arial,sans-serif;--muted:#4b596b}
+body,button,input,textarea{font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',Arial,sans-serif}
+.profile-hero .hero-name{font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',Arial,sans-serif!important;font-size:clamp(88px,11vw,142px)!important;font-weight:700!important;letter-spacing:-.075em!important;line-height:1.12!important;margin:32px 0 8px!important;color:#fff!important}
+.profile-hero .hero-korean-name{font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',Arial,sans-serif!important;font-size:clamp(24px,2.5vw,32px)!important;font-weight:600!important;letter-spacing:-.025em!important;color:#f2f4ef!important;margin:0 0 27px!important}
+.profile-hero .hero-index,.profile-hero .hero-eyebrow,.profile-hero .hero-lede,.profile-hero .hero-role-line,.profile-hero .hero-focus small,.profile-hero .hero-focus b,.profile-hero .hero-links a,.profile-hero .hero-footer,.profile-hero .hero-live-readout,.profile-hero .hero-coordinate{color:#e1e8e4!important}
+.profile-hero .hero-index span,.profile-hero .hero-focus small,.profile-hero .hero-live-readout span{color:#e3c28d!important}
+.profile-hero .hero-lede{font-size:clamp(15px,1.25vw,18px)!important;font-weight:500!important;line-height:1.95!important;color:#f0f2ee!important}
+.profile-hero .hero-role-line b,.profile-hero .hero-focus b{color:#fff!important}
+.profile-hero .hero-footer{color:#d0dad4!important}
+.profile-hero .hero-links a:not(.hero-primary){color:#fff!important}
+@media(max-width:600px){.profile-hero .hero-name{font-size:clamp(76px,20vw,112px)!important}.profile-hero .hero-korean-name{font-size:25px!important}}

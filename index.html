@@ -82,6 +82,39 @@ dialog small{color:var(--scan);font-family:var(--font-mono)}
 dialog h3{margin:1.4rem 0 .4rem;font-family:var(--font-body);font-size:.95rem}
 dialog article p{margin:0 0 10px}
 @media(max-width:850px){.lab{grid-template-columns:1fr}.result{gap:6px}.result button{padding:6px 9px}}
+#study{word-break:keep-all;overflow-wrap:anywhere}
+.study-intro{display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap;padding:28px 0;border-bottom:1px solid var(--line)}
+.study-intro p,.study-text p{max-width:43rem;line-height:1.85;color:var(--text-dim)}
+.tracks{display:flex;gap:6px;flex-wrap:wrap}
+#study button{font:inherit;cursor:pointer;font-size:.9rem}
+.tracks button{border-radius:30px;border:1px solid var(--line-strong);background:transparent;color:var(--text);padding:8px 16px}
+.tracks button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tracks button:hover{border-color:var(--accent)}
+#lessons details{border-bottom:1px solid var(--line)}
+#lessons summary{cursor:pointer;display:grid;grid-template-columns:23% 1fr 24px;align-items:center;padding:22px 0;list-style:none;gap:10px}
+#lessons summary::-webkit-details-marker{display:none}
+#lessons summary span{color:var(--text-dim);font-size:.88rem}
+#lessons summary strong{font-weight:600;font-size:clamp(1.04rem,1.65vw,1.32rem);letter-spacing:-.025em}
+#lessons summary::after{content:"+";font:24px var(--font-mono);color:var(--accent)}
+#lessons details[open] summary::after{content:"−"}
+#lessons summary:hover strong,#lessons details[open] summary span{color:var(--accent)}
+.study-text{margin:0 28px 24px calc(23% + 10px)}
+.study-text button{border:0;background:none;color:var(--accent);padding:14px 0 0}
+.study-text button:hover{text-decoration:underline}
+.skills-list{margin-top:30px;line-height:1.9;color:var(--text-dim);font-size:.9rem}
+.skills-list h3{color:var(--text);font:700 1.45rem var(--font-display);margin-bottom:14px}
+.skills-list b{display:inline-block;min-width:calc(23% + 10px);color:var(--text)}
+@media(max-width:740px){
+#lessons summary{grid-template-columns:1fr 22px;gap:6px}
+#lessons summary::after{grid-column:2;grid-row:1/3}
+.study-text{margin-left:0;margin-right:0}
+.skills-list b{display:block;margin-top:12px}
+.site-nav{gap:clamp(6px,2vw,13px)}
+.site-nav>a{font-size:clamp(10px,2.8vw,13px)}
+.title-short{display:inline}.title-full{display:none}
+.theme-toggle{width:30px;height:30px}
+.tracks button{padding:7px 12px}
+}
 </style></head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -94,7 +127,8 @@ dialog article p{margin:0 0 10px}
       </a>
       <nav class="site-nav" id="siteNav" aria-label="Main navigation">
         <a href="#engineering">GeoAI</a>
-                <a href="#experience">Experience</a>
+                <a href="#study">Study</a>
+        <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" aria-pressed="false">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
@@ -278,7 +312,7 @@ dialog article p{margin:0 0 10px}
         </figcaption>
       </figure>
       <ul class="rows">
-        <li class="row is-lead">
+        <li class="row is-lead" id="work-foot">
           <div class="row-inner">
             <h3 class="row-title"><span class="row-title-text">Orbital Footprint</span></h3>
             <div class="row-body">
@@ -289,7 +323,7 @@ dialog article p{margin:0 0 10px}
             <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </div>
         </li>
-<li class="row">
+<li class="row" id="work-lake">
           <div class="row-inner">
             <h3 class="row-title"><span class="row-title-text">백두산 천지호 위성영상 모니터링</span></h3>
             <div class="row-body">
@@ -299,7 +333,7 @@ dialog article p{margin:0 0 10px}
             <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </div>
         </li>
-        <li class="row">
+        <li class="row" id="work-detector">
           <div class="row-inner">
             <h3 class="row-title"><span class="row-title-text">E3T Detector</span></h3>
             <div class="row-body">
@@ -312,6 +346,24 @@ dialog article p{margin:0 0 10px}
       </ul>
     </section>
 
+    <section class="sec" id="study">
+<header class="sec-head"><h2>Study</h2></header>
+<div class="study-intro"><p>영상에서 대상을 구분하고, 지도 위에서 그 위치와 변화를 해석하는 방법을 공부합니다. 논문과 수업에서 시작한 질문을 실제 프로젝트와 연결했습니다.</p>
+<div class="tracks" role="group" aria-label="관심 분야 선택"><button data-track="all" aria-pressed="true">전체</button><button data-track="ai" aria-pressed="false">AI 개발</button><button data-track="geo" aria-pressed="false">공간 분석</button></div></div>
+<div id="lessons"><details data-topic="ai" open><summary><span>논문 리뷰</span><strong>작은 모델로 어디까지 볼 수 있을까?</strong></summary><div class="study-text"><p>VGG의 작은 합성곱 필터, GoogLeNet의 병렬 경로, ResNet의 잔차 연결, MobileNet의 깊이별 분리 합성곱을 비교했습니다. 자율주행에서는 모델 성능과 함께 장치에서 한 프레임을 처리하는 시간도 확인했습니다.</p><button type="button" data-work="drive" aria-haspopup="dialog">실차 추론과 제어 ↗</button></div></details>
+<details data-topic="ai" ><summary><span>논문 리뷰 · 연구 지원</span><strong>도로와 차선 분할에 같은 지표를 쓰면 무엇을 놓칠까?</strong></summary><div class="study-text"><p>U-Net, DeepLabV3+, 다중 스케일 어텐션, Segmentation Transformer를 읽고 경계와 문맥 정보를 결합하는 방식을 비교했습니다. 도로처럼 넓은 영역과 얇은 차선은 한 픽셀의 오차가 IoU에 미치는 영향이 달라 클래스별 결과를 함께 봤습니다.</p><button type="button" data-work="edge" aria-haspopup="dialog">TwinLiteNet 비교 실험 ↗</button></div></details>
+<details data-topic="ai" ><summary><span>모델 실험</span><strong>한 이미지에 정답이 여러 개라면?</strong></summary><div class="study-text"><p>의류 한 벌에 여러 상황을 표시할 수 있도록 멀티라벨 분류로 정의했습니다. CNN·ResNet50·Query2Label의 예측을 클래스별 평균 정밀도(AP)로 평가하고, 그 평균인 mAP로 실험을 비교했습니다.</p><button type="button" data-work="fashion" aria-haspopup="dialog">패션 멀티라벨 분류 ↗</button></div></details>
+<details data-topic="ai" ><summary><span>데이터 구축</span><strong>모델이 결점과 반사광을 구분할 수 있을까?</strong></summary><div class="study-text"><p>생두의 결점처럼 보이는 반사광과 촬영 각도 문제를 구분해 학습 자료를 정리했습니다. 혼동행렬에서 서로 자주 뒤바뀌는 클래스의 원본 이미지를 확인하는 방법을 익혔습니다.</p><button type="button" data-work="beans" aria-haspopup="dialog">생두 데이터 구축 ↗</button></div></details>
+<details data-topic="both" ><summary><span>원격탐사 · 연구</span><strong>다른 해의 위성영상을 어떻게 비교할까?</strong></summary><div class="study-text"><p>다분광 영상의 밴드별 반사 특성과 대기 보정을 학습했습니다. 천지 연구에서는 Landsat 7의 줄무늬 결측을 보간하고 얼음 후보를 라벨링했습니다. 구름으로 관측하지 못한 날과 실제 얼음 면적이 달라진 날을 구분하는 것이 중요했습니다.</p><button type="button" data-work="lake" aria-haspopup="dialog">천지 시계열 연구 ↗</button></div></details>
+<details data-topic="both" ><summary><span>기하 보정 · 구현</span><strong>지도에서 같은 지점을 어떻게 찾을까?</strong></summary><div class="study-text"><p>기준점, 좌표 변환, 재표본화의 관계를 공부했습니다. Footprint에서는 위성 위치와 자세로 예상 범위를 먼저 구하고 영상과 지도에서 찾은 대응점으로 차이를 확인했습니다. 대응점 개수와 실제 위치 정확도는 별도로 판단해야 합니다.</p><button type="button" data-work="foot" aria-haspopup="dialog">촬영 범위와 영상 정합 ↗</button></div></details>
+<details data-topic="geo" ><summary><span>공간통계 · 분석</span><strong>구 전체의 평균이 동네별 차이를 가릴까?</strong></summary><div class="study-text"><p>공간통계와 지리가중회귀를 학습하고 지역별 보행량과 매출의 관계를 비교했습니다. 가까운 관측값에 더 큰 가중치를 주는 GWR을 통해 같은 설명변수의 회귀계수가 위치마다 어떻게 달라지는지 살펴봤습니다.</p><button type="button" data-work="urban" aria-haspopup="dialog">동대문구 상권 분석 ↗</button></div></details>
+<details data-topic="geo" ><summary><span>GIS · 분석</span><strong>격자 자료를 정류장 단위로 바꾸는 이유는?</strong></summary><div class="study-text"><p>인구와 종사자 수는 격자에 기록되지만 노선 변경은 정류장에서 결정됩니다. 정류장을 기준으로 설명변수를 정리하고 이용 기록과 연결해 수요 예측과 입지 제안에 활용했습니다.</p><button type="button" data-work="bus" aria-haspopup="dialog">완주군 대중교통 분석 ↗</button></div></details>
+<details data-topic="geo" ><summary><span>교과 학습</span><strong>광학·열적외선·레이더 영상은 무엇을 측정할까?</strong></summary><div class="study-text"><p>반사광, 지표에서 방출되는 열복사, 마이크로파 후방산란의 차이를 공부했습니다. 영상 통계와 차분영상 실습 자료에서는 해상도와 좌표계가 맞지 않을 때 경계에 생기는 거짓 변화를 살펴봤습니다.</p><button type="button" data-work="lake" aria-haspopup="dialog">광학영상 분석 사례 ↗</button></div></details>
+<details data-topic="both" ><summary><span>후속 학습 계획</span><strong>여러 센서의 시계열을 어떻게 검증할까?</strong></summary><div class="study-text"><p>다음으로는 광학·레이더 영상의 관측 시점과 격자를 맞춘 뒤 필지별 시계열을 비교해 보고 싶습니다. 같은 지역과 인접 촬영일이 학습·평가에 섞이지 않게 나누고, 지역별 성능 차이를 확인할 계획입니다.</p><button type="button" data-work="foot" aria-haspopup="dialog">관련 경험 · 위치 오차 분석 ↗</button></div></details>
+<details data-topic="both"><summary><span>후속 학습 계획</span><strong>위성영상과 LiDAR로 나무 높이를 추정하려면?</strong></summary><div class="study-text"><p>광학영상과 LiDAR 점군을 같은 좌표계와 격자로 맞추고, 지표면과 수관 높이의 차이를 학습 기준값으로 만드는 과정을 공부할 계획입니다. 특히 두 자료의 경계가 어긋날 때 높이 추정 오차가 얼마나 달라지는지 확인해 보고 싶습니다.</p><button type="button" data-work="drive" aria-haspopup="dialog">관련 경험 · LiDAR 점군 처리 ↗</button></div></details>
+<details data-topic="geo"><summary><span>후속 학습 계획</span><strong>도로 주변의 토지피복 변화는 어느 범위까지 집계할까?</strong></summary><div class="study-text"><p>도로를 구간별로 나눈 뒤 주변 분석 범위의 폭을 바꿔 가며 시기별 토지피복 면적을 비교해 보고 싶습니다. 구간 길이와 영상 해상도에 따라 결과가 얼마나 달라지는지 확인하는 것이 목표입니다.</p><button type="button" data-work="bus" aria-haspopup="dialog">관련 경험 · 교통 수요 분석 ↗</button></div></details></div>
+<div class="skills-list"><h3>Tools</h3><p><b>AI 개발</b>Python · PyTorch · TensorFlow · OpenCV · TensorRT · C</p><p><b>공간 분석</b>QGIS · SQL · GeoJSON · Cesium · Orekit · Rugged</p><p><b>시각화와 협업</b>Figma · Photoshop · Excel · PowerPoint · Word</p></div>
+</section>
     <section class="sec" id="experience">
       <header class="sec-head">
         <div><h2>Experience</h2></div>
@@ -386,7 +438,8 @@ dialog article p{margin:0 0 10px}
       </header>
       <ul class="rows">
         
-        <li class="row">
+        <li class="row" id="work-edge"><div class="row-inner"><h3 class="row-title"><span class="row-title-text">경량 도로 분할과 BEV 변환</span></h3><div class="row-body"><p class="row-desc">주행 가능 영역과 차선을 분할한 뒤 단안 카메라의 기하 관계로 도로를 위에서 본 좌표계에 옮기는 연구에 참여했습니다.</p></div><div class="row-meta"><span>2024 · MindForge</span><span>BDD100K · TwinLiteNet · BEV</span><span>연구 지원</span></div><svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div></li>
+<li class="row" id="work-drive">
           <div class="row-inner">
             <h3 class="row-title"><span class="row-title-text">ROS2 기반 자율주행 로봇</span></h3>
             <div class="row-body">
@@ -396,7 +449,7 @@ dialog article p{margin:0 0 10px}
             <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </div>
         </li>
-        <li class="row">
+        <li class="row" id="work-bus">
           <div class="row-inner">
             <h3 class="row-title"><span class="row-title-text">완주군 버스 수요 예측 및 노선 최적화</span></h3>
             <div class="row-body">
@@ -406,7 +459,7 @@ dialog article p{margin:0 0 10px}
             <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </div>
         </li>
-        <li class="row">
+        <li class="row" id="work-urban">
           <div class="row-inner">
             <h3 class="row-title"><span class="row-title-text">동대문구 보행 흐름 및 상권 공간 분석</span></h3>
             <div class="row-body">
@@ -416,7 +469,7 @@ dialog article p{margin:0 0 10px}
             <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </div>
         </li>
-        <li class="row">
+        <li class="row" id="work-orbit">
           <div class="row-inner">
             <h3 class="row-title"><span class="row-title-text">우주물체 궤도 결정 및 자세 제어 시뮬레이션</span></h3>
             <div class="row-body">
@@ -431,11 +484,13 @@ dialog article p{margin:0 0 10px}
 
     <section class="sec" id="apps">
       <header class="sec-head">
-        <div><h2>Apps &amp; Services</h2></div>
+        <div><h2>AI &amp; Automation</h2></div>
         
       </header>
       <ul class="rows">
-        <li class="row">
+        <li class="row" id="work-beans"><div class="row-inner"><h3 class="row-title"><span class="row-title-text">생두 결점 분류를 위한 데이터 구축</span></h3><div class="row-body"><p class="row-desc">생두를 품종과 결점 유형별로 촬영하고 반사광·촬영 각도·중복 여부를 기준으로 정제했습니다. 클래스별 오분류를 확인하며 학습 실험을 지원했습니다.</p></div><div class="row-meta"><span>2024 · MindForge</span><span>Labeling · Classification</span><span>학습 데이터 및 실험 지원</span></div><svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div></li>
+<li class="row" id="work-gm"><div class="row-inner"><h3 class="row-title"><span class="row-title-text">차량 사양 조합 검증 자동화</span></h3><div class="row-body"><p class="row-desc">반복되는 차량 사양 조합 오류를 규칙으로 정의하고, 후보 선정과 검증 결과를 한 화면에서 확인할 수 있도록 만들었습니다.</p></div><div class="row-meta"><span>2026 · GM Technical Center Korea</span><span>Python · Validation</span><span>검증 시간 56.67% 단축</span></div><svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div></li>
+<li class="row" id="work-chat">
           <div class="row-inner">
             <h3 class="row-title"><span class="row-title-text">서울 나들이 코스 추천 AI 챗봇</span></h3>
             <div class="row-body">
@@ -445,7 +500,7 @@ dialog article p{margin:0 0 10px}
             <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </div>
         </li>
-        <li class="row">
+        <li class="row" id="work-fashion">
           <div class="row-inner">
             <h3 class="row-title"><span class="row-title-text">T.P.O Fashion Prediction</span></h3>
             <div class="row-body">
@@ -455,7 +510,7 @@ dialog article p{margin:0 0 10px}
             <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </div>
         </li>
-        <li class="row">
+        <li class="row" id="work-shoe">
           <div class="row-inner">
             <h3 class="row-title"><span class="row-title-text">AI 신발 분류·건조 시스템</span></h3>
             <div class="row-body">
@@ -540,6 +595,116 @@ for(const id of ['cross','along'])el(id).oninput=compareAreas;
 el('align').onclick=()=>{el('cross').value=el('along').value=0;compareAreas()};
 compareAreas();
 const studies={
+...{
+ "완주군 버스 수요 예측 및 노선 최적화": [
+  [
+   "분석 단위",
+   "완주군의 고령화와 신규 개발지 조성을 함께 고려했습니다. 인구와 종사자 수, 공공기관 수를 격자별로 살펴보고 정류장을 기준으로 버스 이용 자료와 연결했습니다."
+  ],
+  [
+   "모델과 제안",
+   "TensorFlow 기반 수요 예측을 바탕으로 정류장 신설 후보와 노선 변경안을 제안했습니다. 기존 농촌형 교통사업과 개발 계획을 함께 검토했습니다."
+  ],
+  [
+   "역할과 결과",
+   "팀장으로 분석 분담과 일정, 결과 취합을 맡았습니다. 2023 LH 국토도시데이터 공모전에서 3위를 수상했습니다."
+  ]
+ ],
+ "동대문구 보행 흐름 및 상권 공간 분석": [
+  [
+   "연구 질문",
+   "코로나19 전후 10~30대의 보행 흐름과 대학가 상권 매출은 동대문구 안에서 어떻게 달라졌을까요?"
+  ],
+  [
+   "분석",
+   "QGIS와 Python으로 약 30만 건의 유동인구 자료를 처리했습니다. 업종별 매출 증감률을 비교하고 지리가중회귀(GWR)로 지역마다 보행량과 매출의 관계가 어떻게 달라지는지 살펴봤습니다."
+  ],
+  [
+   "결과",
+   "분석 결과를 바탕으로 상권별 추천 업종과 입지를 제안했습니다. 2022 Urban Map Archiving 프로그램에서 1위를 수상했습니다."
+  ]
+ ],
+ "ROS2 기반 자율주행 로봇": [
+  [
+   "인지와 실시간 추론",
+   "조도 보정과 관심 영역 분리 후 카메라 영상에서 차선 중심과 방향을 추출했습니다. Jetson에서 MobileNetV3를 TensorRT로 최적화해 25~35 FPS로 추론했습니다."
+  ],
+  [
+   "위치 추정과 제어",
+   "LiDAR 점군의 이상점을 제거하고 IMU와 시간을 동기화해 3D 지도를 구성했습니다. 위치 추정 결과를 2D 비용 지도와 연결하고 PID 제어로 조향과 속도를 조절했습니다."
+  ],
+  [
+   "검증",
+   "실제 트랙에서 주행을 검증했습니다. 팀은 2023 전국 자율주행 로봇 레이스에서 1위를 기록했습니다."
+  ]
+ ],
+ "서울 나들이 코스 추천 AI 챗봇": [
+  [
+   "데이터와 서비스",
+   "Python으로 장소와 맛집 정보 약 3,000건을 수집·정제하고 Django 데이터베이스를 구축했습니다. 사용자가 입력한 취향과 상황을 OpenAI API에 전달해 코스를 추천했습니다."
+  ],
+  [
+   "사용성 실험",
+   "임시 세션과 별명으로 시작할 수 있도록 첫 화면을 바꾸고 문구와 버튼을 A/B 테스트했습니다. 첫 방문 체험률은 55%에서 85%로 30%p 상승했습니다."
+  ],
+  [
+   "지표 해석",
+   "프로젝트에서 집계한 재방문율은 90%, 추천 만족도 조사 긍정 응답률은 92%였습니다. 만족도는 사용자 설문 지표입니다."
+  ]
+ ],
+ "우주물체 궤도 결정 및 자세 제어 시뮬레이션": [
+  [
+   "모델링",
+   "연세대학교 우주비행역학 및 제어 연구실에서 두 물체 사이의 중력에 따른 운동과 상대 위치 변화를 MATLAB으로 모의했습니다."
+  ],
+  [
+   "자세 표현",
+   "쿼터니언을 사용해 물체의 회전과 자세 제어를 다뤘습니다. 이후 위성 촬영 범위를 계산할 때 위치와 센서 시선 방향을 구분해 이해하는 데 도움이 됐습니다."
+  ]
+ ],
+ "경량 도로 분할과 BEV 변환": [
+  [
+   "연구 질문",
+   "연산 자원이 제한된 장치에서 주행 영역과 차선을 구분하고, 각 픽셀이 차량에서 얼마나 떨어져 있는지 추정할 수 있을까?"
+  ],
+  [
+   "담당 범위",
+   "BDD100K 데이터 전처리, 학습 환경 구성, 구성 요소별 비교 실험과 결과 시각화를 지원했습니다. 단일 영상의 기하 관계를 이용해 분할 결과를 위에서 본 모습(BEV)으로 변환하는 과정을 검토했습니다."
+  ],
+  [
+   "연구팀 실험 결과",
+   "프로젝트 비교표에서 YOLOP 대비 TwinLiteNet의 주행 영역 mIoU는 89.2%에서 91.3%로, 차선 IoU는 27.9%에서 31.08%로 높아졌습니다. 얇은 차선과 넓은 도로의 성능을 따로 살펴봤습니다."
+  ]
+ ],
+ "생두 결점 분류를 위한 데이터 구축": [
+  [
+   "현장 문제",
+   "로스터리에서 사람이 골라내던 결점두를 카메라와 자동 선별 장치로 구분하는 프로젝트에 참여했습니다."
+  ],
+  [
+   "담당 범위",
+   "품종과 결점 유형을 라벨링하고 학습·검증 자료를 구성했습니다. 정확도와 손실 곡선, 혼동행렬을 살펴보고 취약한 클래스의 샘플을 검토했습니다."
+  ],
+  [
+   "위성영상에 적용할 질문",
+   "촬영 조건이 다른 영상에서도 같은 클래스를 일관되게 구분하는지 확인하려면 어떤 조건별로 검증 데이터를 나눠야 할까요?"
+  ]
+ ],
+ "차량 사양 조합 검증 자동화": [
+  [
+   "문제",
+   "차량 사양표에서 시험 차량 후보를 고르고 조합을 검증하는 과정에서 같은 유형의 누락과 충돌이 반복됐습니다."
+  ],
+  [
+   "구현",
+   "트림·구동 방식·판매 시장별 필수 조건과 포함·배제 규칙을 Python으로 구현했습니다. 선정 목록과 오류 유형을 표와 대시보드에 표시했습니다."
+  ],
+  [
+   "결과",
+   "기존 수작업 대비 사양 검증 시간을 56.67% 단축했습니다. 이 경험을 영상과 라벨의 짝, 좌표계, 필수 메타데이터를 검사하는 작업에 응용하고 싶습니다."
+  ]
+ ]
+},
  'E3T Detector':[
  ['기존 작업','시험 중단 구간을 화면에서 찾고, 압축 파일을 풀어 해당 ID 범위를 확인한 뒤 표에 옮기는 절차를 매주 반복했습니다.'],
  ['구현','압축 파일 유형을 자동으로 인식하고 선택한 기간의 중단 구간과 ID 범위를 계산하도록 만들었습니다. 담당자가 로그를 확인한 뒤 결과를 복사할 수 있게 했습니다.'],
@@ -580,5 +745,15 @@ document.querySelectorAll('.row-inner').forEach(row=>{
  panel.showModal();panel.scrollTop=0
  }
 });
+const topics=[...document.querySelectorAll('[data-topic]')];
+const tracks=[...document.querySelectorAll('[data-track]')];
+tracks.forEach(button=>button.onclick=()=>{
+ const track=button.dataset.track;
+ tracks.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ topics.forEach(t=>{t.hidden=track!=='all'&&t.dataset.topic!==track&&t.dataset.topic!=='both';t.open=false});
+ const first=topics.find(t=>!t.hidden);
+ first.open=true;
+});
+document.querySelectorAll('[data-work]').forEach(btn=>btn.onclick=()=>document.querySelector('#work-'+btn.dataset.work+' .row-title button').click());
 </script></body>
 </html>

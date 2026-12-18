@@ -105,7 +105,7 @@
     }
     const sx = 430 + Math.sin(tick) * 17 + pointer.x * 38;
     const sy = 168 + Math.cos(tick * 0.72) * 8 + pointer.y * 17;
-    let tx = 683 + pointer.x * 112 + Math.sin(tick * 0.6) * 11;
+    let tx = 643 + pointer.x * 112 + Math.sin(tick * 0.6) * 11;
     let ty = 324 + pointer.y * 62 + Math.cos(tick * 0.5) * 6;
     const dx = tx - 700, dy = ty - 435;
     const distance = Math.sqrt(dx * dx + dy * dy), maxRadius = 185;

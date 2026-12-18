@@ -54,11 +54,11 @@ a{color:inherit;text-decoration:none} a:hover,summary:hover{color:var(--accent)}
 @media(max-width:680px){.chapter{grid-template-columns:1fr;padding:25px 0}.case{width:89%}.pager{font-size:.86rem}.chapter p{font-size:1rem}}
 </style></head><body><div id="reading"></div><nav><a href="index.html">Seoyoon Lee</a><a href="index.html#work-edge">← 프로젝트 목록</a></nav>
 <main class="case"><header><small>2024 · MindForge</small><h1>경량 도로 분할과 BEV 변환</h1><p class="subtitle">경량 도로 분할과 단안 카메라 기반 BEV 변환 연구 지원</p></header><div class="facts"><b>주행 영역 mIoU +2.1%p · 차선 IoU +3.18%p</b><span>BDD100K · TwinLiteNet · BEV</span></div>
-<section class="chapter"><span class="num">OVERVIEW</span><div><h2>카메라 한 대로 주행 가능한 공간을 어떻게 표현할까?</h2><p>영상에서 도로를 구분하는 문제와 차량을 기준으로 도로가 어디에 놓이는지 추정하는 문제를 나눴습니다. 경량 분할 모델과 카메라 기하를 결합한 연구입니다.</p></div></section>
-<section class="chapter"><span class="num">01 / 04</span><div><h2>연구 질문</h2><p>연산 자원이 제한된 장치에서 주행 영역과 차선을 구분하고, 각 픽셀이 차량에서 얼마나 떨어져 있는지 추정할 수 있을까?</p></div></section>
-<section class="chapter"><span class="num">02 / 04</span><div><h2>담당 범위</h2><p>BDD100K 데이터 전처리, 학습 환경 구성, 구성 요소별 비교 실험과 결과 시각화를 지원했습니다. 단일 영상의 기하 관계를 이용해 분할 결과를 위에서 본 모습(BEV)으로 변환하는 과정을 검토했습니다.</p></div></section>
-<section class="chapter"><span class="num">03 / 04</span><div><h2>연구팀 실험 결과</h2><p>프로젝트 비교표에서 YOLOP 대비 TwinLiteNet의 주행 영역 mIoU는 89.2%에서 91.3%로, 차선 IoU는 27.9%에서 31.08%로 높아졌습니다. 얇은 차선과 넓은 도로의 성능을 따로 살펴봤습니다.</p></div></section>
-<section class="chapter"><span class="num">04 / 04</span><div><h2>좌표 변환의 한계</h2><p>원근 영상에서 멀리 있는 차선은 적은 픽셀로 표현됩니다. 이 영역의 경계 오차는 위에서 내려다본 좌표계로 투영할 때 커질 수 있습니다. 분할 지표와 위치 오차를 구분해 해석해야 하는 이유입니다.</p></div></section>
+<section class="chapter"><span class="num">OVERVIEW</span><div><h2>TwinLiteNet · Single-View Geometry</h2><p>경량 영상 분할과 단일 영상의 기하 관계를 결합한 주행 가능 영역 및 차선 위치 추정 연구</p></div></section>
+<section class="chapter"><span class="num">01 / 04</span><div><h2>영상 분할과 BEV 변환</h2><p>이미지 좌표계에서 도로와 차선을 분리한 뒤 차량 기준의 조감도(BEV)로 투영. 픽셀 분류 성능과 공간 위치 정확도를 구분해 검토</p></div></section>
+<section class="chapter"><span class="num">02 / 04</span><div><h2>담당 범위</h2><p>BDD100K 전처리, 학습 환경 구성, 모델 구성 요소별 비교 실험 및 결과 시각화 지원</p></div></section>
+<section class="chapter"><span class="num">03 / 04</span><div><h2>연구팀 비교 실험</h2><p>YOLOP 대비 TwinLiteNet의 주행 영역 mIoU 89.2% → 91.3%, 차선 IoU 27.9% → 31.08%. 넓은 도로와 가는 차선의 성능을 개별 평가</p></div></section>
+<section class="chapter"><span class="num">04 / 04</span><div><h2>투영 오차</h2><p>원거리 차선은 적은 수의 픽셀로 표현되므로 작은 경계 오차도 BEV 변환 후 큰 위치 편차로 이어질 가능성</p></div></section>
 <footer class="pager"><a href="dongdaemun-commerce.html"><small>← PREVIOUS</small>동대문구 보행 흐름 및 상권 공간 분석</a><a href="autonomous-robot.html"><small>NEXT →</small>ROS2 기반 자율주행 로봇</a></footer></main><script>function progress(){document.querySelector('#reading').style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))+')'}
 addEventListener('scroll',progress,{passive:true});progress()
 </script></body></html>

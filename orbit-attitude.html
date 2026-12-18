@@ -54,10 +54,10 @@ a{color:inherit;text-decoration:none} a:hover,summary:hover{color:var(--accent)}
 @media(max-width:680px){.chapter{grid-template-columns:1fr;padding:25px 0}.case{width:89%}.pager{font-size:.86rem}.chapter p{font-size:1rem}}
 </style></head><body><div id="reading"></div><nav><a href="index.html">Seoyoon Lee</a><a href="index.html#work-orbit">← 프로젝트 목록</a></nav>
 <main class="case"><header><small>2025 · YONSEI UNIVERSITY</small><h1>우주물체 궤도 결정 및 자세 제어 시뮬레이션</h1><p class="subtitle">두 물체의 상대운동과 쿼터니언 기반 자세 제어 모델링</p></header><div class="facts"><b>Two-body dynamics · Quaternion</b><span>Astrodynamics · MATLAB</span></div>
-<section class="chapter"><span class="num">OVERVIEW</span><div><h2>위성의 위치와 카메라가 향하는 방향을 어떻게 구분할까?</h2><p>궤도상 같은 위치에서도 자세가 달라지면 관측 지점이 달라집니다. 물체가 공간에서 움직이는 방식과 몸체가 회전하는 방식을 각각 모델링했습니다.</p></div></section>
-<section class="chapter"><span class="num">01 / 03</span><div><h2>모델링</h2><p>연세대학교 우주비행역학 및 제어 연구실에서 두 물체 사이의 중력에 따른 운동과 상대 위치 변화를 MATLAB으로 모의했습니다.</p></div></section>
-<section class="chapter"><span class="num">02 / 03</span><div><h2>자세 표현</h2><p>쿼터니언을 사용해 물체의 회전과 자세 제어를 다뤘습니다. 이후 위성 촬영 범위를 계산할 때 위치와 센서 시선 방향을 구분해 이해하는 데 도움이 됐습니다.</p></div></section>
-<section class="chapter"><span class="num">03 / 03</span><div><h2>촬영 기하와의 연결</h2><p>위치 벡터는 센서 시선이 출발하는 지점을 정합니다. 자세는 센서 기준 방향을 관측 기준 좌표계로 옮기는 데 쓰입니다. 두 정보가 있어야 지표면과 만나는 지점을 계산할 수 있습니다.</p></div></section>
+<section class="chapter"><span class="num">OVERVIEW</span><div><h2>Two-Body Dynamics · Quaternion</h2><p>궤도상 위치 변화와 물체 자체의 회전을 구분한 운동 모델 구성</p></div></section>
+<section class="chapter"><span class="num">01 / 03</span><div><h2>상대운동 모델링</h2><p>연세대학교 우주비행역학 및 제어 연구실에서 두 물체의 중력에 따른 운동과 상대 위치 변화를 MATLAB으로 모의</p></div></section>
+<section class="chapter"><span class="num">02 / 03</span><div><h2>쿼터니언 기반 자세 표현</h2><p>물체의 회전 상태를 쿼터니언으로 표현하고 자세 제어 과정의 변화 분석</p></div></section>
+<section class="chapter"><span class="num">03 / 03</span><div><h2>위성 촬영 기하와의 연결</h2><p>위치 벡터로 센서 시선의 시작점을 정의하고 자세 정보로 시선 방향을 관측 기준 좌표계로 변환. 지표면 교점 계산에 필요한 두 입력의 역할 구분</p></div></section>
 <footer class="pager"><a href="autonomous-robot.html"><small>← PREVIOUS</small>ROS2 기반 자율주행 로봇</a><a href="payload-detector.html"><small>NEXT →</small>E3T Detector</a></footer></main><script>function progress(){document.querySelector('#reading').style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))+')'}
 addEventListener('scroll',progress,{passive:true});progress()
 </script></body></html>

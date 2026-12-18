@@ -54,10 +54,10 @@ a{color:inherit;text-decoration:none} a:hover,summary:hover{color:var(--accent)}
 @media(max-width:680px){.chapter{grid-template-columns:1fr;padding:25px 0}.case{width:89%}.pager{font-size:.86rem}.chapter p{font-size:1rem}}
 </style></head><body><div id="reading"></div><nav><a href="index.html">Seoyoon Lee</a><a href="index.html#work-fashion">← 프로젝트 목록</a></nav>
 <main class="case"><header><small>2023</small><h1>T.P.O Fashion Prediction</h1><p class="subtitle">다섯 가지 상황에 따른 의류 멀티라벨 분류</p></header><div class="facts"><b>Query2Label · mAP 0.875</b><span>PyTorch · ResNet50 · Query2Label</span></div>
-<section class="chapter"><span class="num">OVERVIEW</span><div><h2>하나의 옷에 여러 상황이 어울린다면?</h2><p>사진 속 의상을 한 가지 상황으로만 분류하면 다른 적합한 상황을 놓칩니다. 상황별로 해당 여부를 독립적으로 기록해 한 이미지가 여러 정답을 갖도록 했습니다.</p></div></section>
-<section class="chapter"><span class="num">01 / 03</span><div><h2>문제 정의</h2><p>한 벌의 옷이 여러 상황에 어울릴 수 있어, 이미지 한 장에 다섯 가지 상황 중 복수의 라벨을 부여했습니다.</p></div></section>
-<section class="chapter"><span class="num">02 / 03</span><div><h2>실험과 결과</h2><p>직접 수집한 이미지로 CNN, ResNet50, Query2Label을 비교했습니다. 실험한 조합 중 Transformer 기반 모델에서 가장 높은 mAP 0.875를 기록했습니다.</p></div></section>
-<section class="chapter"><span class="num">03 / 03</span><div><h2>결과 해석</h2><p>각 상황별로 예측 점수가 높은 이미지부터 정답을 얼마나 잘 찾아내는지 AP로 평가하고 다섯 라벨의 평균을 구했습니다. mAP 0.875는 실험한 조합에서 얻은 값으로, 이미지 전체의 정답률과 구분됩니다.</p></div></section>
+<section class="chapter"><span class="num">OVERVIEW</span><div><h2>Query2Label 기반 멀티라벨 분류</h2><p>한 벌의 의상에 어울리는 여러 상황을 동시에 예측하는 모델 비교</p></div></section>
+<section class="chapter"><span class="num">01 / 03</span><div><h2>라벨 설계</h2><p>직접 수집한 의상 이미지에 다섯 가지 상황별 해당 여부를 독립적으로 기록. 한 이미지에 복수의 정답 허용</p></div></section>
+<section class="chapter"><span class="num">02 / 03</span><div><h2>CNN · ResNet50 · Query2Label</h2><p>동일한 분류 과제에서 모델 구조와 하이퍼파라미터 조합별 성능 비교. Transformer 기반 Query2Label에서 최고 mAP 0.875 기록</p></div></section>
+<section class="chapter"><span class="num">03 / 03</span><div><h2>평가 지표</h2><p>각 라벨의 예측 점수 순위에 따른 평균 정밀도(AP)를 계산한 뒤 다섯 라벨의 평균으로 mAP 산출</p></div></section>
 <footer class="pager"><a href="bean-inspection.html"><small>← PREVIOUS</small>생두 결점 분류를 위한 데이터 구축</a><a href="smart-dryer.html"><small>NEXT →</small>AI 신발 분류·건조 시스템</a></footer></main><script>function progress(){document.querySelector('#reading').style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))+')'}
 addEventListener('scroll',progress,{passive:true});progress()
 </script></body></html>

@@ -54,11 +54,11 @@ a{color:inherit;text-decoration:none} a:hover,summary:hover{color:var(--accent)}
 @media(max-width:680px){.chapter{grid-template-columns:1fr;padding:25px 0}.case{width:89%}.pager{font-size:.86rem}.chapter p{font-size:1rem}}
 </style></head><body><div id="reading"></div><nav><a href="index.html">Seoyoon Lee</a><a href="index.html#work-chat">← 프로젝트 목록</a></nav>
 <main class="case"><header><small>2024</small><h1>서울 나들이 코스 추천 AI 챗봇</h1><p class="subtitle">장소 3,000건을 활용한 개인화 코스 추천</p></header><div class="facts"><b>첫 방문 체험률 55% → 85%</b><span>Python · Django · OpenAI API</span></div>
-<section class="chapter"><span class="num">OVERVIEW</span><div><h2>추천을 받기 전에 사용자가 이탈하는 이유는 무엇일까?</h2><p>장소를 하나씩 검색하는 수고를 줄이려면 취향과 상황을 입력한 뒤 첫 추천을 받는 과정이 간단해야 했습니다. 장소 데이터를 구축하고 첫 방문 화면과 추천 흐름을 함께 설계했습니다.</p></div></section>
-<section class="chapter"><span class="num">01 / 04</span><div><h2>데이터와 서비스</h2><p>Python으로 장소와 맛집 정보 약 3,000건을 수집·정제하고 Django 데이터베이스를 구축했습니다. 사용자가 입력한 취향과 상황을 OpenAI API에 전달해 코스를 추천했습니다.</p></div></section>
-<section class="chapter"><span class="num">02 / 04</span><div><h2>사용성 실험</h2><p>임시 세션과 별명으로 시작할 수 있도록 첫 화면을 바꾸고 문구와 버튼을 A/B 테스트했습니다. 첫 방문 체험률은 55%에서 85%로 30%p 상승했습니다.</p></div></section>
-<section class="chapter"><span class="num">03 / 04</span><div><h2>지표 해석</h2><p>프로젝트에서 집계한 재방문율은 90%, 추천 만족도 조사 긍정 응답률은 92%였습니다. 만족도는 사용자 설문 지표입니다.</p></div></section>
-<section class="chapter"><span class="num">04 / 04</span><div><h2>추천과 사용성 구분</h2><p>첫 방문 체험률은 서비스 진입 과정을, 설문 응답은 추천을 경험한 사용자의 만족도를 보여줍니다. 두 지표를 분리하면 어느 단계의 개선을 측정했는지 더 명확해집니다.</p></div></section>
+<section class="chapter"><span class="num">OVERVIEW</span><div><h2>Django · OpenAI API 기반 코스 추천</h2><p>사용자의 취향과 상황을 반영한 서울 나들이 코스 추천 서비스 개발. 첫 방문부터 추천 결과 확인까지의 절차 단축</p></div></section>
+<section class="chapter"><span class="num">01 / 04</span><div><h2>데이터 및 서비스 구성</h2><p>Python으로 장소·맛집 정보 약 3,000건 수집·정제 후 Django 데이터베이스 구축. 사용자 입력과 추천 결과를 OpenAI API로 연결</p></div></section>
+<section class="chapter"><span class="num">02 / 04</span><div><h2>온보딩 A/B 테스트</h2><p>임시 세션과 별명으로 바로 시작할 수 있도록 첫 화면 개편. 버튼과 문구 실험 후 첫 방문 체험률 55% → 85%로 30%p 상승</p></div></section>
+<section class="chapter"><span class="num">03 / 04</span><div><h2>사용자 반응</h2><p>프로젝트 집계 기준 재방문율 90%, 추천 만족도 설문 긍정 응답률 92%</p></div></section>
+<section class="chapter"><span class="num">04 / 04</span><div><h2>측정 범위</h2><p>첫 방문 체험률은 서비스 진입 과정, 만족도는 추천 경험에 대한 사용자 평가. 추천 모델의 정확도와 별도로 해석</p></div></section>
 <footer class="pager"><a href="smart-dryer.html"><small>← PREVIOUS</small>AI 신발 분류·건조 시스템</a><a href="orbital-footprint.html"><small>NEXT →</small>Orbital Footprint</a></footer></main><script>function progress(){document.querySelector('#reading').style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))+')'}
 addEventListener('scroll',progress,{passive:true});progress()
 </script></body></html>

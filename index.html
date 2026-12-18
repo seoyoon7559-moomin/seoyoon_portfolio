@@ -201,7 +201,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
               <circle cx="2" cy="2" r="1" fill="#c9fff0" fill-opacity=".72"/>
             </pattern>
             <clipPath id="earthClip"><circle cx="700" cy="435" r="266"/></clipPath>
-            <clipPath id="scanClip"><ellipse cx="0" cy="0" rx="90" ry="22"/></clipPath>
+            <clipPath id="scanClip"><rect x="-84" y="-33" width="168" height="66"/></clipPath>
             <filter id="softAtmosphere"><feGaussianBlur stdDeviation="12"/></filter>
             <filter id="sensorGlow"><feGaussianBlur stdDeviation="5"/></filter>
           </defs>
@@ -223,15 +223,15 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
           <path d="M205 195Q590 -35 940 245" fill="none" stroke="#8bd8d0" stroke-opacity=".18" stroke-width="1"/>
 
           <g id="sensorBeamGroup">
-            <path id="fovBeam" d="M430 168 L612 324 L754 324 Z" fill="url(#fovGradient)" stroke="#9be7d7" stroke-opacity=".75" stroke-width="1.5"/>
-            <path id="fovLeft" d="M430 168L612 324" fill="none" stroke="#9be7d7" stroke-opacity=".56" stroke-dasharray="4 5"/>
-            <path id="fovRight" d="M430 168L754 324" fill="none" stroke="#9be7d7" stroke-opacity=".56" stroke-dasharray="4 5"/>
-            <path id="fovCenter" d="M430 168L683 324" fill="none" stroke="#d7fff2" stroke-opacity=".28" stroke-dasharray="2 7"/>
+            <path id="fovBeam" d="M430 190L767 291V357H599Z" fill="url(#fovGradient)" stroke="#9be7d7" stroke-opacity=".75" stroke-width="1.5"/>
+            <path id="fovLeft" d="M430 190L599 291M430 190L599 357" fill="none" stroke="#9be7d7" stroke-opacity=".56" stroke-dasharray="4 5"/>
+            <path id="fovRight" d="M430 190L767 291M430 190L767 357" fill="none" stroke="#9be7d7" stroke-opacity=".56" stroke-dasharray="4 5"/>
+            <path id="fovCenter" d="M430 190L683 324" fill="none" stroke="#d7fff2" stroke-opacity=".28" stroke-dasharray="2 7"/>
           </g>
 
           <g id="groundFootprintGroup" transform="translate(683 324)">
-            <ellipse rx="90" ry="22" fill="#9be7d7" fill-opacity=".22" stroke="#b7f1df" stroke-width="1.5"/>
-            <ellipse rx="119" ry="31" fill="none" stroke="#b7f1df" stroke-opacity=".28" stroke-dasharray="3 6"/>
+            <rect x="-84" y="-33" width="168" height="66" fill="#9be7d7" fill-opacity=".22" stroke="#b7f1df" stroke-width="1.5"/>
+            <rect x="-92" y="-41" width="184" height="82" fill="none" stroke="#b7f1df" stroke-opacity=".28" stroke-dasharray="3 6"/>
             <g clip-path="url(#scanClip)" id="footprintScan">
               <rect x="-125" y="-36" width="250" height="72" fill="#9be7d7" fill-opacity=".10"/>
               <rect x="-125" y="-36" width="250" height="72" fill="url(#rasterPattern)" opacity=".9"/>
@@ -278,7 +278,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
       <div class="hero-inner">
         
         <h1 class="hero-name"><span class="hero-name-line">Seoyoon</span> <span class="hero-name-line">Lee</span></h1>
-        <p class="hero-lede">위성 운용부터 영상 정합, 공간 분석까지.<br>위성이 어디를 찍었는지 확인하고, 그곳의 변화를 분석합니다.</p><div class="hero-skills">Satellite Operations　/　Computer Vision　/　GIS</div>
+        <p class="hero-lede">위성 운용 · 촬영 범위 예측 · 영상 정합<br>위성영상 기반 변화 탐지와 공간 분석</p><div class="hero-skills">Satellite Operations　/　Computer Vision　/　GIS</div>
         
         <div class="hero-links">
           <a href="https://github.com/seoyoon7559-moomin" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
@@ -331,7 +331,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
         <figcaption>
           <small>ORBITAL FOOTPRINT　/　SIMULATION</small>
           <h3>Orbital Footprint</h3>
-          <p>촬영 위치를 움직여 계획 영역과 비교해 보세요.</p>
+          <p>진행 방향·수직 방향 오차에 따른 촬영 범위 비교</p>
           <label>진행 방향 <output id="ay"></output><input id="along" type="range" min="-65" max="65" value="23"></label>
           <label>수직 방향 <output id="ax"></output><input id="cross" type="range" min="-65" max="65" value="36"></label>
           <div class="result">계획 영역 포함률 <strong id="coverage"></strong><button type="button" id="align">중심 맞추기</button></div>
@@ -343,7 +343,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
           <a class="row-inner" href="orbital-footprint.html">
             <h3 class="row-title"><span class="row-title-text">Orbital Footprint</span></h3>
             <div class="row-body">
-              <p class="row-desc">위성 위치·자세와 지형으로 촬영 범위를 계산하고 영상 정합으로 위치 오차를 분석했습니다.</p>
+              <p class="row-desc">위성 위치·자세와 지형 기반 촬영 범위 예측 및 영상 정합</p>
               
             </div>
             <div class="row-meta"><span>2026 · NARASPACE</span><span>Python / Java / Orekit / Rugged</span><span>DEM / GeoJSON / Cesium</span></div>
@@ -353,7 +353,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
           <a class="row-inner" href="landsat-lake.html">
             <h3 class="row-title"><span class="row-title-text">백두산 천지호 위성영상 모니터링</span></h3>
             <div class="row-body">
-              <p class="row-desc">겨울철 Landsat 111장에서 천지의 얼음 영역을 분할했습니다.</p>
+              <p class="row-desc">겨울철 Landsat 영상 111장 기반 천지 결빙 영역 분할</p>
             </div>
             <div class="row-meta"><span>2023 · REMOTE SENSING</span><span>Landsat · PyTorch · U-Net</span><span>1,672 augmented samples</span></div>
             <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
@@ -369,7 +369,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
           <a class="row-inner" href="wanju-transit.html">
             <h3 class="row-title"><span class="row-title-text">완주군 버스 수요 예측 및 노선 최적화</span></h3>
             <div class="row-body">
-              <p class="row-desc">격자별 인구와 버스 이용 기록을 연결해 정류장 신설 후보를 선정했습니다.</p>
+              <p class="row-desc">격자 인구와 버스 이용 기록 기반 신규 정류장 입지 선정</p>
             </div>
             <div class="row-meta"><span>2023 · LH COMPAS</span><span>TensorFlow · Urban Data</span><strong class="row-metric">3rd Prize</strong></div>
             <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
@@ -378,7 +378,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
           <a class="row-inner" href="dongdaemun-commerce.html">
             <h3 class="row-title"><span class="row-title-text">동대문구 보행 흐름 및 상권 공간 분석</span></h3>
             <div class="row-body">
-              <p class="row-desc">유동인구 30만 건과 매출 변화를 분석해 업종별 입지를 제안했습니다.</p>
+              <p class="row-desc">유동인구 30만 건과 매출 변화 기반 업종별 입지 분석</p>
             </div>
             <div class="row-meta"><span>2022 · URBAN MAP ARCHIVING</span><span>QGIS · Python · GWR</span><strong class="row-metric">1st Place</strong></div>
             <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
@@ -389,18 +389,18 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
 <header class="sec-head"><h2>Study</h2></header>
 <div class="study-intro"><p>Research notes &amp; coursework</p>
 <div class="tracks" role="group" aria-label="관심 분야 선택"><button data-track="all" aria-pressed="true">전체</button><button data-track="ai" aria-pressed="false">AI 개발</button><button data-track="geo" aria-pressed="false">공간 분석</button></div></div>
-<div id="lessons"><details data-topic="ai" open><summary><span>논문 리뷰</span><strong>작은 모델로 어디까지 볼 수 있을까?</strong></summary><div class="study-text"><p>VGG의 작은 합성곱 필터, GoogLeNet의 병렬 경로, ResNet의 잔차 연결, MobileNet의 깊이별 분리 합성곱을 비교했습니다. 자율주행에서는 모델 성능과 함께 장치에서 한 프레임을 처리하는 시간도 확인했습니다.</p><a  href="autonomous-robot.html">실차 추론과 제어 ↗</a></div></details>
-<details data-topic="ai" ><summary><span>논문 리뷰 · 연구 지원</span><strong>도로와 차선 분할에 같은 지표를 쓰면 무엇을 놓칠까?</strong></summary><div class="study-text"><p>U-Net, DeepLabV3+, 다중 스케일 어텐션, Segmentation Transformer를 읽고 경계와 문맥 정보를 결합하는 방식을 비교했습니다. 도로처럼 넓은 영역과 얇은 차선은 한 픽셀의 오차가 IoU에 미치는 영향이 달라 클래스별 결과를 함께 봤습니다.</p><a  href="road-segmentation.html">TwinLiteNet 비교 실험 ↗</a></div></details>
-<details data-topic="ai" ><summary><span>모델 실험</span><strong>한 이미지에 정답이 여러 개라면?</strong></summary><div class="study-text"><p>의류 한 벌에 여러 상황을 표시할 수 있도록 멀티라벨 분류로 정의했습니다. CNN·ResNet50·Query2Label의 예측을 클래스별 평균 정밀도(AP)로 평가하고, 그 평균인 mAP로 실험을 비교했습니다.</p><a  href="fashion-multilabel.html">패션 멀티라벨 분류 ↗</a></div></details>
-<details data-topic="ai" ><summary><span>데이터 구축</span><strong>모델이 결점과 반사광을 구분할 수 있을까?</strong></summary><div class="study-text"><p>생두의 결점처럼 보이는 반사광과 촬영 각도 문제를 구분해 학습 자료를 정리했습니다. 혼동행렬에서 서로 자주 뒤바뀌는 클래스의 원본 이미지를 확인하는 방법을 익혔습니다.</p><a  href="bean-inspection.html">생두 데이터 구축 ↗</a></div></details>
-<details data-topic="both" ><summary><span>원격탐사 · 연구</span><strong>다른 해의 위성영상을 어떻게 비교할까?</strong></summary><div class="study-text"><p>다분광 영상의 밴드별 반사 특성과 대기 보정을 학습했습니다. 천지 연구에서는 Landsat 7의 줄무늬 결측을 보간하고 얼음 후보를 라벨링했습니다. 구름으로 관측하지 못한 날과 실제 얼음 면적이 달라진 날을 구분하는 것이 중요했습니다.</p><a  href="landsat-lake.html">천지 시계열 연구 ↗</a></div></details>
-<details data-topic="both" ><summary><span>기하 보정 · 구현</span><strong>지도에서 같은 지점을 어떻게 찾을까?</strong></summary><div class="study-text"><p>기준점, 좌표 변환, 재표본화의 관계를 공부했습니다. Footprint에서는 위성 위치와 자세로 예상 범위를 먼저 구하고 영상과 지도에서 찾은 대응점으로 차이를 확인했습니다. 대응점 개수와 실제 위치 정확도는 별도로 판단해야 합니다.</p><a  href="orbital-footprint.html">촬영 범위와 영상 정합 ↗</a></div></details>
-<details data-topic="geo" ><summary><span>공간통계 · 분석</span><strong>구 전체의 평균이 동네별 차이를 가릴까?</strong></summary><div class="study-text"><p>공간통계와 지리가중회귀를 학습하고 지역별 보행량과 매출의 관계를 비교했습니다. 가까운 관측값에 더 큰 가중치를 주는 GWR을 통해 같은 설명변수의 회귀계수가 위치마다 어떻게 달라지는지 살펴봤습니다.</p><a  href="dongdaemun-commerce.html">동대문구 상권 분석 ↗</a></div></details>
-<details data-topic="geo" ><summary><span>GIS · 분석</span><strong>격자 자료를 정류장 단위로 바꾸는 이유는?</strong></summary><div class="study-text"><p>인구와 종사자 수는 격자에 기록되지만 노선 변경은 정류장에서 결정됩니다. 정류장을 기준으로 설명변수를 정리하고 이용 기록과 연결해 수요 예측과 입지 제안에 활용했습니다.</p><a  href="wanju-transit.html">완주군 대중교통 분석 ↗</a></div></details>
-<details data-topic="geo" ><summary><span>교과 학습</span><strong>광학·열적외선·레이더 영상은 무엇을 측정할까?</strong></summary><div class="study-text"><p>반사광, 지표에서 방출되는 열복사, 마이크로파 후방산란의 차이를 공부했습니다. 영상 통계와 차분영상 실습 자료에서는 해상도와 좌표계가 맞지 않을 때 경계에 생기는 거짓 변화를 살펴봤습니다.</p><a  href="landsat-lake.html">광학영상 분석 사례 ↗</a></div></details>
-<details data-topic="both" ><summary><span>후속 학습 계획</span><strong>여러 센서의 시계열을 어떻게 검증할까?</strong></summary><div class="study-text"><p>다음으로는 광학·레이더 영상의 관측 시점과 격자를 맞춘 뒤 필지별 시계열을 비교해 보고 싶습니다. 같은 지역과 인접 촬영일이 학습·평가에 섞이지 않게 나누고, 지역별 성능 차이를 확인할 계획입니다.</p><a  href="orbital-footprint.html">관련 경험 · 위치 오차 분석 ↗</a></div></details>
-<details data-topic="both"><summary><span>후속 학습 계획</span><strong>위성영상과 LiDAR로 나무 높이를 추정하려면?</strong></summary><div class="study-text"><p>광학영상과 LiDAR 점군을 같은 좌표계와 격자로 맞추고, 지표면과 수관 높이의 차이를 학습 기준값으로 만드는 과정을 공부할 계획입니다. 특히 두 자료의 경계가 어긋날 때 높이 추정 오차가 얼마나 달라지는지 확인해 보고 싶습니다.</p><a  href="autonomous-robot.html">관련 경험 · LiDAR 점군 처리 ↗</a></div></details>
-<details data-topic="geo"><summary><span>후속 학습 계획</span><strong>도로 주변의 토지피복 변화는 어느 범위까지 집계할까?</strong></summary><div class="study-text"><p>도로를 구간별로 나눈 뒤 주변 분석 범위의 폭을 바꿔 가며 시기별 토지피복 면적을 비교해 보고 싶습니다. 구간 길이와 영상 해상도에 따라 결과가 얼마나 달라지는지 확인하는 것이 목표입니다.</p><a  href="wanju-transit.html">관련 경험 · 교통 수요 분석 ↗</a></div></details></div>
+<div id="lessons"><details data-topic="ai" open><summary><span>논문 리뷰</span><strong>VGGNet · GoogLeNet · ResNet · MobileNet</strong></summary><div class="study-text"><p>3×3 합성곱, Inception 모듈, 잔차 연결, 깊이별 분리 합성곱의 구조 비교. Jetson 환경에서 MobileNetV3와 TensorRT의 실시간 추론 성능 검토</p><a  href="autonomous-robot.html">실차 추론과 제어 ↗</a></div></details>
+<details data-topic="ai" ><summary><span>논문 리뷰 · 연구 지원</span><strong>U-Net · DeepLabV3+ · TwinLiteNet</strong></summary><div class="study-text"><p>U-Net의 스킵 연결과 DeepLabV3+의 다중 스케일 특징 추출 비교. Hierarchical Multi-Scale Attention과 Segmentation Transformer 논문 리뷰. TwinLiteNet의 주행 영역 mIoU 및 차선 IoU 평가 지원</p><a  href="road-segmentation.html">TwinLiteNet 비교 실험 ↗</a></div></details>
+<details data-topic="ai" ><summary><span>모델 실험</span><strong>ResNet50 · Query2Label</strong></summary><div class="study-text"><p>의상 이미지에 상황별 라벨 5종을 중복 부여하는 멀티라벨 분류. CNN, ResNet50, Query2Label의 클래스별 AP 및 mAP 비교</p><a  href="fashion-multilabel.html">패션 멀티라벨 분류 ↗</a></div></details>
+<details data-topic="ai" ><summary><span>데이터 구축</span><strong>Confusion Matrix · 클래스별 오분류 분석</strong></summary><div class="study-text"><p>생두 이미지의 반사광·촬영 각도·중복 샘플 검토. 혼동행렬에서 오분류가 잦은 클래스 쌍과 원본 이미지 대조</p><a  href="bean-inspection.html">생두 데이터 구축 ↗</a></div></details>
+<details data-topic="both" ><summary><span>원격탐사 · 연구</span><strong>Dual-Encoder U-Net · Landsat 시계열</strong></summary><div class="study-text"><p>Landsat 7 결측 보간과 대기 보정. RGB·열적외선 특징을 결합한 Modified U-Net 기반 천지 결빙 영역 분할</p><a  href="landsat-lake.html">천지 시계열 연구 ↗</a></div></details>
+<details data-topic="both" ><summary><span>기하 보정 · 구현</span><strong>SIFT · FLANN · RANSAC</strong></summary><div class="study-text"><p>위성영상과 기준 지도에서 SIFT 특징점 추출. 촬영 방식별 FLANN 또는 BFMatcher 적용 후 RANSAC으로 기하 일관성 검증</p><a  href="orbital-footprint.html">촬영 범위와 영상 정합 ↗</a></div></details>
+<details data-topic="geo" ><summary><span>공간통계 · 분석</span><strong>Geographically Weighted Regression (GWR)</strong></summary><div class="study-text"><p>거리 가중치를 반영한 지역별 회귀계수 추정. 동대문구 보행량과 업종별 매출의 공간적 관계 비교</p><a  href="dongdaemun-commerce.html">동대문구 상권 분석 ↗</a></div></details>
+<details data-topic="geo" ><summary><span>GIS · 분석</span><strong>Buffer Analysis · 정류장별 수요 예측</strong></summary><div class="study-text"><p>정류장 중심의 거리별 버퍼에 격자 인구·종사자 수·시설 수 집계. 버스 이용 기록과 결합해 신규 정류장 입지 분석</p><a  href="wanju-transit.html">완주군 대중교통 분석 ↗</a></div></details>
+<details data-topic="geo" ><summary><span>교과 학습</span><strong>다분광 · 열적외선 · 레이더 원격탐사</strong></summary><div class="study-text"><p>반사광, 열복사, 마이크로파 후방산란의 관측 원리 비교. 해상도와 좌표계 차이가 차분영상의 경계에 미치는 영향 검토</p><a  href="landsat-lake.html">광학영상 분석 사례 ↗</a></div></details>
+<details data-topic="both" ><summary><span>후속 학습 계획</span><strong>광학·SAR 시계열 정합 및 교차 검증</strong></summary><div class="study-text"><p>필지별 관개 시점 비교를 위한 관측일·격자 정렬. 지역과 촬영일을 분리한 검증 설계</p><a  href="orbital-footprint.html">관련 경험 · 위치 오차 분석 ↗</a></div></details>
+<details data-topic="both"><summary><span>후속 학습 계획</span><strong>LiDAR 기반 수관고도모형(CHM)</strong></summary><div class="study-text"><p>지표면과 수관 표면의 고도 차이를 이용한 학습 기준값 생성. 영상·점군 정합 오차에 따른 높이 추정 성능 비교</p><a  href="autonomous-robot.html">관련 경험 · LiDAR 점군 처리 ↗</a></div></details>
+<details data-topic="geo"><summary><span>후속 학습 계획</span><strong>도로 구간별 토지피복 변화 분석</strong></summary><div class="study-text"><p>도로 주변 버퍼 폭과 구간 길이에 따른 토지피복 면적 비교. 영상 해상도에 따른 집계 결과의 민감도 분석</p><a  href="wanju-transit.html">관련 경험 · 교통 수요 분석 ↗</a></div></details></div>
 <div class="skills-list"><h3>Tools</h3><p><b>AI 개발</b>Python · PyTorch · TensorFlow · OpenCV · TensorRT · C</p><p><b>공간 분석</b>QGIS · SQL · GeoJSON · Cesium · Orekit · Rugged</p><p><b>시각화와 협업</b>Figma · Photoshop · Excel · PowerPoint · Word</p></div>
 </section>
     <section class="sec" id="experience">
@@ -414,7 +414,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
         <div class="xp-body">
           <h3>NaraSpace Technology</h3>
           <p class="xp-role">Satellite Operations · Ground Software</p>
-          <p class="xp-text">위성 관제와 미션 스케줄링을 담당하며 촬영 범위 계산·시각화와 영상 정합 도구를 개발했습니다.</p>
+          <p class="xp-text">위성 관제 · 미션 스케줄링 · 촬영 범위 시각화 및 영상 정합 도구 개발</p>
           <p class="xp-stack"><span>Satellite Operations / Ground Software</span><span>Python · Java · MPS / MCE · TC/TM</span></p>
         </div>
       </article>
@@ -424,7 +424,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
         <div class="xp-body">
           <h3>DeepAuto.ai</h3>
           <p class="xp-role">Agentic AI Engineer Intern</p>
-          <p class="xp-text">플랜트 도면에서 장비 정보를 추출하는 VLM의 관심 영역을 지정하고 프롬프트를 검토했습니다.</p>
+          <p class="xp-text">플랜트 도면 정보 추출용 VLM의 관심 영역 지정 및 프롬프트 검토</p>
           <p class="xp-stack"><span>VLM · Drawing AI</span><span>Anchor Box · ROI · Prompt Design</span></p>
         </div>
       </article>
@@ -434,7 +434,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
         <div class="xp-body">
           <h3>General Motors Technical Center Korea</h3>
           <p class="xp-role">Engineering Operation Intern</p>
-          <p class="xp-text">차량 사양 조합 검증을 자동화해 작업 시간을 56.67% 줄였습니다.</p>
+          <p class="xp-text">차량 사양 조합 검증 자동화 · 검증 시간 56.67% 단축</p>
           <p class="xp-stack"><span>Python</span><span>Rule-Based Validation · Dashboard</span><span>56.67% time reduction</span></p>
         </div>
       </article>
@@ -444,7 +444,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
         <div class="xp-body">
           <h3>Yonsei University · Astrodynamics &amp; Control Laboratory</h3>
           <p class="xp-role">Research</p>
-          <p class="xp-text">두 물체의 궤도 운동과 쿼터니언 기반 자세 제어를 모의했습니다.</p>
+          <p class="xp-text">이체 궤도 운동 및 쿼터니언 기반 자세 제어 시뮬레이션</p>
           <p class="xp-stack"><span>Astrodynamics</span><span>Two-Body Dynamics · Quaternion</span></p>
         </div>
       </article>
@@ -454,7 +454,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
         <div class="xp-body">
           <h3>MindForge AI Research Institute</h3>
           <p class="xp-role">AI Development Assistant Intern</p>
-          <p class="xp-text">주행 영역·차선 분할 실험과 생두 결점 분류 데이터 구축을 지원했습니다.</p>
+          <p class="xp-text">도로·차선 분할 실험 및 생두 결점 분류 데이터 구축 지원</p>
           <p class="xp-stack"><span>Computer Vision</span><span>TwinLiteNet · BEV · Jetson</span></p>
         </div>
       </article>
@@ -464,7 +464,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
         <div class="xp-body">
           <h3>University of Seoul · LARS</h3>
           <p class="xp-role">Remote Sensing Research</p>
-          <p class="xp-text">Landsat 시계열과 이중 인코더 U-Net으로 천지의 얼음 변화를 연구했습니다.</p>
+          <p class="xp-text">Landsat 시계열과 이중 인코더 U-Net 기반 천지 결빙 면적 분석</p>
           <p class="xp-stack"><span>Remote Sensing</span><span>Landsat · PyTorch · Modified U-Net</span></p>
         </div>
       </article>
@@ -481,7 +481,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
           <a class="row-inner" href="autonomous-robot.html">
             <h3 class="row-title"><span class="row-title-text">ROS2 기반 자율주행 로봇</span></h3>
             <div class="row-body">
-              <p class="row-desc">카메라·LiDAR 인지부터 SLAM, 조향 제어까지 실차 검증</p>
+              <p class="row-desc">카메라·LiDAR 인지부터 SLAM과 조향 제어까지 실차 검증</p>
             </div>
             <div class="row-meta"><span>2023 · ROBOTICS</span><span>ROS2 · LiDAR · SLAM · Jetson</span><strong class="row-metric">National 1st Place</strong></div>
             <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
@@ -589,7 +589,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
   <button class="back-to-top" id="backToTop" type="button" aria-label="맨 위로">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
   </button>
-  <script src="script.js" defer></script>
+  <script src="script.js?v=rect1" defer></script>
 
 <script>
 const header=document.querySelector('.site-header'), scene=document.querySelector('#orbitalVisual');

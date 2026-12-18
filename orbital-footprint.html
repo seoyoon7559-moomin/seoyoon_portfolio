@@ -53,8 +53,8 @@ a{color:inherit;text-decoration:none} a:hover,summary:hover{color:var(--accent)}
 .pager{padding:44px 0 80px;align-items:flex-start}.pager a{max-width:47%;font-weight:600}.pager small{display:block;margin-bottom:7px}.pager a:last-child{text-align:right}
 @media(max-width:680px){.chapter{grid-template-columns:1fr;padding:25px 0}.case{width:89%}.pager{font-size:.86rem}.chapter p{font-size:1rem}}
 </style></head><body><div id="reading"></div><nav><a href="index.html">Seoyoon Lee</a><a href="index.html#work-foot">← 프로젝트 목록</a></nav>
-<main class="case"><header><small>2026 · NARASPACE</small><h1>Orbital Footprint</h1><p class="subtitle">위성 위치·자세와 지형으로 촬영 범위를 계산하고 영상 정합으로 위치 오차를 분석했습니다.</p></header><div class="facts"><b>예측 영역 → 지도 정합 → 방향별 오차</b><span>Python / Java / Orekit / Rugged</span></div>
-<section class="chapter"><span class="num">OVERVIEW</span><div><h2>촬영 계획과 실제 영상 사이의 차이를 어떻게 측정할까?</h2><p>위성의 궤도와 자세로 구한 예상 촬영 영역만으로는 실제 영상이 지상의 어느 지점에 놓이는지 검증하기 어렵습니다. 그래서 지도에 촬영 범위를 그리는 단계에서 출발해, 관측 영상과 기준 지도에서 같은 지점을 찾는 작업까지 확장했습니다.</p></div></section><figure class="lab">
+<main class="case"><header><small>2026 · NARASPACE</small><h1>Orbital Footprint</h1><p class="subtitle">위성 위치·자세와 지형 기반 촬영 범위 예측 및 영상 정합</p></header><div class="facts"><b>예측 영역 → 지도 정합 → 방향별 오차</b><span>Python / Java / Orekit / Rugged</span></div>
+<section class="chapter"><span class="num">OVERVIEW</span><div><h2>촬영 위치 오차 분석</h2><p>위성 상태 정보로 계산한 촬영 범위와 실제 영상의 위치 비교. 기준 지도에서 공통 지점을 찾아 계획 대비 편차를 정량화하는 도구 개발</p></div></section><figure class="lab">
         <div class="map">
           <svg viewBox="0 0 480 260" role="img" aria-label="가상의 지형 위에 계획 영역과 이동한 촬영 영역을 겹쳐 표시한 모식도">
             <defs>
@@ -76,19 +76,19 @@ a{color:inherit;text-decoration:none} a:hover,summary:hover{color:var(--accent)}
         <figcaption>
           <small>ORBITAL FOOTPRINT　/　SIMULATION</small>
           <h3>Orbital Footprint</h3>
-          <p>촬영 위치를 움직여 계획 영역과 비교해 보세요.</p>
+          <p>진행 방향·수직 방향 오차에 따른 촬영 범위 비교</p>
           <label>진행 방향 <output id="ay"></output><input id="along" type="range" min="-65" max="65" value="23"></label>
           <label>수직 방향 <output id="ax"></output><input id="cross" type="range" min="-65" max="65" value="36"></label>
           <div class="result">계획 영역 포함률 <strong id="coverage"></strong><button type="button" id="align">중심 맞추기</button></div>
           <p class="note">가상 데이터 · 동일 면적의 직사각형을 평행 이동한 예시</p>
         </figcaption>
       </figure>
-<section class="chapter"><span class="num">01 / 06</span><div><h2>촬영 범위 계산</h2><p>동료와 HK API의 데이터 형식을 합의하고, 저는 촬영 범위 계산과 시각화를 담당했습니다. 위성 상태 데이터(HK)에서 위치와 자세를 가져와 센서의 시선이 지표면과 만나는 지점을 계산했습니다. Orekit과 Rugged에 ASTER GDEM 고도 자료를 연결해 지형의 높이를 반영했습니다.</p></div></section>
-<section class="chapter"><span class="num">02 / 06</span><div><h2>센서별 처리</h2><p>푸시브룸 센서는 시간에 따라 한 줄씩 촬영하므로 연속된 띠 형태로, 프레임 카메라는 한 번에 담는 면적을 장면 단위로 표현했습니다. 결과는 GeoJSON으로 내보내 Cesium과 2D 지도에서 확인했습니다.</p></div></section>
-<section class="chapter"><span class="num">03 / 06</span><div><h2>영상 정합과 오차 분석</h2><p>촬영 영상과 기준 지도에서 SIFT 특징점을 추출했습니다. 연속 촬영 영상은 촬영선을 따라 펴고 FLANN으로, 프레임 영상은 각 장면에서 BFMatcher로 대응점을 찾았습니다. RANSAC으로 기하적으로 일관된 점을 선별하고 축척·회전·위치까지 확인했습니다.</p></div></section>
-<section class="chapter"><span class="num">04 / 06</span><div><h2>위치 차이 해석</h2><p>연속 촬영 영상의 위치 차이를 위성 진행 방향과 그 수직 방향으로 분해했습니다. 진행 방향의 차이를 지상 이동 속도로 나눠 촬영 시각 차이를 추정했습니다. 자세나 지형 오차도 위치 차이에 영향을 주므로 이 값만으로 원인을 확정할 수는 없습니다.</p></div></section>
-<section class="chapter"><span class="num">05 / 06</span><div><h2>시뮬레이션 읽는 법</h2><p>진행 방향과 수직 방향의 슬라이더를 움직이면 두 영역이 겹치는 면적이 달라집니다. 포함률은 교집합 면적을 계획 영역 면적으로 나눈 값입니다. 같은 포함률에서도 어느 방향으로 벗어났는지는 다를 수 있습니다.</p></div></section>
-<section class="chapter"><span class="num">06 / 06</span><div><h2>다음 검증 과제</h2><p>정합에 사용하지 않은 독립 검사점에서 위치 오차를 측정하고, 지형과 촬영 각도에 따라 오차가 어떻게 달라지는지 비교하고 싶습니다.</p></div></section>
+<section class="chapter"><span class="num">01 / 06</span><div><h2>Orekit · Rugged 기반 지형 교차 계산</h2><p>HK API 담당자와 입력 데이터 형식 협의. 위성 위치와 자세를 바탕으로 센서 시선과 ASTER GDEM 지형의 교점을 계산하고 촬영 범위 시각화 담당</p></div></section>
+<section class="chapter"><span class="num">02 / 06</span><div><h2>푸시브룸 · 프레임 센서 모델링</h2><p>푸시브룸 센서는 시간순 촬영선을 연결한 띠 형태로, 프레임 카메라는 장면별 다각형으로 표현. GeoJSON 변환 후 Cesium과 2D 지도에서 비교</p></div></section>
+<section class="chapter"><span class="num">03 / 06</span><div><h2>SIFT · FLANN · BFMatcher · RANSAC</h2><p>촬영 영상과 지도에서 SIFT 특징점 추출. 촬영선을 따라 펼친 연속 영상에는 FLANN, 개별 프레임에는 BFMatcher 적용. RANSAC으로 대응점의 기하 일관성을 검증하고 축척·회전·위치 편차 확인</p></div></section>
+<section class="chapter"><span class="num">04 / 06</span><div><h2>Along-track · Cross-track 오차 분해</h2><p>위치 편차를 위성 진행 방향과 수직 방향으로 분해. 진행 방향 편차를 지상 이동 속도로 나눠 시각 오프셋 추정. 자세와 지형 오차도 위치 편차에 영향을 주므로 원인 해석에 주의</p></div></section>
+<section class="chapter"><span class="num">05 / 06</span><div><h2>계획 영역 포함률</h2><p>계획 면적 대비 두 촬영 영역의 교집합 비율. 동일한 포함률에서도 진행 방향과 수직 방향의 편차가 달라질 수 있음을 보여주는 가상 실험</p></div></section>
+<section class="chapter"><span class="num">06 / 06</span><div><h2>후속 검증 계획</h2><p>정합에 사용하지 않은 독립 검사점의 위치 오차 측정 및 지형·촬영 각도별 오차 분포 비교</p></div></section>
 <footer class="pager"><a href="seoul-recommender.html"><small>← PREVIOUS</small>서울 나들이 코스 추천 AI 챗봇</a><a href="landsat-lake.html"><small>NEXT →</small>백두산 천지호 위성영상 모니터링</a></footer></main><script>const el=id=>document.getElementById(id);
 function compareAreas(){
  const x=Number(el('cross').value),y=Number(el('along').value);

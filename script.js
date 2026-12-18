@@ -108,18 +108,24 @@
     let tx = 683 + pointer.x * 112 + Math.sin(tick * 0.6) * 11;
     let ty = 324 + pointer.y * 62 + Math.cos(tick * 0.5) * 6;
     const dx = tx - 700, dy = ty - 435;
-    const distance = Math.sqrt(dx * dx + dy * dy), maxRadius = 220;
+    const distance = Math.sqrt(dx * dx + dy * dy), maxRadius = 185;
     if (distance > maxRadius) {
       tx = 700 + dx / distance * maxRadius;
       ty = 435 + dy / distance * maxRadius;
     }
-    const halfWidth = 74 + Math.abs(pointer.x) * 10;
-    const fanTop = sy + 22, fanBottom = ty, lx = tx - halfWidth, rx = tx + halfWidth;
-    beam.setAttribute("d", "M" + sx + " " + fanTop + " L" + lx + " " + fanBottom + " L" + rx + " " + fanBottom + " Z");
-    left.setAttribute("d", "M" + sx + " " + fanTop + " L" + lx + " " + fanBottom);
-    right.setAttribute("d", "M" + sx + " " + fanTop + " L" + rx + " " + fanBottom);
-    if (center) center.setAttribute("d", "M" + sx + " " + fanTop + " L" + tx + " " + fanBottom);
-    footprint.setAttribute("transform", "translate(" + tx + " " + ty + ") rotate(" + (pointer.x * 5) + ")");
+    // Project the four edges using the footprint's rotation and scale.
+    const degrees = pointer.x * 5;
+    const angle = degrees * Math.PI / 180;
+    const scale = 1 + pointer.x * 0.08;
+    const u = Math.cos(angle) * scale, v = Math.sin(angle) * scale;
+    const corner = (x,y) => (tx + x*u - y*v) + " " + (ty + x*v + y*u);
+    const tl=corner(-84,-33), tr=corner(84,-33), br=corner(84,33), bl=corner(-84,33);
+    const sensor="M"+sx+" "+(sy+22);
+    beam.setAttribute("d", sensor+"L"+tr+"L"+br+"L"+bl+"Z");
+    left.setAttribute("d", sensor+"L"+tl+sensor+"L"+bl);
+    right.setAttribute("d", sensor+"L"+tr+sensor+"L"+br);
+    if(center) center.setAttribute("d",sensor+"L"+tx+" "+ty);
+    footprint.setAttribute("transform","translate("+tx+" "+ty+") rotate("+degrees+") scale("+scale+")");
     satellite.setAttribute("transform", "translate(" + sx + " " + sy + ") rotate(" + (-10 + pointer.x * 10) + ")");
     if (readout) readout.textContent = "FOV " + (20 + Math.round((pointer.x + 1) * 2)) + "° · FOOTPRINT ACTIVE";
     if (crosshair) crosshair.style.transform = "translate(calc(-50% + " + (pointer.x * 16) + "px), calc(-50% + " + (pointer.y * 16) + "px))";

@@ -751,3 +751,16 @@ nav .nav-contact{margin-left:2px}
  nav .theme-toggle{align-self:center;margin:12px 0}
 }
 @media(prefers-reduced-motion:reduce){.planet-surface,.orbit-track,.orbit-track-2{animation:none}#fovBeam,#groundFootprint,#satelliteModel{transition:none}}
+
+/* Footprint rasterisation: a stylised sensor scan, intentionally illustrative. */
+#footprintScan{pointer-events:none;opacity:.95}
+.scan-sweep{animation:footprintSweep 2.8s ease-in-out infinite}
+@keyframes footprintSweep{0%{transform:translateX(-92px);opacity:.25}12%{opacity:1}88%{opacity:1}100%{transform:translateX(92px);opacity:.25}}
+.tile-flash{animation:tileFlicker 4.2s steps(1,end) infinite}
+@keyframes tileFlicker{0%,100%{opacity:.35}20%{opacity:.9}45%{opacity:.48}70%{opacity:.8}}
+#groundFootprint{fill-opacity:.13;stroke-width:1.7;filter:drop-shadow(0 0 5px rgba(167,242,223,.45))}
+#fovBeam{fill-opacity:.95}
+.scene-label .scene-sub{font-size:8px}
+:root[data-theme="day"] #footprintScan{opacity:.82}
+:root[data-theme="day"] .scan-sweep rect:first-child{fill:#467f70}
+@media(prefers-reduced-motion:reduce){.scan-sweep,.tile-flash{animation:none}}

@@ -27,7 +27,7 @@
     raf = requestAnimationFrame(() => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const amount = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      if (progress) progress.style.transform = "scaleX(" + amount + ")";
+      if (progress) progress.style.clipPath = "inset(0 " + ((1 - amount) * 100) + "% 0 0)";
       if (topButton) topButton.classList.toggle("visible", window.scrollY > 500);
     });
   };

@@ -471,3 +471,26 @@ nav a{color:#4d4d52}nav a:hover,nav .nav-contact{color:#70469a}nav .nav-contact{
 .profile-hero .hero-bottom{position:absolute;left:clamp(24px,6vw,96px);right:clamp(24px,6vw,96px);bottom:19px}
 @media(max-width:900px){.profile-hero{padding-top:110px;min-height:auto}.profile-hero-inner{grid-template-columns:1fr 1fr;grid-template-areas:"identity identity" "visual visual" "skills skills";row-gap:27px}.profile-identity{padding-bottom:0}.profile-image-frame{height:clamp(250px,48vw,420px)}}
 @media(max-width:600px){.profile-hero{padding:100px 20px 80px}.profile-hero-inner{grid-template-columns:1fr}.profile-identity h1{font-size:76px}.profile-role{font-size:16px}.profile-intro{font-size:13px}.desktop-break{display:none}.profile-image-frame{height:260px}.image-label{left:13px;right:13px;font-size:8px}.profile-skills{padding:15px 13px 10px}.profile-skill{grid-template-columns:27px 1fr;gap:9px;padding:14px 0}.profile-skill h2{font-size:14px}.profile-hero .hero-bottom{left:20px;right:20px;bottom:15px}}
+
+
+/* Portfolio information architecture: project and work evidence first */
+.work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:34px}
+.work-card{background:#fff;border:1px solid #e1e1e4;padding:clamp(22px,3vw,34px);box-shadow:0 8px 25px rgba(0,0,0,.035);min-width:0}
+.work-card.work-feature{grid-column:1/-1;background:#f8f7fa;border-color:#d7c8e2}
+.work-index{font:10px 'DM Mono',monospace;letter-spacing:.12em;color:#76519b;margin-bottom:12px}
+.work-label{font-size:10px;color:#77777d;margin-bottom:13px}
+.work-card h3{font-size:clamp(20px,2.3vw,27px);letter-spacing:-.055em;margin:0 0 12px;color:#171719}
+.work-card p{font-size:13px;line-height:1.9;color:#55555b;margin:0 0 18px;word-break:keep-all}
+.work-card ol{padding-left:18px;margin:0 0 18px;color:#55555b;font-size:12px;line-height:2}
+.work-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.work-steps>div{background:#fff;border:1px solid #e3dce9;padding:15px}
+.work-steps b{display:block;font-size:13px;color:#76519b;margin-bottom:8px}
+.work-steps span{font-size:11px;line-height:1.8;color:#5e5e64}
+.work-result{display:flex;align-items:baseline;gap:12px;border-top:1px solid #e4e4e7;padding-top:15px;margin:15px 0}
+.work-result strong{font:700 25px 'DM Mono',monospace;color:#76519b}
+.work-result span{font-size:10px;color:#77777d}
+.work-footnote{margin-top:22px;padding:17px 20px;background:#171719;color:#e8e8eb;font-size:11px;line-height:1.9;border-left:4px solid #8b5db5}
+@media(max-width:720px){.work-grid{grid-template-columns:1fr}.work-card.work-feature{grid-column:auto}.work-steps{grid-template-columns:1fr}.work-steps>div{padding:12px}.work-result{flex-wrap:wrap}}
+/* Korean-first editorial labels */
+.section-kicker{letter-spacing:.04em}
+.project-meta,.study-top,.study-tags,.chips{letter-spacing:0}

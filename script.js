@@ -11,7 +11,7 @@ const progress=document.getElementById('progress');window.addEventListener('scro
 
 // Pointer-guided sensor: move the satellite camera's field of view across the globe.
 (() => {
- const hero=document.getElementById('heroSpace'), beam=document.getElementById('fovBeam'), left=document.getElementById('fovLeft'), right=document.getElementById('fovRight'), spot=document.getElementById('groundFootprint'), rig=document.getElementById('fovRig'), sat=document.getElementById('satelliteModel'), readout=document.getElementById('heroCoordinates');
+ const hero=document.getElementById('heroSpace'), beam=document.getElementById('fovBeam'), left=document.getElementById('fovLeft'), right=document.getElementById('fovRight'), spot=document.getElementById('groundFootprint'), rig=document.getElementById('fovRig'), sat=document.getElementById('satelliteModel'), readout=document.getElementById('heroCoordinates'), scan=document.getElementById('footprintScan'), clip=document.getElementById('footprintClipShape');
  if(!hero||!beam||!window.matchMedia('(pointer:fine)').matches)return;
  let raf=0,px=0,py=0;
  hero.addEventListener('pointermove',e=>{
@@ -21,7 +21,7 @@ const progress=document.getElementById('progress');window.addEventListener('scro
    const lx=cx-78,rx=cx+78,fy=cy+55;
    beam.setAttribute('d',`M${sx} ${sy} L${lx} ${fy} L${rx} ${fy} Z`);
    left.setAttribute('d',`M${sx} ${sy}L${lx} ${fy}`);right.setAttribute('d',`M${sx} ${sy}L${rx} ${fy}`);
-   spot.setAttribute('cx',cx);spot.setAttribute('cy',fy);rig.style.opacity='.98';
+   spot.setAttribute('cx',cx);spot.setAttribute('cy',fy);if(clip){clip.setAttribute('cx',cx);clip.setAttribute('cy',fy)}if(scan)scan.setAttribute('transform',`translate(${cx} ${fy})`);rig.style.opacity='.98';
    sat.setAttribute('transform',`translate(${sx} ${sy}) rotate(${(px-.5)*16})`);
    if(readout)readout.textContent='FOV '+Math.round(18+px*12)+'° · '+Math.round(40+py*35)+'° N';
   });

@@ -53,3 +53,35 @@ dialog.viewer{margin:auto;padding:0;border:0;background:transparent;max-width:96
 .go{font-size:22px}
 .plate .flow li{font-size:.8rem}
 }
+
+/* Keep controls in place while the introduction recedes with the scroll. */
+@keyframes title-recede {
+  from { opacity:1; transform:translateY(0) scale(1) }
+  to { opacity:var(--title-alpha); transform:translateY(var(--title-lift)) scale(var(--title-size)) }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:scroll(root block)) and (animation-range:0px 100px) {
+    #home .hero-name, #home .hero-skills, .case header h1 {
+      --title-size:.87;
+      --title-alpha:.05;
+      --title-lift:-5svh;
+      --title-end:52svh;
+      transform-origin:left center;
+      animation:title-recede auto cubic-bezier(.32,.13,.72,.91) both;
+      animation-timeline:scroll(root block);
+      animation-range:0px var(--title-end);
+    }
+    #home .hero-skills {
+      --title-size:.96;
+      --title-alpha:.16;
+      --title-lift:-3svh;
+      --title-end:65svh;
+    }
+    .case header h1 {
+      --title-size:.92;
+      --title-alpha:.24;
+      --title-lift:-12px;
+      --title-end:clamp(170px,27svh,250px);
+    }
+  }
+}

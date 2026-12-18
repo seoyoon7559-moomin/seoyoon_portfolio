@@ -115,6 +115,11 @@ dialog article p{margin:0 0 10px}
 .theme-toggle{width:30px;height:30px}
 .tracks button{padding:7px 12px}
 }
+.extra-title{margin:2.4rem 0 .4rem;font:500 .84rem var(--font-mono);color:var(--accent);letter-spacing:.045em;text-transform:uppercase}
+.jump-extra{font:500 .85rem var(--font-mono);color:var(--accent);white-space:nowrap}
+.jump-extra:hover{text-decoration:underline}
+#projects .sec-head{flex-wrap:wrap;row-gap:12px}
+#apps{scroll-margin-top:80px}
 </style></head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -333,16 +338,7 @@ dialog article p{margin:0 0 10px}
             <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </div>
         </li>
-        <li class="row" id="work-detector">
-          <div class="row-inner">
-            <h3 class="row-title"><span class="row-title-text">E3T Detector</span></h3>
-            <div class="row-body">
-              <p class="row-desc">매주 반복되던 탑재체 데이터 확인 절차를 자동화했습니다. PL0/PL1 ZIP 파일을 인식하고, 달력에서 시험 기간을 지정하면 중단 구간과 ID 범위를 탐지해 로그 및 복사 가능한 결과로 출력합니다.</p>
-            </div>
-            <div class="row-meta"><span>2026 · NARASPACE</span><span>Python · ZIP Parsing · Automation</span><strong class="row-metric">10 min → 30 sec</strong></div>
-            <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </div>
-        </li>
+        
       </ul>
     </section>
 
@@ -432,13 +428,36 @@ dialog article p{margin:0 0 10px}
     </section>
 
     <section class="sec" id="projects">
-      <header class="sec-head">
-        <div><h2>Projects</h2></div>
-        
-      </header>
+      <header class="sec-head"><h2>Spatial Analysis</h2><a class="jump-extra" href="#extra">Extra Projects ↓</a></header>
       <ul class="rows">
-        
-        <li class="row" id="work-edge"><div class="row-inner"><h3 class="row-title"><span class="row-title-text">경량 도로 분할과 BEV 변환</span></h3><div class="row-body"><p class="row-desc">주행 가능 영역과 차선을 분할한 뒤 단안 카메라의 기하 관계로 도로를 위에서 본 좌표계에 옮기는 연구에 참여했습니다.</p></div><div class="row-meta"><span>2024 · MindForge</span><span>BDD100K · TwinLiteNet · BEV</span><span>연구 지원</span></div><svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div></li>
+<li class="row" id="work-bus">
+          <div class="row-inner">
+            <h3 class="row-title"><span class="row-title-text">완주군 버스 수요 예측 및 노선 최적화</span></h3>
+            <div class="row-body">
+              <p class="row-desc">인구·종사자·공공기관 및 버스 이용 데이터를 분석하고 TensorFlow 기반 수요 예측을 바탕으로 신규 정류장 후보와 노선 조정안을 제안했습니다. 프로젝트 팀장으로 일정과 협업을 주도했습니다.</p>
+            </div>
+            <div class="row-meta"><span>2023 · LH COMPAS</span><span>TensorFlow · Urban Data</span><strong class="row-metric">3rd Prize</strong></div>
+            <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </div>
+        </li>
+<li class="row" id="work-urban">
+          <div class="row-inner">
+            <h3 class="row-title"><span class="row-title-text">동대문구 보행 흐름 및 상권 공간 분석</span></h3>
+            <div class="row-body">
+              <p class="row-desc">유동인구 약 30만 건과 상권 데이터를 결합해 코로나 전후 보행 흐름·매출 변화를 분석하고, 공간통계와 지리가중 회귀를 활용해 상권 활성화 방향을 제안했습니다.</p>
+            </div>
+            <div class="row-meta"><span>2022 · URBAN MAP ARCHIVING</span><span>QGIS · Python · GWR</span><strong class="row-metric">1st Place</strong></div>
+            <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </div>
+        </li>
+</ul>
+    </section>
+
+    <section class="sec" id="extra">
+      <header class="sec-head" id="apps"><h2>Extra Projects</h2></header>
+      <h3 class="extra-title">Robotics &amp; Vision</h3>
+<ul class="rows">
+<li class="row" id="work-edge"><div class="row-inner"><h3 class="row-title"><span class="row-title-text">경량 도로 분할과 BEV 변환</span></h3><div class="row-body"><p class="row-desc">주행 가능 영역과 차선을 분할한 뒤 단안 카메라의 기하 관계로 도로를 위에서 본 좌표계에 옮기는 연구에 참여했습니다.</p></div><div class="row-meta"><span>2024 · MindForge</span><span>BDD100K · TwinLiteNet · BEV</span><span>연구 지원</span></div><svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div></li>
 <li class="row" id="work-drive">
           <div class="row-inner">
             <h3 class="row-title"><span class="row-title-text">ROS2 기반 자율주행 로봇</span></h3>
@@ -449,27 +468,10 @@ dialog article p{margin:0 0 10px}
             <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </div>
         </li>
-        <li class="row" id="work-bus">
-          <div class="row-inner">
-            <h3 class="row-title"><span class="row-title-text">완주군 버스 수요 예측 및 노선 최적화</span></h3>
-            <div class="row-body">
-              <p class="row-desc">인구·종사자·공공기관 및 버스 이용 데이터를 분석하고 TensorFlow 기반 수요 예측을 바탕으로 신규 정류장 후보와 노선 조정안을 제안했습니다. 프로젝트 팀장으로 일정과 협업을 주도했습니다.</p>
-            </div>
-            <div class="row-meta"><span>2023 · LH COMPAS</span><span>TensorFlow · Urban Data</span><strong class="row-metric">3rd Prize</strong></div>
-            <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </div>
-        </li>
-        <li class="row" id="work-urban">
-          <div class="row-inner">
-            <h3 class="row-title"><span class="row-title-text">동대문구 보행 흐름 및 상권 공간 분석</span></h3>
-            <div class="row-body">
-              <p class="row-desc">유동인구 약 30만 건과 상권 데이터를 결합해 코로나 전후 보행 흐름·매출 변화를 분석하고, 공간통계와 지리가중 회귀를 활용해 상권 활성화 방향을 제안했습니다.</p>
-            </div>
-            <div class="row-meta"><span>2022 · URBAN MAP ARCHIVING</span><span>QGIS · Python · GWR</span><strong class="row-metric">1st Place</strong></div>
-            <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </div>
-        </li>
-        <li class="row" id="work-orbit">
+</ul>
+      <h3 class="extra-title">Simulation &amp; Automation</h3>
+<ul class="rows">
+<li class="row" id="work-orbit">
           <div class="row-inner">
             <h3 class="row-title"><span class="row-title-text">우주물체 궤도 결정 및 자세 제어 시뮬레이션</span></h3>
             <div class="row-body">
@@ -479,17 +481,41 @@ dialog article p{margin:0 0 10px}
             <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </div>
         </li>
-      </ul>
-    </section>
-
-    <section class="sec" id="apps">
-      <header class="sec-head">
-        <div><h2>AI &amp; Automation</h2></div>
-        
-      </header>
-      <ul class="rows">
-        <li class="row" id="work-beans"><div class="row-inner"><h3 class="row-title"><span class="row-title-text">생두 결점 분류를 위한 데이터 구축</span></h3><div class="row-body"><p class="row-desc">생두를 품종과 결점 유형별로 촬영하고 반사광·촬영 각도·중복 여부를 기준으로 정제했습니다. 클래스별 오분류를 확인하며 학습 실험을 지원했습니다.</p></div><div class="row-meta"><span>2024 · MindForge</span><span>Labeling · Classification</span><span>학습 데이터 및 실험 지원</span></div><svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div></li>
+<li class="row" id="work-detector">
+          <div class="row-inner">
+            <h3 class="row-title"><span class="row-title-text">E3T Detector</span></h3>
+            <div class="row-body">
+              <p class="row-desc">매주 반복되던 탑재체 데이터 확인 절차를 자동화했습니다. PL0/PL1 ZIP 파일을 인식하고, 달력에서 시험 기간을 지정하면 중단 구간과 ID 범위를 탐지해 로그 및 복사 가능한 결과로 출력합니다.</p>
+            </div>
+            <div class="row-meta"><span>2026 · NARASPACE</span><span>Python · ZIP Parsing · Automation</span><strong class="row-metric">10 min → 30 sec</strong></div>
+            <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </div>
+        </li>
 <li class="row" id="work-gm"><div class="row-inner"><h3 class="row-title"><span class="row-title-text">차량 사양 조합 검증 자동화</span></h3><div class="row-body"><p class="row-desc">반복되는 차량 사양 조합 오류를 규칙으로 정의하고, 후보 선정과 검증 결과를 한 화면에서 확인할 수 있도록 만들었습니다.</p></div><div class="row-meta"><span>2026 · GM Technical Center Korea</span><span>Python · Validation</span><span>검증 시간 56.67% 단축</span></div><svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div></li>
+</ul>
+      <h3 class="extra-title">AI Applications</h3>
+<ul class="rows">
+<li class="row" id="work-beans"><div class="row-inner"><h3 class="row-title"><span class="row-title-text">생두 결점 분류를 위한 데이터 구축</span></h3><div class="row-body"><p class="row-desc">생두를 품종과 결점 유형별로 촬영하고 반사광·촬영 각도·중복 여부를 기준으로 정제했습니다. 클래스별 오분류를 확인하며 학습 실험을 지원했습니다.</p></div><div class="row-meta"><span>2024 · MindForge</span><span>Labeling · Classification</span><span>학습 데이터 및 실험 지원</span></div><svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div></li>
+<li class="row" id="work-fashion">
+          <div class="row-inner">
+            <h3 class="row-title"><span class="row-title-text">T.P.O Fashion Prediction</span></h3>
+            <div class="row-body">
+              <p class="row-desc">의상 이미지의 상황별 특징을 5개 T.P.O 라벨로 분류하는 멀티라벨 모델을 개발했습니다. 직접 수집·라벨링한 데이터셋에 CNN, ResNet50, Transformer(Query2Label)를 적용하고 Encoder–Decoder 구조와 데이터 증강 효과를 비교했습니다.</p>
+            </div>
+            <div class="row-meta"><span>2023</span><span>PyTorch · ResNet50 · Query2Label</span><strong class="row-metric">mAP 0.875</strong></div>
+            <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </div>
+        </li>
+<li class="row" id="work-shoe">
+          <div class="row-inner">
+            <h3 class="row-title"><span class="row-title-text">AI 신발 분류·건조 시스템</span></h3>
+            <div class="row-body">
+              <p class="row-desc">신발 종류·재질을 인식한 결과를 Raspberry Pi–Arduino 제어 시스템과 연결했습니다. MobileNetV2 Transfer Learning, 커스텀 데이터셋, 온습도 센서, 펠티어·히터 제어를 통합해 실제 환경에서 검증했습니다.</p>
+            </div>
+            <div class="row-meta"><span>2024 · CAPSTONE</span><span>MobileNetV2 · Raspberry Pi · Arduino</span><strong class="row-metric">95% accuracy / 2.1s</strong></div>
+            <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </div>
+        </li>
 <li class="row" id="work-chat">
           <div class="row-inner">
             <h3 class="row-title"><span class="row-title-text">서울 나들이 코스 추천 AI 챗봇</span></h3>
@@ -500,27 +526,7 @@ dialog article p{margin:0 0 10px}
             <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </div>
         </li>
-        <li class="row" id="work-fashion">
-          <div class="row-inner">
-            <h3 class="row-title"><span class="row-title-text">T.P.O Fashion Prediction</span></h3>
-            <div class="row-body">
-              <p class="row-desc">의상 이미지의 상황별 특징을 5개 T.P.O 라벨로 분류하는 멀티라벨 모델을 개발했습니다. 직접 수집·라벨링한 데이터셋에 CNN, ResNet50, Transformer(Query2Label)를 적용하고 Encoder–Decoder 구조와 데이터 증강 효과를 비교했습니다.</p>
-            </div>
-            <div class="row-meta"><span>2023</span><span>PyTorch · ResNet50 · Query2Label</span><strong class="row-metric">mAP 0.875</strong></div>
-            <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </div>
-        </li>
-        <li class="row" id="work-shoe">
-          <div class="row-inner">
-            <h3 class="row-title"><span class="row-title-text">AI 신발 분류·건조 시스템</span></h3>
-            <div class="row-body">
-              <p class="row-desc">신발 종류·재질을 인식한 결과를 Raspberry Pi–Arduino 제어 시스템과 연결했습니다. MobileNetV2 Transfer Learning, 커스텀 데이터셋, 온습도 센서, 펠티어·히터 제어를 통합해 실제 환경에서 검증했습니다.</p>
-            </div>
-            <div class="row-meta"><span>2024 · CAPSTONE</span><span>MobileNetV2 · Raspberry Pi · Arduino</span><strong class="row-metric">95% accuracy / 2.1s</strong></div>
-            <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </div>
-        </li>
-      </ul>
+</ul>
     </section>
 
     <section class="sec" id="education">

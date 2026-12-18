@@ -116,10 +116,10 @@
     // Project the four edges using the footprint's rotation and scale.
     const degrees = pointer.x * 5;
     const angle = degrees * Math.PI / 180;
-    const scale = 1 + pointer.x * 0.08;
+    const scale = 1;
     const u = Math.cos(angle) * scale, v = Math.sin(angle) * scale;
     const corner = (x,y) => (tx + x*u - y*v) + " " + (ty + x*v + y*u);
-    const tl=corner(-84,-33), tr=corner(84,-33), br=corner(84,33), bl=corner(-84,33);
+    const tl=corner(-56,-22), tr=corner(56,-22), br=corner(56,22), bl=corner(-56,22);
     const sensor="M"+sx+" "+(sy+22);
     beam.setAttribute("d", sensor+"L"+tr+"L"+br+"L"+bl+"Z");
     left.setAttribute("d", sensor+"L"+tl+sensor+"L"+bl);
@@ -127,7 +127,7 @@
     if(center) center.setAttribute("d",sensor+"L"+tx+" "+ty);
     footprint.setAttribute("transform","translate("+tx+" "+ty+") rotate("+degrees+") scale("+scale+")");
     satellite.setAttribute("transform", "translate(" + sx + " " + sy + ") rotate(" + (-10 + pointer.x * 10) + ")");
-    if (readout) readout.textContent = "FOV " + (20 + Math.round((pointer.x + 1) * 2)) + "° · FOOTPRINT ACTIVE";
+    if (readout) readout.textContent = "FOV 16° · FOOTPRINT ACTIVE";
     if (crosshair) crosshair.style.transform = "translate(calc(-50% + " + (pointer.x * 16) + "px), calc(-50% + " + (pointer.y * 16) + "px))";
     if (!document.hidden && !reducedMotion) frame = requestAnimationFrame(render);
   }

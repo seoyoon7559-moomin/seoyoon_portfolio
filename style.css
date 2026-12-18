@@ -497,3 +497,15 @@ img { display: block; max-width: 100%; }
   .earth-surface,.orbit-ring-a,.orbit-ring-b,.scan-sweep { animation:none!important; }
   .project-card:hover { transform:none; }
 }
+
+/* Additional generative-AI project visual */
+.art-chat { flex-direction:column; background:radial-gradient(ellipse at 50% 45%,#294858,#142a36 75%); }
+.chat-visual { width:min(82%,390px);padding:17px;border:1px solid rgba(190,220,208,.35);background:rgba(7,17,24,.42);display:grid;gap:10px; }
+.chat-bubble { max-width:90%;padding:10px 12px;border:1px solid rgba(190,220,208,.25);font:9px/1.5 var(--mono); }
+.bubble-user { justify-self:end;color:#e3ede7;background:rgba(255,255,255,.06); }
+.bubble-ai { justify-self:start;width:72%;display:grid;gap:6px; }
+.bubble-ai i { display:block;height:4px;background:rgba(143,217,201,.55); }
+.bubble-ai i:nth-child(2){width:78%}.bubble-ai i:nth-child(3){width:56%}
+.chat-place { display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:9px;border-top:1px solid rgba(190,220,208,.2);color:#e4eee8; }
+.chat-place b { font:600 15px var(--display);letter-spacing:.1em; }
+.chat-place span { color:#9bb7ad;font:7px var(--mono);letter-spacing:.08em;text-align:right; }

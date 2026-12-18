@@ -85,3 +85,30 @@ dialog.viewer{margin:auto;padding:0;border:0;background:transparent;max-width:96
     }
   }
 }
+
+/* Technical sketches are illustrative. The case studies retain the source figures. */
+.tile .plate.diagram {background:#08131f;border:1px solid #233948;isolation:isolate;position:relative;aspect-ratio:400/216}
+.plate.diagram>svg {display:block;width:100%;height:100%;margin:0;opacity:.88}
+.diagram .drawing {filter:drop-shadow(0 0 5px #61dfee36)}
+.diagram .ping,.diagram .spin,.diagram .breathe {transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference) {
+ .plate.diagram>svg {transition:opacity .4s,scale .6s var(--ease-out)}
+ .tile:is(:hover,:focus-visible) .diagram>svg {opacity:1;scale:1.035}
+ .diagram .bob {animation:float-object 5s ease-in-out infinite alternate}
+ .diagram .ping {animation:beacon 3.6s ease-out infinite}
+ .diagram .spin {animation:lens 16s linear infinite}
+ .diagram .breathe {animation:radar 4s ease-in-out infinite alternate}
+ .diagram .lanes {animation:track 2.4s linear infinite}
+ .diagram .sweep {animation:scan-object 4.5s ease-in-out infinite alternate}
+ .diagram .signal {animation:trace-line 5.2s linear infinite}
+ .tile:nth-child(even) .diagram :is(.ping,.bob,.sweep) {animation-delay:-1.7s}
+}
+@keyframes float-object {from{translate:0 -3px}to{translate:0 5px}}
+@keyframes beacon {0%{scale:.45;opacity:.2}30%{opacity:1}100%{scale:1.4;opacity:0}}
+@keyframes radar {from{scale:.84;opacity:.5}to{scale:1.04;opacity:1}}
+@keyframes lens {to{rotate:1turn}}
+@keyframes track {to{stroke-dashoffset:42}}
+@keyframes scan-object {from{translate:0 -30px;opacity:.45}to{translate:0 49px;opacity:.9}}
+@keyframes trace-line {to{stroke-dashoffset:-656}}
+#education .xp-stack {font-family:var(--font-body)}
+#education .xp-body h3 {word-break:keep-all;line-height:1.4}

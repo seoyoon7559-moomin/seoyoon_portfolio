@@ -63,9 +63,9 @@ a{color:inherit;text-decoration:none} a:hover,summary:hover{color:var(--accent)}
  <section class="responsibilities"><h2>담당 역할</h2><ul><li>차선·장애물 인식</li><li>센서 동기화</li><li>위치 추정</li><li>주행 제어</li></ul></section>
  <!-- 추가 사진은 figure 안에 img와 figcaption을, 영상은 video controls playsinline preload="metadata"와 figcaption을 넣습니다. -->
  
-<section class="chapter"><div><h2>주행 시스템 구성</h2><p>카메라에서 추출한 차선 정보와 LiDAR 기반 장애물 위치를 결합해 주행 경로와 제어 입력 생성</p><ol class="flow"><li><small>01</small>차선·장애물 인식</li><li><small>02</small>위치 추정</li><li><small>03</small>조향·속도 제어</li></ol></div></section>
-<section class="chapter"><div><h2>Jetson · TensorRT</h2><p>조도 보정과 관심 영역 분리 후 YOLO-MobileNetV3 기반 차선·장애물 검출. 차선 중심과 횡방향 편차, 진행각 산출. Jetson에서 MobileNetV3 추론을 TensorRT로 최적화해 25~35 FPS 달성</p></div></section>
-<section class="chapter"><div><h2>LiDAR–IMU 기반 위치 추정</h2><p>LiDAR 점군 이상점 제거와 IMU 시간 동기화 후 3D 지도 구성. 위치 추정 결과를 2D 비용 지도에 연결</p></div></section>
+<section class="chapter"><div><h2>주행 시스템 구성</h2><p>카메라에서 찾은 차선 중심을 기준으로 차량이 얼마나 벗어났는지 계산했습니다. LiDAR로 파악한 장애물 위치를 함께 반영해 주행 경로를 정하고, 경로와 차량의 방향 차이를 조향 제어에 사용했습니다.</p><ol class="flow"><li><small>01</small>차선·장애물 인식</li><li><small>02</small>위치 추정</li><li><small>03</small>조향·속도 제어</li></ol></div></section>
+<section class="chapter"><div><h2>Jetson · TensorRT</h2><p>조도가 바뀌는 트랙에서 차선과 장애물을 검출하기 위해 입력 영상의 밝기를 보정하고 도로가 보이는 영역을 분리했습니다. YOLO-MobileNetV3 검출 결과에서 차선 중심과 진행각을 구했습니다. Jetson에서 TensorRT로 최적화한 모델의 추론 속도는 초당 25~35프레임이었습니다.</p></div></section>
+<section class="chapter"><div><h2>LiDAR–IMU 기반 위치 추정</h2><p>LiDAR 점군의 이상점을 제거하고 IMU와 측정 시각을 맞춰 3차원 지도를 구성했습니다. 주행 경로를 계산할 때는 위치 추정 결과를 2차원 비용 지도에 반영했습니다.</p></div></section>
 <section class="chapter"><div><h2>트랙 검증</h2><p>차선 중심과 차량 간 거리 및 방향 편차를 PID 제어에 반영. 급정지를 줄이는 이차함수 기반 가감속 제어와 곡선·조도별 파라미터 조정. 실제 트랙에서 조향과 속도 제어 검증. 2023 전국 자율주행 로봇 레이스 1위</p></div></section>
 <section class="chapter"><div><h2>센서 시간 및 좌표계 정렬</h2><p>동일한 장애물이 지도와 영상에서 다른 위치로 나타나는 문제를 줄이기 위해 센서별 시간 오프셋과 좌표계 변환 관계 정리</p></div></section>
 <section class="tech"><h2>기술 스택과 데이터</h2><table><tbody><tr><th scope="row">센서</th><td>카메라 · LiDAR · IMU</td></tr><tr><th scope="row">인식·추론</th><td>YOLO-MobileNetV3 · TensorRT · Jetson</td></tr><tr><th scope="row">위치 추정</th><td>ROS 2 · 3D SLAM</td></tr><tr><th scope="row">제어</th><td>PID 조향 · 이차함수 기반 가감속</td></tr></tbody></table></section>

@@ -80,6 +80,7 @@
   const footprint = document.getElementById("groundFootprintGroup");
   const satellite = document.getElementById("satelliteModel");
   const readout = document.getElementById("sensorReadout");
+  const orbitReadout = document.getElementById("orbitReadout");
   const crosshair = document.querySelector(".visual-crosshair");
   if (!beam || !left || !right || !footprint || !satellite) return;
 
@@ -127,7 +128,8 @@
     if(center) center.setAttribute("d",sensor+"L"+tx+" "+ty);
     footprint.setAttribute("transform","translate("+tx+" "+ty+") rotate("+degrees+") scale("+scale+")");
     satellite.setAttribute("transform", "translate(" + sx + " " + sy + ") rotate(" + (-10 + pointer.x * 10) + ")");
-    if (readout) readout.textContent = "FOV 16° · FOOTPRINT ACTIVE";
+    if (readout) readout.textContent = "16°";
+    if (orbitReadout) orbitReadout.textContent = "LEO · " + (510 + 0.8 * Math.sin(tick * 0.25)).toFixed(1) + " km";
     if (crosshair) crosshair.style.transform = "translate(calc(-50% + " + (pointer.x * 16) + "px), calc(-50% + " + (pointer.y * 16) + "px))";
     if (!document.hidden && !reducedMotion) frame = requestAnimationFrame(render);
   }

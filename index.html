@@ -1,116 +1,549 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ko">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1220">
-  <meta name="description" content="Seoyoon Lee">
-  <title>Seoyoon Lee</title>
+  <meta name="description" content="Seoyoon Lee — Satellite Operations, AI & Geospatial Portfolio">
+  <title>Seoyoon Lee — Satellite Systems · AI · Geospatial</title>
   <script>
     (() => {
       let theme = "night";
       try {
-        const saved = localStorage.getItem("seoyoon-portfolio-theme");
-        theme = saved || (localStorage.getItem("seoyoon-theme") === "light" ? "day" : "night");
+        theme = localStorage.getItem("seoyoon-portfolio-theme") ||
+          (localStorage.getItem("seoyoon-theme") === "light" ? "day" : "night");
       } catch (error) {}
       document.documentElement.dataset.theme = theme;
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
   <header class="site-header">
     <div class="header-inner">
-      <a class="site-title" href="#home">SEOYOON LEE</a>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to day mode" aria-pressed="false">
-        <span class="theme-icon" aria-hidden="true">☼</span>
+      <a class="brand" href="#home" aria-label="Seoyoon Lee home">
+        <span class="brand-mark">SL.</span>
+        <span class="brand-name">SEOYOON LEE</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span>
       </button>
+      <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+        <a href="#experience">EXPERIENCE</a>
+        <a href="#footprint">SAT FOOTPRINT</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#capabilities">CAPABILITIES</a>
+        <a href="#education">EDUCATION</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to day mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.4A8.8 8.8 0 0 1 8.6 3.5 8.9 8.9 0 1 0 20.5 15.4Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+        </button>
+      </nav>
     </div>
   </header>
 
-  <main id="home">
-    <section class="hero" aria-label="Seoyoon Lee — interactive satellite simulation">
-      <div class="hero-space" id="heroSpace">
-        <div class="hero-grid-overlay" aria-hidden="true"></div>
-        <div class="hero-stars" aria-hidden="true"></div>
-        <svg class="orbital-scene" id="orbitalScene" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="orbitalTitle orbitalDesc">
-      <title id="orbitalTitle">Interactive satellite field-of-view simulation</title>
-      <desc id="orbitalDesc">A low Earth orbit satellite points an optical sensor at a rotating Earth model. Its field-of-view beam, ground footprint and raster scan respond to pointer movement.</desc>
-      <defs>
-        <radialGradient id="planetFill" cx="34%" cy="28%"><stop offset="0" stop-color="#77918a"/><stop offset=".22" stop-color="#496e70"/><stop offset=".52" stop-color="#234653"/><stop offset=".82" stop-color="#102637"/><stop offset="1" stop-color="#07111e"/></radialGradient>
-        <linearGradient id="satBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0eee2"/><stop offset=".48" stop-color="#9daea8"/><stop offset="1" stop-color="#53666b"/></linearGradient>
-        <linearGradient id="solarPanel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#285c70"/><stop offset=".5" stop-color="#397f91"/><stop offset="1" stop-color="#173e54"/></linearGradient>
-        <pattern id="earthTexture" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".65" fill="#d2e5d8" opacity=".22"/><circle cx="9" cy="8" r=".5" fill="#b5d4c9" opacity=".16"/></pattern>
-        <linearGradient id="fovFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9be7d7" stop-opacity=".02"/><stop offset="1" stop-color="#9be7d7" stop-opacity=".28"/></linearGradient>
-        <clipPath id="planetClip"><circle cx="610" cy="435" r="245"/></clipPath>
-        <clipPath id="footprintClip"><ellipse id="footprintClipShape" cx="585" cy="335" rx="82" ry="17"/></clipPath>
-        <pattern id="rasterDots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#c9fff0" fill-opacity=".72"/></pattern>
-        <filter id="softGlow"><feGaussianBlur stdDeviation="8"/></filter>
-      </defs>
-      <circle cx="610" cy="435" r="270" fill="#5bc4bb" opacity=".055" filter="url(#softGlow)"/>
-      <circle cx="610" cy="435" r="245" fill="url(#planetFill)" stroke="#7bc9bf" stroke-opacity=".45"/>
-      <g clip-path="url(#planetClip)" class="planet-surface">
-        <path d="M420 286l45-36 34 12 14 35-28 27-8 38-35 15-28-34-25-8z M550 230l54-23 35 18 15 38-29 21-6 44-37 12-23-33-39-12z M675 330l46-19 39 27-8 39-33 13-17 42-36-11-12-45z M496 465l45-29 47 19 19 44-31 33-6 51-42 9-32-40-34-20z M650 500l52-30 46 21 22 47-42 35-49-8-20-31z" fill="#7fae93" opacity=".38" stroke="#b3d4b5" stroke-opacity=".24"/>
-        <path d="M365 405Q500 350 840 410 M380 490Q600 450 845 495 M470 205Q590 435 740 670 M610 190Q600 430 610 680" fill="none" stroke="#9ed7ca" stroke-opacity=".2" stroke-width="1"/>
-        <path d="M365 350Q610 280 855 350 M370 555Q610 620 850 555" fill="none" stroke="#9ed7ca" stroke-opacity=".14" stroke-dasharray="4 7"/>
-        <ellipse cx="610" cy="435" rx="108" ry="245" fill="none" stroke="#a3d8d0" stroke-opacity=".22"/>
-        <path d="M360 435H860M610 190V680" stroke="#a3d8d0" stroke-opacity=".16" stroke-dasharray="3 8"/>
-        <circle cx="610" cy="435" r="245" fill="url(#earthTexture)" opacity=".38"/>
-      </g>
-      <ellipse class="orbit-track" cx="570" cy="365" rx="370" ry="135" transform="rotate(-23 570 365)" fill="none" stroke="#8bd8d0" stroke-opacity=".38" stroke-width="1.2" stroke-dasharray="3 8"/>
-      <path class="orbit-track orbit-track-2" d="M180 225Q475 -35 830 255" fill="none" stroke="#d4a66a" stroke-opacity=".28" stroke-width="1"/>
-      <g id="fovRig">
-        <path id="fovBeam" d="M350 170 L505 335 L665 335 Z" fill="url(#fovFill)" stroke="#9be7d7" stroke-opacity=".7" stroke-width="1.5"/>
-        <path id="fovLeft" d="M350 170L505 335" fill="none" stroke="#9be7d7" stroke-opacity=".5" stroke-dasharray="4 5"/>
-        <path id="fovRight" d="M350 170L665 335" fill="none" stroke="#9be7d7" stroke-opacity=".5" stroke-dasharray="4 5"/>
-        <ellipse id="groundFootprint" cx="585" cy="335" rx="82" ry="17" fill="#9be7d7" fill-opacity=".28" stroke="#b7f1df" stroke-width="1.4"/>
-        <ellipse cx="585" cy="335" rx="110" ry="25" fill="none" stroke="#b7f1df" stroke-opacity=".22" stroke-dasharray="3 5"/>
-        <g id="footprintScan" transform="translate(585 335)" clip-path="url(#footprintClip)">
-          <rect x="-100" y="-30" width="200" height="60" fill="#9be7d7" fill-opacity=".12"/>
-          <rect x="-100" y="-30" width="200" height="60" fill="url(#rasterDots)" opacity=".9"/>
-          <path d="M-100 -9H100 M-100 0H100 M-100 9H100 M-55 -30V30 M-27 -30V30 M1 -30V30 M29 -30V30 M57 -30V30" stroke="#c5f8e9" stroke-opacity=".22" stroke-width=".7"/>
-          <g class="scan-sweep"><rect x="-2" y="-30" width="4" height="60" fill="#d5fff3" opacity=".85"/><rect x="2" y="-30" width="14" height="60" fill="#a7f2df" opacity=".13"/></g>
-          <g class="tile-flash"><rect x="-55" y="-9" width="27" height="9" fill="#d3f7d9" opacity=".42"/><rect x="1" y="0" width="28" height="9" fill="#b6e9d4" opacity=".35"/><rect x="29" y="-9" width="28" height="9" fill="#e5f2c6" opacity=".28"/></g>
-        </g>
-      </g>
-      <g id="satelliteModel" transform="translate(350 170) rotate(-12)">
-        <path d="M-17-11H17V11H-17Z" fill="url(#satBody)" stroke="#d8e4df" stroke-width="1"/>
-        <path d="M-12-7H12V7H-12Z" fill="#344a50" stroke="#93aaa5" stroke-width=".7"/>
-        <path d="M-9-4H9M-9 0H9M-9 4H9M-4-6V6M4-6V6" stroke="#a7c3bc" stroke-opacity=".35" stroke-width=".55"/>
-        <path d="M-17-7H-57V7H-17M17-7H57V7H17" fill="url(#solarPanel)" stroke="#9cd4cf" stroke-width="1"/>
-        <path d="M-49-7V7M-39-7V7M-29-7V7M29-7V7M39-7V7M49-7V7M-57 0H-17M17 0H57" stroke="#b8e6df" stroke-opacity=".55" stroke-width=".65"/>
-        <path d="M-51-4H-23M23-4H51" stroke="#b8e6df" stroke-opacity=".6"/>
-        <path d="M0 11V23M-7 23H7" stroke="#d8bd8c" stroke-width="2"/>
-        <circle r="3" fill="#f3d9a5"/><path d="M0-11V-19M-4-19H4" stroke="#d9e4dc" stroke-width="1"/><circle cx="0" cy="-20" r="2" fill="#d8c49b"/>
-      </g>
-      <circle cx="350" cy="170" r="20" fill="none" stroke="#a4e8dc" stroke-opacity=".45"/>
-      <circle cx="350" cy="170" r="3" fill="#b5f0df"/>
-      <g class="scene-label"><text x="285" y="125">LEO SATELLITE</text><text x="285" y="140" class="scene-sub">OPTICAL SENSOR / FOV</text><text x="600" y="382" class="scene-sub" text-anchor="middle">GROUND FOOTPRINT</text></g>
-      <path d="M350 190L350 222" stroke="#9be7d7" stroke-opacity=".45" stroke-dasharray="2 4"/>
-    </svg>
-        <div class="hero-coordinate coordinate-a">37°34' N<br>127°03' E</div>
-        <div class="hero-live-readout" aria-live="polite">
-          <span>SIMULATED ORBITAL VIEW</span>
-          <b id="heroCoordinates">FIELD OF VIEW · ACTIVE</b>
+  <main>
+    <section class="hero" id="home" aria-label="Seoyoon Lee portfolio introduction">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-stars" aria-hidden="true"></div>
+
+      <div class="orbital-visual" id="orbitalVisual">
+        <svg class="orbital-scene" id="orbitalScene" viewBox="0 0 1000 760" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="orbitalTitle orbitalDesc">
+          <title id="orbitalTitle">Interactive low Earth orbit satellite visualization</title>
+          <desc id="orbitalDesc">A satellite with optical sensor and solar panels observes the Earth. The field of view beam and ground footprint respond to pointer movement.</desc>
+          <defs>
+            <radialGradient id="earthGradient" cx="34%" cy="28%">
+              <stop offset="0" stop-color="#78968b"/>
+              <stop offset=".23" stop-color="#456e70"/>
+              <stop offset=".54" stop-color="#234653"/>
+              <stop offset=".82" stop-color="#102637"/>
+              <stop offset="1" stop-color="#07111e"/>
+            </radialGradient>
+            <linearGradient id="satelliteBody" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#f3f0e5"/><stop offset=".48" stop-color="#a6b8af"/><stop offset="1" stop-color="#536a70"/>
+            </linearGradient>
+            <linearGradient id="solarPanel" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#285c70"/><stop offset=".5" stop-color="#397f91"/><stop offset="1" stop-color="#173e54"/>
+            </linearGradient>
+            <linearGradient id="fovGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#9be7d7" stop-opacity=".02"/><stop offset="1" stop-color="#9be7d7" stop-opacity=".28"/>
+            </linearGradient>
+            <radialGradient id="atmosphere" cx="50%" cy="50%">
+              <stop offset=".78" stop-color="#6ad2c5" stop-opacity="0"/>
+              <stop offset=".94" stop-color="#6ad2c5" stop-opacity=".10"/>
+              <stop offset="1" stop-color="#6ad2c5" stop-opacity=".22"/>
+            </radialGradient>
+            <pattern id="earthTexture" width="13" height="13" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="3" r=".65" fill="#d2e5d8" opacity=".22"/>
+              <circle cx="9" cy="8" r=".5" fill="#b5d4c9" opacity=".16"/>
+            </pattern>
+            <pattern id="rasterPattern" width="9" height="9" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1" fill="#c9fff0" fill-opacity=".72"/>
+            </pattern>
+            <clipPath id="earthClip"><circle cx="700" cy="435" r="266"/></clipPath>
+            <clipPath id="scanClip"><ellipse cx="0" cy="0" rx="90" ry="22"/></clipPath>
+            <filter id="softAtmosphere"><feGaussianBlur stdDeviation="12"/></filter>
+            <filter id="sensorGlow"><feGaussianBlur stdDeviation="5"/></filter>
+          </defs>
+
+          <ellipse cx="700" cy="435" rx="298" ry="298" fill="#62c9be" opacity=".045" filter="url(#softAtmosphere)"/>
+          <circle cx="700" cy="435" r="282" fill="url(#atmosphere)"/>
+          <circle cx="700" cy="435" r="266" fill="url(#earthGradient)" stroke="#83d5c8" stroke-opacity=".42" stroke-width="1.4"/>
+          <g clip-path="url(#earthClip)" class="earth-surface" id="earthSurface">
+            <path d="M470 292l48-40 38 11 18 38-28 29-10 43-38 15-28-36-42-11z M594 238l52-27 39 18 20 42-29 23-8 46-39 12-25-36-42-14z M740 337l45-22 45 31-8 42-34 14-17 44-38-12-13-47z M545 480l48-30 49 20 20 48-32 35-7 54-46 10-35-43-37-22z M717 515l54-31 48 22 22 49-44 37-51-9-21-33z" fill="#7fae93" opacity=".39" stroke="#b3d4b5" stroke-opacity=".24"/>
+            <path d="M440 397Q610 346 960 410 M448 500Q700 454 960 510 M560 185Q680 435 845 700 M700 168V705" fill="none" stroke="#a8ded0" stroke-opacity=".21" stroke-width="1"/>
+            <path d="M440 345Q700 274 960 345 M445 568Q700 640 955 568" fill="none" stroke="#9ed7ca" stroke-opacity=".15" stroke-dasharray="4 7"/>
+            <ellipse cx="700" cy="435" rx="112" ry="266" fill="none" stroke="#a3d8d0" stroke-opacity=".24"/>
+            <path d="M430 435H970M700 165V705" stroke="#a3d8d0" stroke-opacity=".16" stroke-dasharray="3 8"/>
+            <circle cx="700" cy="435" r="266" fill="url(#earthTexture)" opacity=".45"/>
+          </g>
+
+          <ellipse class="orbit-ring orbit-ring-a" cx="610" cy="355" rx="430" ry="152" transform="rotate(-23 610 355)" fill="none" stroke="#8bd8d0" stroke-opacity=".35" stroke-width="1.4" stroke-dasharray="3 9"/>
+          <ellipse class="orbit-ring orbit-ring-b" cx="660" cy="410" rx="455" ry="224" transform="rotate(42 660 410)" fill="none" stroke="#d4a66a" stroke-opacity=".22" stroke-width="1.1" stroke-dasharray="2 10"/>
+          <path d="M205 195Q590 -35 940 245" fill="none" stroke="#8bd8d0" stroke-opacity=".18" stroke-width="1"/>
+
+          <g id="sensorBeamGroup">
+            <path id="fovBeam" d="M430 168 L612 324 L754 324 Z" fill="url(#fovGradient)" stroke="#9be7d7" stroke-opacity=".75" stroke-width="1.5"/>
+            <path id="fovLeft" d="M430 168L612 324" fill="none" stroke="#9be7d7" stroke-opacity=".56" stroke-dasharray="4 5"/>
+            <path id="fovRight" d="M430 168L754 324" fill="none" stroke="#9be7d7" stroke-opacity=".56" stroke-dasharray="4 5"/>
+            <path id="fovCenter" d="M430 168L683 324" fill="none" stroke="#d7fff2" stroke-opacity=".28" stroke-dasharray="2 7"/>
+          </g>
+
+          <g id="groundFootprintGroup" transform="translate(683 324)">
+            <ellipse rx="90" ry="22" fill="#9be7d7" fill-opacity=".22" stroke="#b7f1df" stroke-width="1.5"/>
+            <ellipse rx="119" ry="31" fill="none" stroke="#b7f1df" stroke-opacity=".28" stroke-dasharray="3 6"/>
+            <g clip-path="url(#scanClip)" id="footprintScan">
+              <rect x="-125" y="-36" width="250" height="72" fill="#9be7d7" fill-opacity=".10"/>
+              <rect x="-125" y="-36" width="250" height="72" fill="url(#rasterPattern)" opacity=".9"/>
+              <path d="M-125 -11H125M-125 0H125M-125 11H125M-60 -36V36M-30 -36V36M0 -36V36M30 -36V36M60 -36V36" stroke="#c5f8e9" stroke-opacity=".28" stroke-width=".7"/>
+              <g class="scan-sweep"><rect x="-2" y="-36" width="4" height="72" fill="#d5fff3" opacity=".9"/><rect x="2" y="-36" width="18" height="72" fill="#a7f2df" opacity=".14"/></g>
+            </g>
+          </g>
+
+          <g id="satelliteModel" transform="translate(430 168) rotate(-10)">
+            <path d="M-20-13H20V13H-20Z" fill="url(#satelliteBody)" stroke="#d8e4df" stroke-width="1.1"/>
+            <path d="M-14-8H14V8H-14Z" fill="#344a50" stroke="#93aaa5" stroke-width=".8"/>
+            <path d="M-10-4H10M-10 0H10M-10 4H10M-5-7V7M5-7V7" stroke="#a7c3bc" stroke-opacity=".45" stroke-width=".6"/>
+            <path d="M-20-8H-70V8H-20M20-8H70V8H20" fill="url(#solarPanel)" stroke="#9cd4cf" stroke-width="1"/>
+            <path d="M-60-8V8M-48-8V8M-36-8V8M36-8V8M48-8V8M60-8V8M-70 0H-20M20 0H70" stroke="#b8e6df" stroke-opacity=".62" stroke-width=".7"/>
+            <path d="M-63-4H-27M27-4H63" stroke="#b8e6df" stroke-opacity=".58"/>
+            <path d="M0 13V28M-8 28H8" stroke="#d8bd8c" stroke-width="2"/>
+            <circle r="3.2" fill="#f3d9a5"/>
+            <path d="M0-13V-23M-5-23H5" stroke="#d9e4dc" stroke-width="1.1"/>
+            <circle cx="0" cy="-24" r="2.2" fill="#d8c49b"/>
+            <circle r="23" fill="none" stroke="#a4e8dc" stroke-opacity=".30"/>
+          </g>
+
+          <g class="scene-labels">
+            <text x="320" y="113">LEO SATELLITE</text>
+            <text x="320" y="130" class="scene-small">OPTICAL PAYLOAD / SENSOR</text>
+            <text x="720" y="394" class="scene-small" text-anchor="middle">GROUND FOOTPRINT</text>
+            <text x="760" y="676" class="scene-small" text-anchor="middle">EARTH OBSERVATION</text>
+          </g>
+          <g class="coordinate-markers">
+            <path d="M700 435h18M709 426v18" stroke="#d8f5e9" stroke-opacity=".5"/>
+            <circle cx="700" cy="435" r="4" fill="#d8f5e9" fill-opacity=".65"/>
+          </g>
+        </svg>
+        <div class="visual-readout">
+          <span class="readout-label">LIVE SENSOR VIEW</span>
+          <strong id="sensorReadout">FOV 24° · FOOTPRINT ACTIVE</strong>
           <small>MOVE POINTER TO STEER SENSOR</small>
         </div>
-        <div class="hero-crosshair" aria-hidden="true"></div>
+        <div class="visual-coordinates">37°34' N<br>127°03' E</div>
+        <div class="visual-crosshair" aria-hidden="true"></div>
       </div>
-      <div class="hero-scrim" aria-hidden="true"></div>
-      <div class="hero-content">
-        <p class="hero-index">SATELLITE SYSTEMS · GEO AI · VISION</p>
-        <h1 class="hero-title">Seoyoon Lee</h1>
+
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> SATELLITE SYSTEMS · AI · GEO-SPATIAL</p>
+        <h1>Seoyoon Lee<span class="hero-period">.</span></h1>
+        <p class="hero-description">Satellite operations, computer vision<br>and geospatial intelligence.</p>
+        <div class="hero-current-role">
+          <span class="role-line"></span>
+          <span>NARASPACE</span>
+          <b>SATELLITE OPERATIONS</b>
+        </div>
+        <a class="hero-scroll-link" href="#experience">EXPLORE MY WORK <span>↓</span></a>
       </div>
-      <div class="hero-footer" aria-hidden="true">
-        <span>OPTICAL PAYLOAD / LOW EARTH ORBIT</span>
-        <span>LIVE SENSOR FOOTPRINT SIMULATION</span>
+      <div class="hero-bottomline">
+        <span>LOW EARTH ORBIT / OPTICAL OBSERVATION</span>
+        <span>INTERACTIVE ORBITAL SIMULATION</span>
+        <span>SCROLL TO EXPLORE</span>
+      </div>
+    </section>
+
+    <section class="intro-section section-pad" id="profile">
+      <div class="section-container intro-layout">
+        <div class="section-label"><span>01</span> PROFILE</div>
+        <div class="intro-main">
+          <p class="section-kicker">ENGINEERING AT THE INTERSECTION</p>
+          <h2>현장의 시스템을 이해하고,<br><em>데이터로 연결합니다.</em></h2>
+          <p class="intro-copy">위성 운용 업무에서 출발해 위성의 궤도와 자세, 센서, 지형 데이터를 연결하는 도구를 만들고 있습니다. 컴퓨터 비전과 딥러닝, 공간정보 분석 프로젝트를 수행하며 데이터의 수집부터 모델 적용, 결과 검증과 시각화까지 경험했습니다.</p>
+          <div class="focus-grid">
+            <article><span>01 / SYSTEMS</span><h3>Satellite Operations</h3><p>운용 흐름과 위성 데이터에 대한 이해</p></article>
+            <article><span>02 / INTELLIGENCE</span><h3>AI & Computer Vision</h3><p>이미지 인식, 분할, 기하 기반 분석</p></article>
+            <article><span>03 / SPATIAL</span><h3>Geospatial Analysis</h3><p>원격탐사, GIS, 지상 투영 및 지도 시각화</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience-section section-pad" id="experience">
+      <div class="section-container">
+        <div class="section-heading">
+          <div><div class="section-label"><span>02</span> EXPERIENCE</div><p class="section-kicker">WORK & RESEARCH</p><h2>업무와 연구를 통해<br><em>시스템을 구현해 왔습니다.</em></h2></div>
+          <p class="section-aside">운용 현장의 문제를 파악하고, 소프트웨어와 데이터 처리로 개선하는 경험을 쌓았습니다.</p>
+        </div>
+        <div class="experience-list">
+          <article class="experience-item current">
+            <div class="experience-date">2026.07 — NOW</div>
+            <div class="experience-content">
+              <div class="experience-top"><h3>NaraSpace Technology</h3><span class="experience-type">SATELLITE OPERATIONS</span></div>
+              <p class="experience-role">위성운용팀 · Satellite Operations / Ground Software</p>
+              <ul>
+                <li>O1A · O1B · BSS · E3T-1 위성 패스 관제와 패스별 상태 기록</li>
+                <li>MPS 기반 미션 스케줄 생성, 지상국 안테나 예약 및 업로드 준비</li>
+                <li>세션 데이터 처리와 FarEarth 이미지 업로드, 운용 데이터 관리</li>
+                <li>Sat Footprint 및 E3T Detector 등 운용 지원 도구 개발</li>
+              </ul>
+              <div class="tag-row"><span>Satellite Operations</span><span>MPS / MCE</span><span>Python</span><span>Ground Software</span></div>
+            </div>
+          </article>
+          <article class="experience-item">
+            <div class="experience-date">2026.05 — 2026.06</div>
+            <div class="experience-content">
+              <div class="experience-top"><h3>DeepAuto.ai</h3><span class="experience-type">AGENTIC AI ENGINEER INTERN</span></div>
+              <p class="experience-role">플랜트 장비 도면 AI 자동화</p>
+              <ul>
+                <li>VLM 기반 도면 내 장비 정보 추출 자동화 업무 참여</li>
+                <li>Anchor Box 기반 관심 영역(ROI) 지정과 프롬프트 설계</li>
+                <li>도면의 구조화 정보 추출을 위한 입력 영역 및 처리 흐름 검토</li>
+              </ul>
+              <div class="tag-row"><span>VLM</span><span>Anchor Box</span><span>ROI</span><span>Prompt Design</span></div>
+            </div>
+          </article>
+          <article class="experience-item">
+            <div class="experience-date">2026.01 — 2026.03</div>
+            <div class="experience-content">
+              <div class="experience-top"><h3>General Motors Technical Center Korea</h3><span class="experience-type">ENGINEERING OPERATION INTERN</span></div>
+              <p class="experience-role">S&O 차량 사양 기반 TKV 검증 자동화</p>
+              <ul>
+                <li>반복 오류 패턴을 분석해 Rule-Based 검증 로직 구현</li>
+                <li>차량 사양 입력 기반 TKV 선정·검증 자동화</li>
+                <li>검증 결과와 오류 패턴을 확인하는 Dashboard 구성</li>
+              </ul>
+              <div class="result-inline"><strong>56.67%</strong><span>차량 사양 검증 시간 단축</span></div>
+              <div class="tag-row"><span>Python</span><span>Rule-Based Automation</span><span>Data Validation</span></div>
+            </div>
+          </article>
+          <article class="experience-item">
+            <div class="experience-date">2024.01 — 2024.02</div>
+            <div class="experience-content">
+              <div class="experience-top"><h3>MindForge AI Research Institute</h3><span class="experience-type">AI DEVELOPMENT ASSISTANT INTERN</span></div>
+              <p class="experience-role">Edge Vision AI · Lightweight Segmentation & Geometry</p>
+              <ul>
+                <li>TwinLiteNet 기반 주행 가능 영역·차선 분할 연구 지원</li>
+                <li>Single-View Geometry, IPM 및 BEV 구조 분석</li>
+                <li>데이터 전처리, 학습 환경 구성, 실험 결과 시각화 및 지표 정리</li>
+              </ul>
+              <div class="tag-row"><span>TwinLiteNet</span><span>Computer Vision</span><span>BEV</span><span>Jetson</span></div>
+            </div>
+          </article>
+          <article class="experience-item research-item">
+            <div class="experience-date">2025.03 — 2025.06</div>
+            <div class="experience-content">
+              <div class="experience-top"><h3>Yonsei University · Astrodynamics & Control Laboratory</h3><span class="experience-type">RESEARCH</span></div>
+              <p class="experience-role">우주물체 궤도 결정 및 자세 제어 시뮬레이션</p>
+              <p class="experience-description">Two-Body Dynamics와 Quaternion 기반 모델링을 활용한 우주물체 상대운동 및 자세 제어 시뮬레이션 연구.</p>
+              <div class="tag-row"><span>Astrodynamics</span><span>Two-Body Dynamics</span><span>Quaternion</span></div>
+            </div>
+          </article>
+          <article class="experience-item research-item">
+            <div class="experience-date">2023.07 — 2023.08</div>
+            <div class="experience-content">
+              <div class="experience-top"><h3>University of Seoul · LARS</h3><span class="experience-type">REMOTE SENSING RESEARCH</span></div>
+              <p class="experience-role">백두산 천지호 얼음 변화 관측 연구</p>
+              <p class="experience-description">Landsat-7/-8/-9 위성영상과 Modified U-Net 기반의 이상지역 탐지 연구.</p>
+              <div class="tag-row"><span>Landsat</span><span>Remote Sensing</span><span>Modified U-Net</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured-section section-pad" id="footprint">
+      <div class="section-container">
+        <div class="section-heading">
+          <div><div class="section-label"><span>03</span> FEATURED WORK</div><p class="section-kicker">SATELLITE OPERATIONS · GEOSPATIAL ENGINEERING</p><h2>Sat Footprint<span class="heading-period">.</span><br><em>위성이 바라본 지점을 지도 위에 재현하다.</em></h2></div>
+          <p class="section-aside">위성의 HK 위치·자세, 센서 모델, DEM을 연결해 지상 촬영 영역을 계산하고 2D·3D 환경에서 확인하는 도구입니다.</p>
+        </div>
+
+        <div class="featured-visual">
+          <div class="featured-visual-top"><span>ORBITAL GEOMETRY / DEM PROJECTION</span><span>O1A · O1B · G2A</span></div>
+          <div class="footprint-diagram">
+            <svg viewBox="0 0 1100 370" role="img" aria-label="Satellite field of view projected onto terrain elevation model">
+              <defs>
+                <linearGradient id="diagramBeam" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#91d9c8" stop-opacity=".02"/><stop offset="1" stop-color="#91d9c8" stop-opacity=".35"/></linearGradient>
+                <linearGradient id="terrainGradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6f9780"/><stop offset="1" stop-color="#273e3b"/></linearGradient>
+              </defs>
+              <path d="M70 84 Q540 -15 1030 72" fill="none" stroke="#79c8bd" stroke-opacity=".55" stroke-width="2" stroke-dasharray="7 8"/>
+              <g transform="translate(550 58)">
+                <rect x="-24" y="-13" width="48" height="26" rx="3" fill="#becdc3" stroke="#f0f4ed"/>
+                <rect x="-90" y="-10" width="62" height="20" fill="#2d7184" stroke="#8fc9c8"/>
+                <rect x="28" y="-10" width="62" height="20" fill="#2d7184" stroke="#8fc9c8"/>
+                <path d="M-78-10V10M-62-10V10M-46-10V10M46-10V10M62-10V10M78-10V10" stroke="#b6e8df" opacity=".7"/>
+              </g>
+              <path d="M520 76L400 273L700 273L580 76Z" fill="url(#diagramBeam)" stroke="#91d9c8" stroke-opacity=".8" stroke-width="1.5"/>
+              <path d="M0 270L80 250L155 263L230 228L310 248L390 213L465 230L540 203L625 231L710 211L795 236L870 202L950 219L1100 188V370H0Z" fill="url(#terrainGradient)" stroke="#8ead9b" stroke-width="2"/>
+              <path d="M0 304L80 284L155 297L230 262L310 282L390 247L465 264L540 237L625 265L710 245L795 270L870 236L950 253L1100 222" fill="none" stroke="#bad0b6" stroke-opacity=".5"/>
+              <path d="M400 273H700" stroke="#c0f1d9" stroke-width="4" stroke-linecap="round"/>
+              <path d="M400 273V290M700 273V290" stroke="#c0f1d9" stroke-width="2"/>
+              <text x="550" y="324" fill="#e6eee8" text-anchor="middle" font-size="14" letter-spacing="2">DEM-INTERSECTED FOOTPRINT</text>
+              <text x="550" y="27" fill="#a9c9c2" text-anchor="middle" font-size="12" letter-spacing="2">HK POSITION / ATTITUDE + SENSOR MODEL</text>
+            </svg>
+          </div>
+          <p class="diagram-caption">위성 상태 데이터 → 시선(LOS) 계산 → 지형과 교차 → 촬영 영역 GeoJSON → 3D / 2D 시각화</p>
+        </div>
+
+        <div class="project-overview-grid">
+          <article class="overview-block">
+            <span class="overview-number">01 / COMPUTATION</span>
+            <h3>DEM 기반 지상 투영</h3>
+            <p>HK의 위치·자세와 센서 파라미터로 시선 다발을 구성하고, ASTER GDEM 지형면과 교차시켜 촬영 영역의 위·경도와 고도를 계산했습니다.</p>
+            <div class="mini-flow"><span>HK / Attitude</span><i>→</i><span>Orekit</span><i>→</i><span>Rugged / DEM</span></div>
+          </article>
+          <article class="overview-block">
+            <span class="overview-number">02 / VISUALIZATION</span>
+            <h3>시간축 기반 3D · 2D 표현</h3>
+            <p>위성 궤적과 자세, 센서 FOV, 지상 footprint를 시간 흐름에 맞춰 표시하고, 지도 위에는 촬영 띠와 타깃·스캔 라인을 연결했습니다.</p>
+            <div class="mini-flow"><span>CZML</span><i>+</i><span>GeoJSON</span><i>→</i><span>3D / 2D</span></div>
+          </article>
+          <article class="overview-block">
+            <span class="overview-number">03 / VALIDATION</span>
+            <h3>계획 촬영과 실제 영상 비교</h3>
+            <p>계획된 촬영 위치와 실제 촬영 결과를 비교하는 파이프라인을 구성하고, O1A/O1B 영상은 특징점 매칭과 기하 검증을 거쳐 위치·시간 오프셋을 분석했습니다.</p>
+            <div class="mini-flow"><span>Capture Plan</span><i>→</i><span>SIFT</span><i>→</i><span>RANSAC</span></div>
+          </article>
+        </div>
+
+        <div class="architecture-panel">
+          <div class="architecture-title"><span>MODULAR ARCHITECTURE</span><small>3-AXIS STRUCTURE</small></div>
+          <div class="architecture-flow">
+            <div class="architecture-node external"><small>INPUT</small><strong>HK / MISSION</strong><span>위치 · 자세 · 임무 정보</span></div>
+            <div class="architecture-arrow">→</div>
+            <div class="architecture-node"><small>AXIS 01</small><strong>HK DATA</strong><span>조회 · 정제 · 좌표/시각 변환</span></div>
+            <div class="architecture-arrow">→</div>
+            <div class="architecture-node highlight"><small>AXIS 02</small><strong>FOOTPRINT ENGINE</strong><span>Orekit · Rugged · DEM</span></div>
+            <div class="architecture-arrow">→</div>
+            <div class="architecture-node"><small>AXIS 03</small><strong>VIEWER</strong><span>Cesium · MapLibre · GeoJSON</span></div>
+          </div>
+          <p>역할을 데이터 조회, 지상 투영 계산, 시각화로 분리해 각 모듈의 책임과 인터페이스를 명확히 했습니다.</p>
+        </div>
+
+        <div class="featured-footer">
+          <div><span>MY CONTRIBUTION</span><p>DEM 타일 on-demand 확보와 계산 파이프라인 구현, HK 기반 촬영 영역 산출, 실시간 2D·3D 시각화 및 GeoJSON 출력.</p></div>
+          <div><span>TECH STACK</span><div class="tag-row"><span>Python</span><span>Java</span><span>Orekit</span><span>Rugged</span><span>ASTER GDEM</span><span>Cesium</span><span>MapLibre</span><span>GeoJSON</span></div></div>
+        </div>
+        <p class="project-disclaimer">프로젝트 설명은 직접 수행한 계산·시각화 범위와 협업 모듈을 구분해 요약했습니다. 내부 서버 주소, 운영 계정 및 비공개 인터페이스 정보는 제외했습니다.</p>
+      </div>
+    </section>
+
+    <section class="projects-section section-pad" id="projects">
+      <div class="section-container">
+        <div class="section-heading">
+          <div><div class="section-label"><span>04</span> SELECTED PROJECTS</div><p class="section-kicker">AI · REMOTE SENSING · ROBOTICS · GIS</p><h2>데이터에서 시작해<br><em>작동하는 결과로 연결했습니다.</em></h2></div>
+          <p class="section-aside">직접 수행한 역할과 자료에 기록된 결과를 중심으로 주요 프로젝트를 선별했습니다.</p>
+        </div>
+        <div class="project-filters" role="group" aria-label="Filter projects">
+          <button class="filter-button active" type="button" data-filter="all">ALL <span>06</span></button>
+          <button class="filter-button" type="button" data-filter="ai">AI / VISION</button>
+          <button class="filter-button" type="button" data-filter="geo">GEO / REMOTE SENSING</button>
+          <button class="filter-button" type="button" data-filter="system">SYSTEMS</button>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card project-card-large" data-category="geo ai">
+            <a class="project-image image-evidence" href="#project-baekdu" aria-label="Baekdu Mountain remote sensing project">
+              <span class="image-index">01 / REMOTE SENSING AI</span>
+              <img src="assets/field-evidence.webp" alt="Baekdu Mountain satellite image segmentation research visualization" loading="lazy">
+              <span class="image-overlay-label">LANDSAT · MODIFIED U-NET</span>
+            </a>
+            <div class="project-card-body" id="project-baekdu">
+              <div class="project-meta"><span>RESEARCH</span><span>2023</span></div>
+              <h3>백두산 천지호 얼음 변화 모니터링</h3>
+              <p>Landsat-7/-8/-9 위성영상과 Modified U-Net을 활용해 겨울철 천지호 얼음 영역의 변화를 분석하고 이상지역 탐지를 시도했습니다.</p>
+              <ul><li>1999–2023년 겨울철 영상 111장 수집 및 전처리</li><li>Landsat-7 줄무늬 보간, 대기 보정, Threshold 기반 후보 영역 추출</li><li>수동 라벨링과 데이터 증강으로 1,672개 학습 샘플 구성</li></ul>
+              <div class="project-result"><strong>111</strong><span>Satellite scenes</span><strong>1,672</strong><span>Training samples</span></div>
+              <div class="tag-row"><span>Landsat</span><span>PyTorch</span><span>Modified U-Net</span><span>Segmentation</span></div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="ai system">
+            <a class="project-image image-geometry" href="#project-edge" aria-label="Edge vision and camera geometry project">
+              <span class="image-index">02 / EDGE VISION</span>
+              <img src="assets/camera-geometry.webp" alt="Camera geometry and bird's-eye view reconstruction diagram" loading="lazy">
+              <span class="image-overlay-label">TWINLITENET · SINGLE-VIEW GEOMETRY</span>
+            </a>
+            <div class="project-card-body" id="project-edge">
+              <div class="project-meta"><span>AI RESEARCH INTERNSHIP</span><span>2024</span></div>
+              <h3>경량 Vision AI와 기하학 기반 BEV</h3>
+              <p>경량 segmentation 모델과 single-view geometry를 결합해 엣지 디바이스에서 실시간으로 동작하는 주행 환경 인식 구조를 연구했습니다.</p>
+              <ul><li>TwinLiteNet 기반 주행 가능 영역·차선 분할 연구</li><li>Horizon / IPM 기반 기하 전처리와 BEV 구조 분석</li><li>학습 환경 구성, ablation 실험 및 결과 시각화 지원</li></ul>
+              <div class="project-result"><strong>91.3%</strong><span>Driveable area mIoU</span><strong>60 FPS</strong><span>Jetson Xavier NX</span></div>
+              <div class="tag-row"><span>TwinLiteNet</span><span>MobileNetV3</span><span>BEV</span><span>TensorRT</span></div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="ai">
+            <div class="project-art art-fashion">
+              <span class="image-index">03 / MULTI-LABEL CLASSIFICATION</span>
+              <div class="fashion-stack"><div class="fashion-tile tile-a">T.P.O</div><div class="fashion-tile tile-b">QUERY</div><div class="fashion-tile tile-c">LABEL</div></div>
+              <span class="image-overlay-label">CNN → RESNET50 → QUERY2LABEL</span>
+            </div>
+            <div class="project-card-body">
+              <div class="project-meta"><span>DEEP LEARNING</span><span>2023</span></div>
+              <h3>T.P.O 패션 예측 모델</h3>
+              <p>의상 이미지의 특징을 추출해 비즈니스·하객·데이트·운동·컴포트 5개 상황으로 분류하는 멀티라벨 모델을 개발했습니다.</p>
+              <ul><li>직접 수집·라벨링한 커스텀 의상 데이터셋 구성</li><li>CNN, ResNet50, Transformer(Query2Label) 모델 비교</li><li>Encoder–Decoder 구조와 데이터 증강 조합 실험</li></ul>
+              <div class="project-result"><strong>0.875</strong><span>mAP · Query2Label</span></div>
+              <div class="tag-row"><span>PyTorch</span><span>ResNet50</span><span>Transformer</span><span>Multi-label</span></div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="system ai">
+            <div class="project-art art-robot">
+              <span class="image-index">04 / AUTONOMOUS ROBOTICS</span>
+              <svg viewBox="0 0 600 250" role="img" aria-label="Autonomous robot perception, localization and navigation diagram">
+                <path d="M20 198H580" stroke="#a1b4ad" stroke-opacity=".35" stroke-width="2"/>
+                <path d="M36 166L180 115L300 166L420 115L560 166" fill="none" stroke="#73b5a6" stroke-width="2" stroke-dasharray="7 7"/>
+                <g transform="translate(290 132)"><rect x="-58" y="-24" width="116" height="48" rx="10" fill="#d8ddd5"/><rect x="-43" y="-17" width="86" height="24" rx="5" fill="#31566a"/><circle cx="-39" cy="30" r="13" fill="#1b3037" stroke="#8db8b0"/><circle cx="39" cy="30" r="13" fill="#1b3037" stroke="#8db8b0"/><path d="M0-24V-48M-11-48H11" stroke="#d7bd8b" stroke-width="3"/></g>
+                <path d="M288 82L220 30M292 82L362 25" stroke="#9ce2d4" stroke-width="1.4"/><circle cx="220" cy="30" r="5" fill="#9ce2d4"/><circle cx="362" cy="25" r="5" fill="#9ce2d4"/>
+              </svg>
+              <span class="image-overlay-label">PERCEPTION · SLAM · CONTROL</span>
+            </div>
+            <div class="project-card-body">
+              <div class="project-meta"><span>TEAM LEAD / COMPETITION</span><span>2023</span></div>
+              <h3>ROS2 기반 자율주행 로봇</h3>
+              <p>카메라·LiDAR 인지부터 Localization, 경로 계획, 제어까지 연결하는 자율주행 파이프라인을 팀장으로 구현하고 실제 트랙에서 검증했습니다.</p>
+              <ul><li>YOLO-MobileNetV3 기반 차선·장애물 인식</li><li>LiDAR–IMU 동기화와 3D SLAM, 2D costmap 구성</li><li>Jetson 환경 TensorRT 최적화 및 PID 기반 주행 제어</li></ul>
+              <div class="project-result"><strong>1st</strong><span>2023 National Robot Race</span></div>
+              <div class="tag-row"><span>ROS2</span><span>LiDAR</span><span>SLAM</span><span>Jetson</span><span>PID</span></div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="ai system">
+            <div class="project-art art-shoecase">
+              <span class="image-index">05 / EMBEDDED AI</span>
+              <div class="shoe-system">
+                <div class="shoe-unit"><span>AI</span><b>SHOE<br>CLASSIFIER</b></div>
+                <div class="system-arrow">→</div>
+                <div class="shoe-unit unit-control"><span>IoT</span><b>DRY / DEHUMIDIFY</b></div>
+              </div>
+              <span class="image-overlay-label">MOBILENETV2 · RASPBERRY PI · ARDUINO</span>
+            </div>
+            <div class="project-card-body">
+              <div class="project-meta"><span>CAPSTONE DESIGN</span><span>2024</span></div>
+              <h3>AI 신발 분류·건조 시스템</h3>
+              <p>신발 종류와 재질을 인식하고 센서·펠티어·히터 제어와 연동하는 맞춤형 제습 건조 시스템을 개발했습니다.</p>
+              <ul><li>커스텀 데이터셋과 MobileNetV2 Transfer Learning</li><li>Raspberry Pi–Arduino 시리얼 통신 및 센서 연동</li><li>온습도 입력과 AI 결과 기반 팬·펠티어·릴레이 제어</li></ul>
+              <div class="project-result"><strong>95%</strong><span>Classification accuracy</span><strong>2.1s</strong><span>Inference time</span></div>
+              <div class="tag-row"><span>MobileNetV2</span><span>Arduino</span><span>Raspberry Pi</span><span>DHT22</span></div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="geo ai">
+            <div class="project-art art-gis">
+              <span class="image-index">06 / SPATIAL DATA SCIENCE</span>
+              <div class="gis-map">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b>
+              </div>
+              <span class="image-overlay-label">SPATIAL STATISTICS · GIS · URBAN ANALYTICS</span>
+            </div>
+            <div class="project-card-body">
+              <div class="project-meta"><span>SPATIAL ANALYSIS / AWARDS</span><span>2022–2023</span></div>
+              <h3>도시 데이터 분석 및 공간 의사결정</h3>
+              <p>유동인구·인구·교통 데이터를 공간 단위로 분석해 상권 활성화와 버스 노선 개선 방향을 제안했습니다.</p>
+              <ul><li>동대문구 유동인구 30만 건 기반 상권·보행 패턴 분석</li><li>완주군 인구·버스 이용 데이터 기반 수요 예측과 노선 조정</li><li>QGIS·Python 기반 공간 데이터 처리 및 시각화</li></ul>
+              <div class="project-result"><strong>1st</strong><span>Urban Map Archiving</span><strong>3rd</strong><span>LH COMPAS 2023</span></div>
+              <div class="tag-row"><span>QGIS</span><span>Python</span><span>GWR</span><span>Spatial Statistics</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="capabilities-section section-pad" id="capabilities">
+      <div class="section-container">
+        <div class="section-heading">
+          <div><div class="section-label"><span>05</span> CAPABILITIES</div><p class="section-kicker">TOOLS · METHODS · ENGINEERING</p><h2>기술을 연결해<br><em>문제를 해결하는 방식.</em></h2></div>
+          <p class="section-aside">경험한 프로젝트와 연구를 기준으로 기술 영역을 구분했습니다. 모든 기술을 동일한 숙련도로 표현하지 않고, 실제 적용 경험을 중심으로 정리했습니다.</p>
+        </div>
+        <div class="capability-grid">
+          <article class="capability-card">
+            <span class="capability-no">01</span><div class="capability-icon">◎</div>
+            <h3>AI & Computer Vision</h3>
+            <p>이미지 데이터의 특성을 파악하고 모델을 실험하며, 인식 결과를 시스템에 연결합니다.</p>
+            <div class="capability-tags"><span>PyTorch</span><span>TensorFlow</span><span>OpenCV</span><span>CNN</span><span>U-Net</span><span>Query2Label</span><span>MobileNet</span><span>YOLO</span></div>
+          </article>
+          <article class="capability-card">
+            <span class="capability-no">02</span><div class="capability-icon">⌖</div>
+            <h3>Satellite & Remote Sensing</h3>
+            <p>위성 운용 데이터와 광학 영상, 궤도·자세·센서 정보를 연결해 분석합니다.</p>
+            <div class="capability-tags"><span>Landsat</span><span>HK / Telemetry</span><span>Orekit</span><span>Rugged</span><span>DEM</span><span>Image Registration</span><span>FOV / Footprint</span></div>
+          </article>
+          <article class="capability-card">
+            <span class="capability-no">03</span><div class="capability-icon">⌘</div>
+            <h3>Geospatial & GIS</h3>
+            <p>공간 데이터의 구조를 이해하고 분석 결과를 지도와 공간 통계로 표현합니다.</p>
+            <div class="capability-tags"><span>QGIS</span><span>ArcGIS</span><span>GeoJSON</span><span>MapLibre</span><span>Cesium</span><span>GWR</span><span>Spatial Statistics</span></div>
+          </article>
+          <article class="capability-card">
+            <span class="capability-no">04</span><div class="capability-icon">⟲</div>
+            <h3>Software & Systems</h3>
+            <p>반복 업무를 자동화하고 데이터 파이프라인과 임베디드 시스템을 구현합니다.</p>
+            <div class="capability-tags"><span>Python</span><span>Java</span><span>C</span><span>SQL</span><span>MATLAB</span><span>ROS2</span><span>Arduino</span><span>Raspberry Pi</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="education-section section-pad" id="education">
+      <div class="section-container">
+        <div class="section-heading">
+          <div><div class="section-label"><span>06</span> EDUCATION & RECOGNITION</div><p class="section-kicker">ACADEMIC BACKGROUND</p><h2>기초를 쌓고,<br><em>현장 경험으로 확장했습니다.</em></h2></div>
+        </div>
+        <div class="education-grid">
+          <article class="education-card">
+            <span class="education-year">2020.03 — 2025.08</span>
+            <h3>University of Seoul</h3>
+            <p class="education-degree">B.Eng. · Mechanical Information Engineering</p>
+            <p>Minor · Department of Geoinformatics</p>
+            <strong class="education-gpa">3.72 <small>/ 4.50 GPA</small></strong>
+          </article>
+          <article class="education-card">
+            <span class="education-year">CERTIFICATIONS</span>
+            <h3>Professional Credentials</h3>
+            <ul><li>SQLD · SQL Developer</li><li>PMP · Project Management Professional</li><li>ADsP · Advanced Data Analytics Semi-Professional</li><li>TOEIC Speaking · IH</li></ul>
+          </article>
+        </div>
+        <div class="recognition-row">
+          <div class="recognition-title">SELECTED RECOGNITION</div>
+          <div class="recognition-item"><span>2023</span><strong>Autonomous Driving Robot Race</strong><em>1st Place</em></div>
+          <div class="recognition-item"><span>2023</span><strong>LH COMPAS National Urban Data Analysis</strong><em>3rd Prize</em></div>
+          <div class="recognition-item"><span>2022</span><strong>Urban Map Archiving Program</strong><em>1st Place</em></div>
+          <div class="recognition-item"><span>2023</span><strong>Academic Excellence Scholarship</strong><em>Award</em></div>
+        </div>
       </div>
     </section>
   </main>
 
+  <footer class="site-footer">
+    <div class="footer-inner"><span class="footer-name">SEOYOON LEE</span><span>SATELLITE SYSTEMS · AI · GEO-SPATIAL</span><a href="#home">BACK TO TOP ↑</a></div>
+  </footer>
   <script src="script.js" defer></script>
 </body>
 </html>

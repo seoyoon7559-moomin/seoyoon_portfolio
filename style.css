@@ -116,3 +116,22 @@ nav a{color:#667773}nav a:hover{color:#2d7769}nav .nav-contact{color:#39786c;bor
 .art-real-camera img{width:100%;height:calc(100% - 22px);object-fit:contain;mix-blend-mode:multiply}
 .art-real-camera .art-caption,.art-real-camera .art-coordinate{color:#68877c}
 .art-real-camera .art-coordinate{position:static;font-size:8px}
+
+/* Research-figure plates: evidence and methods, not decorative mock imagery */
+.research-plate{height:240px;min-height:240px;background:linear-gradient(145deg,#f8faf7,#edf2ed);border-bottom:1px solid #dfe7e0;padding:24px 22px 18px;display:flex;flex-direction:column;justify-content:space-between;color:#526a62}
+.project-card:not(.project-large) .research-plate{height:240px}
+.plate-kicker{font:8px var(--mono);letter-spacing:.13em;color:#82958d}
+.plate-flow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.plate-flow span{border:1px solid #cbdad1;background:rgba(255,255,255,.7);padding:10px 12px;font:9px var(--mono);color:#426d60}
+.plate-flow b{font:14px var(--mono);color:#8aa59a}
+.plate-flow.vertical{flex-direction:column;gap:3px;margin:3px 0}
+.plate-flow.vertical span{padding:5px 10px;min-width:170px;text-align:center;font-size:8px}
+.plate-flow.vertical b{font-size:10px;line-height:1}
+.plate-result{display:flex;align-items:baseline;gap:12px;border-top:1px solid #d8e3dc;padding-top:12px}
+.plate-result strong{font:28px var(--mono);color:#4c8878}
+.plate-result span,.research-plate>small{font:7px var(--mono);letter-spacing:.1em;color:#81948a}
+.plate-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.plate-grid>span{padding:12px;border:1px solid #d7e2da;background:rgba(255,255,255,.6);font:9px var(--mono);color:#55766a}
+.plate-grid.metrics>span{display:flex;flex-direction:column;gap:5px;font-size:7px;letter-spacing:.08em}
+.plate-grid.metrics b{font:17px var(--mono);color:#4c8878;letter-spacing:0}
+@media(max-width:600px){.research-plate{height:215px;min-height:215px;padding:20px 16px 15px}.plate-flow{gap:6px}.plate-flow span{padding:8px;font-size:8px}.plate-grid>span{padding:9px}}

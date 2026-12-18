@@ -37,7 +37,7 @@
 .hero-links svg{width:22px;height:22px}
 .hero-bottomline,.hero-hint,.visual-coordinates,.visual-crosshair,.scene-labels,.coordinate-markers{display:none}
 #orbitalVisual{background:none;inset:0;opacity:1;mask-image:linear-gradient(90deg,transparent 32%,black 68%)}
-#orbitalScene{width:66vw;height:85%;top:5%;right:-6%;opacity:.12;filter:grayscale(.8);transition:opacity .7s,filter .7s}
+#orbitalScene{width:66vw;height:85%;top:5%;right:-2%;opacity:.12;filter:grayscale(.8);transition:opacity .7s,filter .7s}
 .hud{opacity:0;transition:opacity .4s}
 #orbitalVisual.active #orbitalScene{opacity:.88;filter:none}
 #orbitalVisual.active .hud{opacity:1}
@@ -53,7 +53,7 @@ dialog small{color:var(--scan);font-family:var(--font-mono)}
 @media(max-width:800px){
 .hero-name{font-size:12.716vw;font-variation-settings:"wdth" 102.6}
 #orbitalVisual{mask-image:linear-gradient(black 20%,transparent 60%)}
-#orbitalScene{width:100%;height:48%;top:4%;right:0;opacity:.55}
+#orbitalScene{width:100%;height:48%;top:4%;right:2%;opacity:.55}
 .hud{display:none}
 .site-nav{gap:clamp(8px,3vw,20px)}
 .site-nav>a{font-size:clamp(11px,3vw,14px)}
@@ -238,13 +238,13 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
 
           <g id="satelliteModel" transform="translate(430 168) rotate(-10)">
             <path d="M-20-13H20V13H-20Z" fill="url(#satelliteBody)" stroke="#d8e4df" stroke-width="1.1"/>
-            <path d="M-14-8H14V8H-14Z" fill="#344a50" stroke="#93aaa5" stroke-width=".8"/>
+            <path d="M-20-13L-13-19H27L20-13Z" fill="#aabdbb" stroke="#d8e4df" stroke-width=".65"/><path d="M20-13L27-19V7L20 13Z" fill="#46585e" stroke="#a7b9b7" stroke-width=".65"/><path d="M-17-10V10M17-10V10" stroke="#d5c39b" stroke-width=".8"/><path d="M-14-8H14V8H-14Z" fill="#344a50" stroke="#93aaa5" stroke-width=".8"/>
             <path d="M-10-4H10M-10 0H10M-10 4H10M-5-7V7M5-7V7" stroke="#a7c3bc" stroke-opacity=".45" stroke-width=".6"/>
             <path d="M-20-8H-70V8H-20M20-8H70V8H20" fill="url(#solarPanel)" stroke="#9cd4cf" stroke-width="1"/>
             <path d="M-60-8V8M-48-8V8M-36-8V8M36-8V8M48-8V8M60-8V8M-70 0H-20M20 0H70" stroke="#b8e6df" stroke-opacity=".62" stroke-width=".7"/>
-            <path d="M-63-4H-27M27-4H63" stroke="#b8e6df" stroke-opacity=".58"/>
+            <path d="M-66-4H-24M24-4H66M-66 4H-24M24 4H66" stroke="#b8e6df" stroke-opacity=".58"/>
             <path d="M0 13V28M-8 28H8" stroke="#d8bd8c" stroke-width="2"/>
-            <circle r="3.2" fill="#f3d9a5"/>
+            <rect x="-8" y="-7" width="16" height="14" rx="2" fill="#26363c" stroke="#b5c6c4" stroke-width=".8"/><circle r="5.3" fill="#101e29" stroke="#c2d4d1" stroke-width="1"/><circle r="3.4" fill="#315b70" stroke="#78b9c5" stroke-width=".6"/><circle cx="-1" cy="-1" r="1.2" fill="#b7e8e4" opacity=".75"/><path d="M-16 10h5M11 10h5M-16-10h5M11-10h5" stroke="#d5c39b" stroke-width=".8"/>
             <path d="M0-13V-23M-5-23H5" stroke="#d9e4dc" stroke-width="1.1"/>
             <circle cx="0" cy="-24" r="2.2" fill="#d8c49b"/>
             <circle r="23" fill="none" stroke="#a4e8dc" stroke-opacity=".30"/>

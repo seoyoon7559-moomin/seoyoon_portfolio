@@ -111,3 +111,8 @@ nav a{color:#667773}nav a:hover{color:#2d7769}nav .nav-contact{color:#39786c;bor
 .profile-panel{background:rgba(255,255,255,.68);backdrop-filter:blur(18px);border-radius:16px;border-color:rgba(255,255,255,.9)}
 @media(max-width:900px){.hero{grid-template-columns:1fr;gap:22px;padding-top:125px;min-height:auto;padding-bottom:100px}.hero-copy{max-width:700px}.hero-visual{max-width:700px;margin:0 auto;width:100%;padding:18px 16px 35px}.note-top{right:0}.note-bottom{left:0}.hero-credentials{margin-top:28px}}
 @media(max-width:600px){.hero{padding:118px 6% 90px}.hero h1{font-size:clamp(43px,12vw,62px)}.hero-lead{font-size:13px}.hero-focus{font-size:7px;gap:8px}.hero-figure{padding:11px;border-radius:17px}.figure-head{font-size:7px}.hero-figure figcaption{font-size:7px;gap:8px}.glass-note{padding:9px 11px}.glass-note strong{font-size:9px}.note-top{top:0;right:2px}.note-bottom{bottom:2px;left:2px}.hero-coordinate{right:4px;bottom:-18px}.hero-bottom{left:6%;right:6%;font-size:6px}.hero-credentials{font-size:7px}.project-large{grid-template-columns:1fr}.project-large .project-art{min-height:220px}.project-art{height:220px}}
+
+.art-real-camera{background:#f6f8f5;display:flex;flex-direction:column;justify-content:space-between;padding:42px 14px 13px}
+.art-real-camera img{width:100%;height:calc(100% - 22px);object-fit:contain;mix-blend-mode:multiply}
+.art-real-camera .art-caption,.art-real-camera .art-coordinate{color:#68877c}
+.art-real-camera .art-coordinate{position:static;font-size:8px}

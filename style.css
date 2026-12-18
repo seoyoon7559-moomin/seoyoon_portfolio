@@ -125,7 +125,7 @@ svg { display: block; }
   background-image: radial-gradient(1px 1px at 13% 22%,rgba(255,255,255,.45) 50%,transparent 100%),radial-gradient(1px 1px at 38% 70%,rgba(255,255,255,.35) 50%,transparent 100%),radial-gradient(1px 1px at 78% 19%,rgba(255,255,255,.45) 50%,transparent 100%);
 }
 .orbital-visual {
-  position: absolute; z-index: -1; inset: 68px 0 0 23%;
+  position: absolute; z-index: 1; inset: 68px 0 0 23%;
   overflow: hidden; pointer-events: auto; cursor: crosshair;
   background: radial-gradient(ellipse at 67% 48%,rgba(55,123,122,.18),transparent 58%);
   touch-action: pan-y;
@@ -409,7 +409,7 @@ svg { display: block; }
   .orbital-visual { inset: 9rem -26% 0 -10%; opacity: .88; }
   .orbital-scene { width: 125vw; height: 78%; max-width: none; right: -12%; top: 14%; }
   .hero-scrim { inset: 64px 0 0; background: linear-gradient(to bottom,var(--bg) 0%,transparent 29%),linear-gradient(to top,var(--bg) 0%,transparent 40%),linear-gradient(to right,var(--bg) 0%,transparent 82%); }
-  .hud { top: 4.7rem; left: var(--gutter); right: auto; min-width: 15rem; font-size: .65rem; }
+  .hud { top: 1rem; left: var(--gutter); right: auto; min-width: 15rem; font-size: .65rem; }
   .visual-coordinates { top: 34%; right: 7%; font-size: .6rem; }
   .visual-crosshair { display: none; }
   .hero-hint { left: var(--gutter); right: auto; bottom: 4.5rem; font-size: .7rem; }

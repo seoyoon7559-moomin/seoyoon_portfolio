@@ -903,3 +903,50 @@ body,button,input,textarea{font-family:'Malgun Gothic','맑은 고딕','Apple SD
 .profile-hero .hero-footer{color:#d0dad4!important}
 .profile-hero .hero-links a:not(.hero-primary){color:#fff!important}
 @media(max-width:600px){.profile-hero .hero-name{font-size:clamp(76px,20vw,112px)!important}.profile-hero .hero-korean-name{font-size:25px!important}}
+
+
+/* Minimal identity landing + reliable light/dark text contrast */
+.minimal-portfolio{min-height:100vh;background:#101a22;color:#f4f6f2}
+.minimal-topbar{position:absolute;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:26px 5.5%;border-bottom:1px solid rgba(220,238,229,.12);background:linear-gradient(180deg,rgba(9,18,25,.55),transparent)}
+.minimal-brand{display:flex;align-items:baseline;gap:18px;color:#f4f6f2}
+.minimal-brand strong{font-size:14px;font-weight:700;letter-spacing:-.04em}
+.minimal-brand span{font-size:11px;color:#d2ddd7;letter-spacing:.02em}
+.minimal-topbar .theme-toggle{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;padding:0;border:1px solid rgba(220,238,229,.28);background:rgba(15,29,37,.55);color:#f4f6f2;font-size:19px}
+.minimal-hero{height:100svh;min-height:620px;padding:0 8%;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(110deg,#101a22 0%,#111d26 48%,#0b1721 100%)}
+.minimal-hero:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(8,17,24,.9) 0%,rgba(8,17,24,.72) 32%,rgba(8,17,24,.08) 70%,rgba(8,17,24,.12) 100%)}
+.minimal-hero .hero-space{inset:0 0 0 18%;z-index:0}
+.minimal-hero .orbital-scene{width:min(88vw,1280px);height:100%;right:-2%;filter:drop-shadow(0 0 42px rgba(85,174,169,.16))}
+.minimal-identity{position:relative;z-index:3;margin-top:35px;max-width:620px}
+.minimal-identity .hero-name{font-family:'Noto Sans KR',sans-serif!important;font-size:clamp(82px,12vw,156px)!important;font-weight:700!important;line-height:1.08!important;letter-spacing:-.09em!important;color:#fff!important;margin:0 0 8px!important;text-shadow:0 4px 30px rgba(0,0,0,.22)}
+.minimal-identity .hero-korean-name{font-family:'Manrope','Noto Sans KR',sans-serif!important;font-size:clamp(23px,2.7vw,34px)!important;font-weight:500!important;letter-spacing:-.02em;color:#f1f4ef!important;margin:0 0 30px!important}
+.minimal-affiliation{margin:0;color:#e1e9e4;font-size:clamp(14px,1.3vw,18px);font-weight:500;letter-spacing:.02em}
+.minimal-affiliation span{color:#c8a879;padding:0 5px}
+.minimal-hero .hero-grid-overlay{opacity:.22}
+.minimal-hero .hero-live-readout{right:6%;bottom:12%;z-index:2}
+.minimal-hero .hero-coordinate{z-index:2}
+:root[data-theme="day"] .minimal-portfolio{background:#e8ece5;color:#1c2925}
+:root[data-theme="day"] .minimal-topbar{background:linear-gradient(180deg,rgba(235,240,232,.9),rgba(235,240,232,0));border-bottom-color:rgba(37,62,52,.16)}
+:root[data-theme="day"] .minimal-brand,:root[data-theme="day"] .minimal-brand strong{color:#1c2925}
+:root[data-theme="day"] .minimal-brand span{color:#3e5148}
+:root[data-theme="day"] .minimal-topbar .theme-toggle{background:rgba(247,249,243,.7);border-color:rgba(37,62,52,.28);color:#203b32}
+:root[data-theme="day"] .minimal-hero{background:linear-gradient(110deg,#e8ece5,#dfe9e2)}
+:root[data-theme="day"] .minimal-hero:before{background:linear-gradient(90deg,rgba(235,241,233,.94) 0%,rgba(235,241,233,.78) 32%,rgba(235,241,233,.08) 72%,rgba(235,241,233,.12) 100%)}
+:root[data-theme="day"] .minimal-identity .hero-name{color:#172820!important;text-shadow:0 3px 22px rgba(255,255,255,.3)}
+:root[data-theme="day"] .minimal-identity .hero-korean-name{color:#263b31!important}
+:root[data-theme="day"] .minimal-affiliation{color:#30483d}
+:root[data-theme="day"] .minimal-affiliation span{color:#9b6b2c}
+:root[data-theme="day"] .minimal-hero .hero-coordinate{color:#3e5d51}
+:root[data-theme="day"] .minimal-hero .hero-live-readout{background:rgba(239,245,237,.7);border-color:rgba(49,91,76,.25);color:#29463a}
+@media(max-width:700px){
+ .minimal-topbar{padding:18px 22px}
+ .minimal-brand{display:flex;flex-direction:column;gap:4px}
+ .minimal-brand strong{font-size:13px}
+ .minimal-brand span{font-size:10px}
+ .minimal-hero{min-height:700px;padding:0 26px}
+ .minimal-hero .hero-space{inset:18% -24% 0 -5%;opacity:.78}
+ .minimal-hero .orbital-scene{width:145vw;right:-44%;top:8%}
+ .minimal-identity{margin-top:-70px}
+ .minimal-identity .hero-name{font-size:clamp(76px,21vw,112px)!important}
+ .minimal-identity .hero-korean-name{font-size:25px!important;margin-bottom:22px!important}
+ .minimal-hero .hero-live-readout{right:5%;bottom:8%;transform:scale(.8);transform-origin:right bottom}
+}

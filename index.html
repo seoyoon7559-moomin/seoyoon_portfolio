@@ -18,9 +18,54 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-</head>
+<style>
+.site-header{height:62px;background:transparent;border:0;box-shadow:none;transition:background .3s}
+.site-header.scrolled{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.site-title,.site-nav>a:hover,.site-nav>a[aria-current],.theme-toggle{color:var(--text)}
+.site-title{font-variation-settings:"wdth" 120}
+.site-nav>a{color:var(--text-dim);font-family:var(--font-body)}
+.theme-toggle{border-color:var(--line-strong);background:transparent}
+.hero{padding:0}
+.hero-grid{inset:0;background:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:55px 55px;mask-image:radial-gradient(ellipse 55% 52% at 73% 42%,#0009,transparent)}
+.hero-inner{padding:6rem var(--gutter) clamp(2.25rem,7vh,4.75rem)}
+.hero-name{font-variation-settings:"wdth" 119;font-size:min(10.5rem,10.5vw,24vh);line-height:.88;letter-spacing:-.045em}
+.hero-lede{font-size:clamp(1rem,.5vw + .9rem,1.1875rem);max-width:35rem;line-height:1.75;margin-top:clamp(1.25rem,2.6vw,2rem);word-break:keep-all;text-wrap:pretty}
+.hero-links{margin-top:1.65rem}
+.hero-links a{width:46px;height:46px}
+.hero-links svg{width:22px;height:22px}
+.hero-bottomline,.hero-hint,.visual-coordinates,.visual-crosshair,.scene-labels,.coordinate-markers{display:none}
+#orbitalVisual{background:none;inset:0;opacity:1;mask-image:linear-gradient(90deg,transparent 32%,black 68%)}
+#orbitalScene{width:66vw;height:85%;top:5%;right:-6%;opacity:.12;filter:grayscale(.8);transition:opacity .7s,filter .7s}
+.hud{opacity:0;transition:opacity .4s}
+#orbitalVisual.active #orbitalScene{opacity:.88;filter:none}
+#orbitalVisual.active .hud{opacity:1}
+.sec-head h2{font-variation-settings:"wdth" 112;font-weight:700;font-size:clamp(2rem,4.4vw,3.5rem);letter-spacing:-.04em;line-height:1.05}
+.row-title button{font:inherit;color:inherit;letter-spacing:inherit;background:none;text-align:left;border:0;padding:0;cursor:pointer}
+.row-inner{cursor:pointer}
+dialog{background:var(--bg-raise);color:var(--text);border:1px solid var(--line-strong);padding:clamp(22px,5vw,56px);width:min(92vw,680px);margin:auto;border-radius:12px;line-height:1.8;word-break:keep-all}
+dialog::backdrop{background:#000a;backdrop-filter:blur(6px)}
+dialog h2{line-height:1.25;margin:24px 0}
+dialog p{margin:16px 0;color:var(--text-dim)}
+dialog button{float:right;background:none;color:inherit;font-size:24px;border:none;cursor:pointer}
+dialog small{color:var(--scan);font-family:var(--font-mono)}
+@media(max-width:800px){
+.hero-name{font-size:17vw;font-variation-settings:"wdth" 108}
+#orbitalVisual{mask-image:linear-gradient(black 20%,transparent 60%)}
+#orbitalScene{width:100%;height:48%;top:4%;right:0;opacity:.55}
+.hud{display:none}
+.site-nav{gap:clamp(8px,3vw,20px)}
+.site-nav>a{font-size:clamp(11px,3vw,14px)}
+.header-inner{gap:6px;padding-inline:4vw}
+.hero-links a{width:42px;height:42px}
+}
+@media(prefers-reduced-motion:no-preference){
+.hero-name-line,.hero-links,.hero-lede{animation:rise .8s cubic-bezier(.17,.75,.22,1) backwards}
+.hero-name-line+span{animation-delay:.09s}.hero-lede{animation-delay:.18s}.hero-links{animation-delay:.27s}
+@keyframes rise{from{opacity:0;transform:translateY(32px)}}
+}
+</style></head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <div class="progress-bar" id="scrollProgress" aria-hidden="true"></div>
@@ -154,14 +199,16 @@
       <div class="hero-scrim" aria-hidden="true"></div>
 
       <div class="hero-inner">
-        <p class="hero-eyebrow"><span class="status-dot"></span> SATELLITE SYSTEMS · AI · GEO-SPATIAL</p>
-        <h1 class="hero-name"><span class="hero-name-line">Seoyoon</span><span class="hero-name-line">Lee<span class="name-period">.</span></span></h1>
-        <p class="hero-lede">위성 운용 현장에서 출발해, 위성의 위치·자세·센서·지형 데이터를 연결하는 소프트웨어를 만듭니다. 컴퓨터 비전과 딥러닝, 공간정보 분석 경험을 바탕으로 관측 데이터가 의미 있는 정보와 실제 시스템으로 이어지는 과정을 다룹니다.</p>
-        <div class="hero-role-line"><span>NARASPACE</span><i></i><b>SATELLITE OPERATIONS</b></div>
+        
+        <h1 class="hero-name"><span class="hero-name-line">Seoyoon</span> <span class="hero-name-line">Lee</span></h1>
+        <p class="hero-lede">위성을 운용하고 촬영한 영상을 분석하는 엔지니어 이서윤입니다. 위성의 위치와 자세로 촬영 범위를 계산하고, 실제 영상과 비교해 목표 지점에서 얼마나 벗어났는지 확인하는 도구를 만듭니다.</p>
+        
         <div class="hero-links">
           <a href="https://github.com/seoyoon7559-moomin" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.38-1.34-1.75-1.34-1.75-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23.96-.27 1.98-.4 3-.4s2.04.13 3 .4c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.47 5.92.42.36.81 1.1.81 2.22 0 1.61-.02 2.9-.02 3.29 0 .32.22.69.83.57A12.01 12.01 0 0 0 24 12C24 5.37 18.63 0 12 0Z"/></svg>
-          </a>
+          </a><a href="#experience" aria-label="경력" title="경력"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 7h18v14H3z M8 7V3h8v4 M3 12h18 M12 11v3"/></svg></a>
+<a href="#engineering" aria-label="위성 프로젝트" title="위성 프로젝트"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2l4 10-4 10-4-10z M2 12h20 M5 5l14 14"/></svg></a>
+<a href="#projects" aria-label="프로젝트" title="프로젝트"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg></a>
         </div>
       </div>
 
@@ -181,8 +228,8 @@
 
     <section class="sec" id="experience">
       <header class="sec-head">
-        <div><p class="sec-kicker">CAREER &amp; RESEARCH</p><h2>Experience</h2></div>
-        <span class="sec-count">01 / EXPERIENCE</span>
+        <div><h2>Experience</h2></div>
+        
       </header>
 
       <article class="xp">
@@ -248,8 +295,8 @@
 
     <section class="sec" id="engineering">
       <header class="sec-head">
-        <div><p class="sec-kicker">SATELLITE SYSTEMS · AUTOMATION</p><h2>Engineering Highlights</h2></div>
-        <span class="sec-count">02 / ENGINEERING</span>
+        <div><h2>Engineering</h2></div>
+        
       </header>
       <ul class="rows">
         <li class="row is-lead">
@@ -278,8 +325,8 @@
 
     <section class="sec" id="apps">
       <header class="sec-head">
-        <div><p class="sec-kicker">AI · COMPUTER VISION · APPLICATIONS</p><h2>AI &amp; Data Applications</h2></div>
-        <span class="sec-count">03 / APPLICATIONS</span>
+        <div><h2>Apps &amp; Services</h2></div>
+        
       </header>
       <ul class="rows">
         <li class="row">
@@ -317,8 +364,8 @@
 
     <section class="sec" id="education">
       <header class="sec-head">
-        <div><p class="sec-kicker">ACADEMIC BACKGROUND</p><h2>Education &amp; Training</h2></div>
-        <span class="sec-count">04 / EDUCATION</span>
+        <div><h2>Education &amp; Training</h2></div>
+        
       </header>
       <article class="xp">
         <p class="xp-when"><time datetime="2020-03">2020.03</time> — <time datetime="2025-08">2025.08</time></p>
@@ -349,8 +396,8 @@
 
     <section class="sec" id="projects">
       <header class="sec-head">
-        <div><p class="sec-kicker">RESEARCH · ROBOTICS · SPATIAL DATA</p><h2>Selected Projects</h2></div>
-        <span class="sec-count">05 / PROJECTS</span>
+        <div><h2>Projects</h2></div>
+        
       </header>
       <ul class="rows">
         <li class="row">
@@ -409,9 +456,8 @@
 
   <footer class="site-footer" id="contact">
     <div class="footer-inner">
-      <p class="footer-kicker">CONTACT / CONNECT</p>
-      <h2>Satellite systems,<br>AI &amp; geospatial intelligence.</h2>
-      <a class="footer-github" href="https://github.com/seoyoon7559-moomin" target="_blank" rel="noopener noreferrer">GITHUB PROFILE <span>↗</span></a>
+      <h2>Contact</h2>
+      <a class="footer-github" href="https://github.com/seoyoon7559-moomin" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
       <div class="footer-base">
         <p>© 2026 Seoyoon Lee</p>
         <a href="#home">BACK TO TOP ↑</a>
@@ -423,5 +469,31 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
   </button>
   <script src="script.js" defer></script>
-</body>
+<dialog aria-labelledby="detailTitle"><button aria-label="닫기">×</button><small></small><h2 id="detailTitle"></h2><article></article></dialog>
+<script>
+const header=document.querySelector('.site-header'), scene=document.querySelector('#orbitalVisual');
+function syncHeader(){header.classList.toggle('scrolled',scrollY>12)}
+syncHeader();addEventListener('scroll',syncHeader,{passive:true});
+let idle;
+function explore(e){
+ scene.classList.toggle('active',innerWidth<801||e.clientX>innerWidth*.55);
+ clearTimeout(idle);idle=setTimeout(()=>scene.classList.remove('active'),4200)
+}
+scene.addEventListener('pointermove',explore);
+scene.addEventListener('pointerdown',explore);
+scene.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')scene.classList.remove('active')});
+const panel=document.querySelector('dialog');
+panel.querySelector('button').onclick=()=>panel.close();
+panel.onclick=e=>{if(e.target===panel && (e.clientX<panel.getBoundingClientRect().left||e.clientX>panel.getBoundingClientRect().right||e.clientY<panel.getBoundingClientRect().top||e.clientY>panel.getBoundingClientRect().bottom))panel.close()};
+document.querySelectorAll('.row-inner').forEach(row=>{
+ const title=row.querySelector('.row-title'),btn=document.createElement('button');
+ btn.append(...title.childNodes);title.append(btn);btn.setAttribute('aria-haspopup','dialog');
+ row.onclick=()=>{
+ panel.querySelector('small').textContent=[...row.querySelectorAll('.row-meta span')].map(el=>el.textContent).join(' / ');
+ panel.querySelector('h2').textContent=btn.textContent;
+ panel.querySelector('article').replaceChildren(...Array.from(row.querySelectorAll('.row-body p'),p=>p.cloneNode(true)));
+ panel.showModal()
+ }
+});
+</script></body>
 </html>

@@ -261,7 +261,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
             <circle cx="700" cy="435" r="4" fill="#d8f5e9" fill-opacity=".65"/>
           </g>
         </svg>
-        <dl class="hud" aria-label="Orbital simulation status">
+        <dl class="hud" aria-label="Orbital simulation status"><div><dt>mode</dt><dd>interactive simulation</dd></div>
           
           <div><dt>orbit</dt><dd id="orbitReadout" title="Simulated altitude">LEO · 510.0 km</dd></div>
           <div><dt>FOV</dt><dd id="sensorReadout">16°</dd></div>
@@ -497,7 +497,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
   <button class="back-to-top" id="backToTop" type="button" aria-label="맨 위로">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
   </button>
-  <script src="script.js?v=orbit2" defer></script>
+  <script src="script.js?v=orbit3" defer></script>
 
 <script>
 const header=document.querySelector('.site-header'), scene=document.querySelector('#orbitalVisual');

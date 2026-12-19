@@ -1,0 +1,31 @@
+/* Evidence panels shared by the research case studies */
+.case .plate{margin:24px 0;padding:clamp(14px,3vw,28px);background:var(--bg-raise);border:1px solid var(--line);border-radius:14px;color:var(--text);font-variant-numeric:tabular-nums}
+.plate .eyebrow{font:500 .76rem/1.5 var(--font-mono);letter-spacing:.08em;color:var(--accent);display:block;margin-bottom:12px}
+.plate .rowline{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;line-height:1.6}
+.plate .rowline b{font:600 1.2rem var(--font-display)}
+.plate .track{position:relative;height:11px;border-radius:8px;margin:10px 0 20px;background:color-mix(in srgb,var(--text) 12%,transparent)}
+.track span{display:block;position:absolute;height:100%;border-radius:8px;background:var(--accent)}
+.track .other{background:var(--text-dim)}
+.case .plate .note{margin:14px 0 0;line-height:1.7}
+.plate .scale{display:flex;justify-content:space-between;font:400 .78rem var(--font-mono);color:var(--text-dim);margin-top:-10px}
+.plate .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));gap:16px}
+.tiles>div{border-top:1px solid var(--line);padding-top:14px;line-height:1.6;font-size:.87rem;color:var(--text-dim)}
+.tiles b{display:block;font:600 clamp(1.45rem,3vw,2.1rem)/1.45 var(--font-display);color:var(--text)}
+.tiles .key b{color:var(--accent)}
+.case .plate svg{display:block;width:100%;height:auto}
+.plate .mask{max-width:430px;margin:auto;position:relative;overflow:hidden;background:#000;border-radius:8px}
+.mask .truth{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split))}
+.mask .cut{position:absolute;left:var(--split);top:0;bottom:0;border-left:2px solid #fff;box-shadow:0 0 5px #000}
+.plate input[type=range]{display:block;width:100%;margin:10px auto;accent-color:var(--accent);height:32px;cursor:ew-resize}
+.plate .choices{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.choices button,.case .compare .labels button{font:500 .88rem var(--font-body);min-height:40px;background:transparent;border:1px solid var(--line-strong);color:var(--text);border-radius:7px;padding:7px 12px;cursor:pointer}
+.choices button[aria-pressed=true],.case .compare button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.case .chapter .plate details{margin-top:20px;border-top:1px solid var(--line);padding-top:15px}
+.plate summary{cursor:pointer;font-size:.93rem}
+.case .art img,.case #pic1 img{background:white}
+.case .plate .network{font:500 15px var(--font-body)}
+.case .compare{max-width:480px}
+.case .compare .labels{flex-wrap:wrap;gap:6px}
+.case .compare input{height:32px;cursor:ew-resize}
+.case .chapter .compare .note{font-size:.88rem}
+@media(max-width:500px){.case .plate .network{font-size:17px}.case .compare .labels button,.choices button{font-size:.8rem;padding:6px 8px}.case .plate .tiles{grid-template-columns:1fr 1fr;gap:10px}}

@@ -1,0 +1,59 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Landsat MSS · 공간 문맥과 지표 분류 | Seoyoon Lee</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('seoyoon-portfolio-theme')||'night'}catch{}</script>
+<link rel="stylesheet" href="../style.css">
+<style>h1,h2,th{color:var(--text)}main{font-size:1rem}
+body{font-family:system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;line-height:1.7}
+main{width:min(92%,940px);margin:auto;padding:26px 0 90px}
+header,section{margin-top:54px}a,small,.hi{color:var(--accent)}a{text-decoration:underline;text-underline-offset:4px}
+.top,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+small{font:600 .8rem monospace;letter-spacing:.1em}h1{font:700 clamp(1.9rem,5vw,3.65rem)/1.22 system-ui;letter-spacing:-.05em;margin:14px 0 20px}
+h2{font:650 clamp(1.35rem,3vw,1.85rem)/1.45 system-ui;letter-spacing:-.04em;margin:6px 0 16px}
+p{margin:12px 0;color:var(--text-dim);max-width:76ch}b,strong{color:var(--text)}
+.box{background:var(--bg-raise);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,28px);margin:18px 0}
+button,select,input{border:1px solid var(--line-strong);border-radius:7px;background:var(--bg);color:var(--text);padding:9px;font:inherit;font-size:.93rem;min-height:42px;max-width:100%}
+button,select{cursor:pointer}button:hover,:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button:disabled{opacity:.45}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}#num{width:84px}
+.split{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(20px,4vw,48px);align-items:center;margin:26px 0}
+#patch{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:290px;margin:0 auto}
+#patch span{aspect-ratio:1;border-radius:4px;display:grid;place-items:center;color:white;text-shadow:0 1px 4px #000;font:600 1rem monospace}
+#patch span:nth-child(5){outline:2px solid var(--accent);outline-offset:-2px}
+#scores>div{margin:9px 0;font-size:.91rem}.meter{height:6px;background:var(--line);margin-top:4px;border-radius:4px;overflow:hidden}.meter i{display:block;height:100%;background:var(--text-dim)}
+.note,footer{font-size:.9rem;color:var(--text-dim)}#result{padding:14px 0;border-block:1px solid var(--line);font-weight:600}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:12px 6px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}#matrix td,#matrix th{text-align:center;padding:8px 2px}#matrix th:first-child{text-align:left}
+footer{margin-top:52px;padding-top:24px;border-top:1px solid var(--line)}
+@media(max-width:650px){.split{grid-template-columns:1fr}table{font-size:.82rem}#matrix{font-size:.74rem}#patch{max-width:210px}.line{gap:5px}section{margin-top:38px}}
+</style>
+<script defer src="inference.js"></script><script defer src="demo.js"></script></head>
+<body><main>
+<div class="top"><a href="../index.html#study">← Study</a><a href="https://github.com/seoyoon7559-moomin/seoyoon_portfolio/tree/main/lab">실험 코드 ↗</a></div>
+<header><small>INDEPENDENT STUDY / LANDSAT MSS</small>
+<h1>주변 픽셀은 지표 분류에<br>얼마나 도움이 될까?</h1>
+<p>중심 픽셀의 네 밴드만 사용할 때와 이웃 여덟 픽셀까지 포함할 때를 비교했습니다. 같은 시험 표본 2,000건에서 다층 퍼셉트론(MLP)의 정확도는 <strong>85.6%에서 89.3%로 3.7%p</strong> 높아졌습니다.</p>
+<p class="note">UCI 공개 자료를 활용한 독립 실험입니다. 백두산 천지 연구와는 센서, 표본, 예측 대상이 다릅니다.</p></header>
+<section><small>01 / INFERENCE</small><h2>시험 표본으로 직접 비교하기</h2>
+<p>모델과 표본을 바꿔 같은 위치를 어떻게 분류하는지 확인하세요. 입력값을 표준화하고 학습된 가중치로 브라우저에서 계산합니다.</p>
+<div class="box"><div id="state" role="status">모델과 시험 표본을 불러오는 중…</div>
+<div id="demo" hidden>
+<div class="controls"><select id="model" aria-label="모델과 입력 범위">
+<option value="patch_mlp">3×3 · MLP</option><option value="center_mlp">중심 · MLP</option>
+<option value="patch_linear">3×3 · 로지스틱 회귀</option><option value="center_linear">중심 · 로지스틱 회귀</option></select>
+<label>표본 <input id="num" type="number" min="1" max="2000" value="1"> / 2,000</label>
+<button id="next">다음 표본</button><button id="wrong">다음 오분류</button></div>
+<div class="split"><div><div id="patch" aria-label="3×3 입력 픽셀"></div>
+<div class="line" style="margin-top:14px"><label for="band">표시 밴드</label><select id="band"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+<p class="note" id="info"></p></div><div><small>MODEL SCORES</small><div id="scores"></div></div></div>
+<div id="result" aria-live="polite"></div>
+<p class="note">숫자는 선택한 밴드의 원시 픽셀값(DN)입니다. 밝기는 패치 안의 최솟값과 최댓값에 맞춰 표시합니다. 밴드 선택은 화면에만 적용되며 모델은 항상 네 밴드를 사용합니다. 출력 점수는 별도 보정을 거치지 않았습니다.</p>
+</div></div></section>
+<section><small>02 / ABLATION</small><h2>입력 범위와 분류기의 영향</h2>
+<table><thead><tr><th>입력</th><th>분류기</th><th>정확도</th><th>Macro F1</th></tr></thead><tbody id="metrics"></tbody></table>
+<p>로지스틱 회귀에서도 주변 픽셀을 포함하면 정확도가 1.95%p 높아졌습니다. MLP에서는 2,000건 중 정답이 74건 늘었습니다. 다만 회색토의 정답 수는 379건에서 367건으로 줄었습니다.</p>
+<p class="note">훈련 4,435건의 평균과 표준편차만 사용했습니다. MLP는 은닉층 32개 유닛, ReLU, Adam, 시드 42로 학습했습니다. 3×3 MLP는 최대 400회에 도달해 수렴을 확인하지 못했습니다.</p></section>
+<section><small>03 / ERROR ANALYSIS</small><h2>어떤 토양을 혼동했을까?</h2>
+<p>3×3 MLP는 습윤 회색토 211건 중 137건을 맞혔습니다. 40건은 고습 회색토로, 30건은 회색토로 분류했습니다. 수분 수준이 다른 세 클래스의 구분이 주요 오차 원인이었습니다.</p>
+<div class="box"><div class="line"><b id="cmTitle"></b><span class="note">행은 실제값 · 열은 예측값</span></div><table id="matrix" aria-label="선택한 모델의 혼동행렬"></table>
+<p class="note" id="legend"></p></div>
+<p>기존 분할을 그대로 사용했고 학습·시험 사이에 완전히 같은 36개 입력값을 가진 패치는 없었습니다. 위치 정보가 없어 인접 패치의 공간 중복은 확인할 수 없습니다. 다른 지역이나 시기의 성능은 별도 검증이 필요합니다.</p></section>
+<footer>자료 제공 A. Srinivasan (1993), <a href="https://doi.org/10.24432/C55887">Statlog (Landsat Satellite), UCI</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>원본 시험 분할의 수치를 3×3 격자로 재배열하고 한국어 클래스명을 적용했습니다. <a href="../landsat-lake.html">천지 결빙 연구 보기 →</a></footer></main></body></html>

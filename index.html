@@ -174,7 +174,11 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
 #awards .xp-role{margin:0}
 @media(max-width:800px){:is(#experience,#education,#awards) .xp{grid-template-columns:minmax(0,1fr);row-gap:7px;align-items:start}}
 
-#experience .career-detail{margin-top:14px}
+#experience .career-detail{margin-top:12px}
+#experience .duties{display:grid;gap:.38rem;list-style:disc outside;padding:0 0 0 1.12rem;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+#experience .duties li{display:list-item;padding-left:.18rem}
+#experience .duties li::marker{font-size:.72em;color:var(--accent)}
+#experience .career-detail .duties{margin:0;gap:.22rem}
 #experience .career-detail summary{display:inline-flex;gap:8px;align-items:center;list-style:none;cursor:pointer;color:var(--text);font:500 .9rem var(--font-body);padding:8px 0}
 #experience .career-detail summary::-webkit-details-marker{display:none}
 #experience .career-detail summary:hover,#experience .career-detail summary span{color:var(--accent)}
@@ -374,47 +378,47 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
 <p class="xp-when"><time datetime="2026-07">2026.07</time> <span>—</span> Present</p>
 <div class="xp-body">
 <h3>NaraSpace Technology</h3><p class="xp-role">Satellite Operations · 위성운용팀</p>
-<p class="xp-text">위성 관제 및 미션 스케줄 관리, 촬영 범위 검증, Python·SQL 기반 운용 데이터 처리 자동화</p>
+<ul class="duties xp-text"><li>위성 관제 및 미션 스케줄 관리</li><li>위성 촬영 범위 예측 및 영상 정합을 통한 위치 편차 분석</li><li>Python·SQL 기반 운용 데이터 검증 및 리포트 자동화</li></ul>
 <details class="career-detail"><summary>세부 업무 <span aria-hidden="true">＋</span></summary>
-<dl><dt>위성 운용 및 촬영 검증</dt><dd>위성의 위치·자세와 센서 시야각으로 촬영 범위를 예측하고 수신 영상과 기준 지도를 정합해 위치 편차를 분석했습니다.</dd>
-<dt>SQL 데이터 관리</dt><dd>여러 시스템과 파일에 분산된 위성·프로젝트 운영 데이터를 조회하고 분석 용도에 맞춰 정제했습니다. 공통 항목과 형식을 표준화하고 누락·중복·형식 오류 검증 기준을 정리해 반복 분석에 활용했습니다.</dd>
-<dt>데이터 처리 자동화</dt><dd>반복되는 취합·전처리·검증 절차를 분석해 Python과 SQL로 추출·가공 작업을 자동화했습니다. 수작업 누락과 입력 오류를 줄이고 분석 결과와 업무 현황을 표준 양식으로 출력하도록 구현했습니다.</dd>
-<dt>생성형 AI 활용</dt><dd>반복되는 데이터 분류·검색·문서 확인 업무의 AI 적용 가능성을 검토했습니다. 기존 데이터 구조와 업무 기준에 맞춰 생성형 AI 기능을 구현하고 원본 대조로 확인한 오류 사례를 반영해 적용 기준을 보완했습니다.</dd></dl></details>
+<dl><dt>위성 운용 및 촬영 검증</dt><dd><ul class="duties "><li>위성 위치·자세 및 센서 시야각(FOV) 기반 촬영 영역 예측</li><li>수신 영상과 기준 지도 간 정합을 통한 위치 편차 산출</li></ul></dd>
+<dt>SQL 데이터 관리</dt><dd><ul class="duties "><li>SQL 기반 위성·프로젝트 운용 데이터 조회 및 분석용 데이터 정제</li><li>시스템별 데이터 항목·형식 표준화 및 결측·중복·형식 오류 검증 기준 수립</li></ul></dd>
+<dt>데이터 처리 자동화</dt><dd><ul class="duties "><li>Python·SQL 기반 데이터 추출·전처리·검증 자동화</li><li>수작업 누락 및 입력 오류 감소를 위한 처리 절차 표준화</li><li>분석 결과 및 업무 현황 리포트 자동 생성</li></ul></dd>
+<dt>생성형 AI 활용</dt><dd><ul class="duties "><li>데이터 분류·검색·문서 검토 업무의 생성형 AI 적용 가능성 평가</li><li>운용 데이터 구조 및 업무 기준에 따른 생성형 AI 기능 구현</li><li>원본 대조를 통한 오류 사례 분석 및 적용 기준 보완</li></ul></dd></dl></details>
 <div class="refs"><a href="orbital-footprint.html">Sat Footprint 촬영 검증 →</a><a href="research.html#sat">위치 오차 분석 →</a></div>
 </div></article>
 <article class="xp" id="work-deepauto">
 <p class="xp-when"><time datetime="2026-05">2026.05</time> <span>—</span> <time datetime="2026-06">2026.06</time></p>
 <div class="xp-body">
 <h3>DeepAuto.ai</h3><p class="xp-role">Agent AI Engineer · 인턴</p>
-<p class="xp-text">플랜트 GAD 도면 판독 및 VLM 학습 데이터 구축, Vessel·Nozzle 정보 추출 오류 분석과 프롬프트 개선</p>
+<ul class="duties xp-text"><li>플랜트 GAD 도면 판독 및 VLM 학습 데이터 구축</li><li>Vessel·Nozzle 정보 추출을 위한 VLM·LLM 개발 참여</li><li>추출 오류 유형 분석 및 프롬프트 개선</li></ul>
 <details class="career-detail"><summary>세부 업무 <span aria-hidden="true">＋</span></summary>
-<dl><dt>도면 판독과 추출 항목 정의</dt><dd>Vessel과 배관 접속부의 Nozzle 위치·치수·방향·각도를 판독했습니다. 도면 본문과 치수선, Nozzle Table의 대응 관계를 기준으로 추출할 항목을 정의했습니다.</dd>
-<dt>VLM 학습 데이터 구축</dt><dd>도면 PDF를 수집·정제하고 추출 대상 영역을 지정해 학습 데이터를 제작했습니다. 도면별 표기 방식과 예외 사례를 분류하고 정답 데이터를 검수했습니다.</dd>
-<dt>모델 오류 분석과 재검증</dt><dd>모델 출력과 원본 도면을 대조해 누락과 오인식 원인을 분석했습니다. 오류 유형별로 학습 데이터와 프롬프트를 보완한 뒤 모델을 재검증하고, 추출값을 디지털 트윈에 활용할 수 있는 정형 데이터로 변환했습니다.</dd></dl></details>
+<dl><dt>도면 판독과 추출 항목 정의</dt><dd><ul class="duties "><li>Vessel과 배관 접속부의 Nozzle 위치·치수·방향·각도 판독</li><li>도면 본문·치수선·Nozzle Table 간 대응 관계에 따른 추출 항목 정의</li></ul></dd>
+<dt>VLM 학습 데이터 구축</dt><dd><ul class="duties "><li>GAD 도면 PDF 수집·정제 및 관심 영역(ROI) 지정</li><li>도면별 표기 방식과 예외 사례 분류 및 정답 데이터 검수</li></ul></dd>
+<dt>모델 오류 분석과 재검증</dt><dd><ul class="duties "><li>VLM·LLM 추출값과 원본 도면 대조를 통한 누락·오인식 원인 분석</li><li>오류 유형별 학습 데이터·프롬프트 보완 및 모델 재검증</li><li>디지털 트윈 연동을 위한 추출 결과 정형화</li></ul></dd></dl></details>
 
 </div></article>
 <article class="xp" id="work-gm">
 <p class="xp-when"><time datetime="2026-01-05">2026.01.05</time> <span>—</span> <time datetime="2026-03-13">2026.03.13</time></p>
 <div class="xp-body">
 <h3>General Motors Technical Center Korea (GMTCK)</h3><p class="xp-role">Engineering Operations · PLM Team · 인턴</p>
-<p class="xp-text">Teamcenter 기반 차량 BOM 및 설계 변경 검토. Python으로 TKV 사양 조합 검증을 자동화해 동일 범위 검증 시간 <strong>56.67% 단축</strong></p>
+<ul class="duties xp-text"><li>Siemens Teamcenter 기반 Engineering BOM 관리 및 설계 변경 검토</li><li>Python 기반 TKV 사양 조합 검증 자동화로 검증 시간 <strong>56.67% 단축</strong></li><li>Power Automate 기반 협력사 요청·승인 워크플로 구축</li></ul>
 <details class="career-detail"><summary>세부 업무 <span aria-hidden="true">＋</span></summary>
-<dl><dt>글로벌 차량 BOM 관리</dt><dd>Siemens Teamcenter에서 MPL(Engineering BOM)을 운영했습니다. Drawing·VDS를 기준으로 품번, 사양, 옵션 코드와 Assembly 구조를 검토하고 ECR·E-merge·gmLogic으로 설계 변경 이력과 Part Usage를 추적했습니다.</dd>
-<dt>설계 변경 영향 검증</dt><dd>사양 누락, 중복 적용, No Usage Part, 옵션 조건 충돌을 검증했습니다. 변경 버전과 적용 조건에 따라 후속 차량 제작과 검증에 미치는 영향을 추적했습니다.</dd>
-<dt>S&O 기반 TKV 검증 자동화</dt><dd>트림·구동 방식·시장별 S&O 조합과 Variant Rule을 분석해 Family·Requires·Excludes 규칙을 Python으로 구현했습니다. Brand Header와 Variant 영역을 자동 탐지하고 오류 원인을 기록하도록 개발했습니다.</dd>
-<dt>협력사 승인 절차 개선</dt><dd>Supplier Part·Vehicle Access 요청 누락 및 승인 지연 원인을 분석했습니다. Modern SharePoint·Power Automate·Teams로 요청 등록, 승인 알림, 처리 상태 갱신을 자동화하고 절차와 담당자를 안내하는 AI Agent 프로토타입을 구현했습니다.</dd></dl></details>
+<dl><dt>글로벌 차량 BOM 관리</dt><dd><ul class="duties "><li>Siemens Teamcenter 기반 MPL(Engineering BOM) 운영</li><li>Drawing·VDS 기준 품번·사양·옵션 코드 및 Assembly 구조 검토</li><li>ECR·E-merge·gmLogic 기반 설계 변경 이력 및 Part Usage 추적</li></ul></dd>
+<dt>설계 변경 영향 검증</dt><dd><ul class="duties "><li>사양 누락·중복 적용, No Usage Part 및 옵션 조건 충돌 검증</li><li>변경 버전과 적용 조건에 따른 후속 차량 제작·검증 영향 분석</li></ul></dd>
+<dt>S&O 기반 TKV 검증 자동화</dt><dd><ul class="duties "><li>트림·구동 방식·시장별 S&amp;O 조합 및 Variant Rule 분석</li><li>Family·Requires·Excludes 규칙을 반영한 Python 검증 로직 구현</li><li>Brand Header·Variant 영역 자동 탐지 및 오류 원인 기록</li></ul></dd>
+<dt>협력사 승인 절차 개선</dt><dd><ul class="duties "><li>Supplier Part·Vehicle Access 요청 누락 및 승인 지연 원인 분석</li><li>Modern SharePoint·Power Automate·Teams 연동을 통한 요청 등록·승인 알림·처리 상태 갱신 자동화</li><li>업무 절차 및 담당자 안내용 AI Agent 프로토타입 구현</li></ul></dd></dl></details>
 <div class="refs"><a href="vehicle-validation.html">사양 검증 로직과 대시보드 →</a></div>
 </div></article>
 <article class="xp" id="work-mindforge">
 <p class="xp-when"><time datetime="2024-01-02">2024.01.02</time> <span>—</span> <time datetime="2024-02-28">2024.02.28</time></p>
 <div class="xp-body">
 <h3>MindForge Inc.</h3><p class="xp-role">인공지능연구소 · 인턴</p>
-<p class="xp-text">YOLO 기반 생두 결점 탐지 모델 학습 및 피더 구조 개선 참여. 원두 낙하 속도 <strong>15% 향상</strong>, 막힘 오류율 <strong>25% → 5.5%</strong></p>
+<ul class="duties xp-text"><li>YOLO 기반 생두 결점 탐지 모델 학습 및 오탐·미탐 분석</li><li>피더 구조 개선 참여로 원두 낙하 속도 <strong>15% 향상</strong>, 막힘 오류율 <strong>25% → 5.5%</strong></li><li>TwinLiteNet 학습 환경 구축 및 단안 거리 추정 연구 지원</li></ul>
 <details class="career-detail"><summary>세부 업무 <span aria-hidden="true">＋</span></summary>
-<dl><dt>원두 자동 선별 AI</dt><dd>원두의 종류·크기·색상·결점 유형별 판정 기준을 정의했습니다. 촬영 각도와 조명을 고려해 이미지를 수집·정제하고 클래스별 라벨과 학습·검증 세트를 구축했습니다. YOLO 모델의 오탐·미탐을 분석해 데이터 불균형과 라벨 오류를 보완했습니다.</dd>
-<dt>설비 설계와 공정 개선</dt><dd>SolidWorks로 컨베이어·피더 구조 설계를 지원하고 AI 모델 결과와 설비 작동 데이터를 함께 분석해 피더 구조를 개선했습니다.</dd>
-<dt>실험 리포트 자동화</dt><dd>AI 성능, 원두 투입량, 선별 속도와 오류율을 SQL로 연동했습니다. 실험 조건별 결과를 자동 집계하는 표준 리포트를 구축해 모델과 하드웨어 개선 효과를 함께 비교했습니다.</dd>
-<dt>단안 카메라 거리 추정 연구</dt><dd>BDD100K 전처리와 TwinLiteNet 학습 환경 구축을 담당하고 차선 분할 및 조감도 투영 비교 실험과 결과 시각화를 지원했습니다.</dd></dl></details>
+<dl><dt>원두 자동 선별 AI</dt><dd><ul class="duties "><li>생두 종류·크기·색상·결점 유형별 판정 기준 정의</li><li>촬영 각도·조명을 고려한 이미지 수집·정제 및 클래스별 라벨링</li><li>학습·검증 데이터셋 구축 및 YOLO 객체 탐지 모델 학습</li><li>오탐·미탐 분석을 통한 클래스 불균형 및 라벨 오류 보완</li></ul></dd>
+<dt>설비 설계와 공정 개선</dt><dd><ul class="duties "><li>SolidWorks 기반 컨베이어·피더 구조 설계 지원</li><li>모델 출력과 설비 작동 데이터의 비교 분석을 통한 피더 구조 개선</li></ul></dd>
+<dt>실험 리포트 자동화</dt><dd><ul class="duties "><li>모델 성능·투입량·선별 속도·오류율 데이터의 SQL 연동</li><li>모델 및 설비 개선 효과 비교를 위한 실험 조건별 집계 리포트 자동화</li></ul></dd>
+<dt>단안 카메라 거리 추정 연구</dt><dd><ul class="duties "><li>BDD100K 데이터 전처리 및 TwinLiteNet 학습 환경 구축</li><li>차선 분할 및 조감도(BEV) 투영 비교 실험과 결과 시각화 지원</li></ul></dd></dl></details>
 <div class="refs"><a href="bean-inspection.html">원두 자동 선별 →</a><a href="road-segmentation.html">단안 거리 추정 연구 →</a></div>
 </div></article></section><section class="sec" id="study">
 <header class="sec-head"><h2>Study</h2></header>
@@ -427,7 +431,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
 </section><section class="sec" id="education"><header class="sec-head"><h2>Education</h2></header>
 <article class="xp"><p class="xp-when"><time datetime="2020-03">2020.03</time> — <time datetime="2025-08">2025.08</time></p><div class="xp-body"><h3>서울시립대학교</h3><p class="xp-role">B.S.</p><p class="xp-text">주전공 기계정보공학　·　부전공 공간정보공학</p></div></article><article class="xp" id="work-orbit"><p class="xp-when"><time datetime="2025-03">2025.03</time> — <time datetime="2025-06">2025.06</time></p><div class="xp-body"><h3>연세대학교 천문우주학과</h3><p class="xp-role">학부 연구 인턴 · 지도교수 조한철</p><p class="xp-text">이체 궤도 운동 및 쿼터니언 기반 자세 제어 시뮬레이션</p></div></article><article class="xp"><p class="xp-when"><time datetime="2023-07">2023.07</time> — <time datetime="2023-08">2023.08</time></p><div class="xp-body"><h3>서울시립대학교 공간정보공학과 원격탐사 연구실</h3><p class="xp-role">학부 연구 인턴 · 지도교수 정형섭</p><p class="xp-text">Landsat 영상 전처리 및 백두산 천지 결빙 분석용 학습 데이터 구축</p></div></article>
 </section><section class="sec" id="awards"><header class="sec-head"><h2>Awards</h2></header>
-<article class="xp"><p class="xp-when">2026</p><div class="xp-body"><h3>GMTCK</h3><p class="xp-role">인턴 우수 프로젝트 선정</p></div></article><article class="xp"><p class="xp-when">2023</p><div class="xp-body"><h3>전국 자율주행 로봇 레이스</h3><p class="xp-role">전국 1위</p></div></article><article class="xp"><p class="xp-when">2023</p><div class="xp-body"><h3>LH 국토도시데이터 공모전</h3><p class="xp-role">3위</p></div></article><article class="xp"><p class="xp-when">2022</p><div class="xp-body"><h3>Urban Map Archiving</h3><p class="xp-role">1위</p></div></article></section></main>
+<article class="xp"><p class="xp-when">2023</p><div class="xp-body"><h3>전국 자율주행 로봇 레이스</h3><p class="xp-role">전국 1위</p></div></article><article class="xp"><p class="xp-when">2023</p><div class="xp-body"><h3>LH 국토도시데이터 공모전</h3><p class="xp-role">3위</p></div></article><article class="xp"><p class="xp-when">2022</p><div class="xp-body"><h3>Urban Map Archiving</h3><p class="xp-role">1위</p></div></article></section></main>
 
   <footer style="border-top:1px solid var(--line);padding:24px 6vw">
     <div class="footer-inner">

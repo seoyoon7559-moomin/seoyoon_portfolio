@@ -43,7 +43,7 @@ document.querySelectorAll('.case figure img').forEach(img => {
    prev.href=list.getAttribute('href');
    setBackIcon(prev);
  }
- const titles={'xycar.html':'Xycar 횡단보도 인식 및 갈림길 주행 제어','bean-inspection.html':'YOLO 기반 생두 결점 탐지 및 선별 공정 개선'};
+ const titles={'xycar.html':'컴퓨터 비전 기반 자율주행 로봇 설계','bean-inspection.html':'YOLO 기반 생두 결점 탐지 및 선별 공정 개선'};
  document.querySelectorAll('.pager a').forEach(link=>{
    const title=titles[link.getAttribute('href')];
    const label=link.querySelector('small');

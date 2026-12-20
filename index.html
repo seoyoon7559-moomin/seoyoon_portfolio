@@ -415,20 +415,30 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
 <header class="sec-head"><h2>Study</h2></header>
 <div id="lessons"><div class="study-stage" id="study-1"><h3><small>01　Coursework</small>공간정보공학 교과 학습</h3><details><summary><span>GIS</span><strong>지리정보시스템</strong><em>QGIS · ArcGIS를 활용한 공간 데이터 처리와 주제도 제작</em></summary><div class="study-text"><dl><dt>공간 데이터</dt><dd>좌표계와 공간 해상도에 따른 위치 표현의 차이, 벡터·래스터 자료의 분석 단위 구분</dd><dt>지도 해석</dt><dd>관측 지점과 분석 구역 경계 중첩, 속성값의 공간 분포 시각화. 구역의 크기와 경계 설정에 따른 집계 결과 차이 검토</dd></dl></div></details><details id="spatial-mining"><summary><span>Spatial Data Mining</span><strong>공간빅데이터마이닝</strong><em>R 기반 서울 아파트 매매가 공간회귀 · 고시원 입지 밀도 분석 · 예측 모델 5종 비교</em></summary>
 <div class="study-text">
-<small>Lab 01　공간적 자기상관과 점 패턴 분석 · 2024년 2학기</small>
-<dl><dt>지역별 가격 차이</dt><dd>서울 아파트 단위면적당 매매가의 강남권·비강남권 평균 차이 검정. 일원분산분석과 사후검정으로 권역별 가격 차이 비교</dd>
+<small>서울 아파트 가격의 공간 군집 분석</small>
+<dl><dt>학습 이론</dt><dd>집단 간 평균 차이를 검정하는 t 검정·분산분석과 위치 간 유사성을 측정하는 공간적 자기상관의 차이 학습. 전역 Moran’s I로 전체 분포를 요약하고 국지 통계량으로 군집 위치를 식별하는 원리</dd><dt>지역별 가격 차이</dt><dd>서울 아파트 단위면적당 매매가의 강남권·비강남권 평균 차이 검정. 일원분산분석과 사후검정으로 권역별 가격 차이 비교</dd>
 <dt>공간 군집</dt><dd>경계선 또는 꼭짓점을 공유하는 지역을 이웃으로 정의하는 Queen 방식으로 공간가중행렬 구성 후 행 표준화. 매매가의 전역 Moran’s I는 <b>0.82</b>로, 유사한 가격대의 지역이 인접하는 경향 확인</dd>
 <dt>국지적 분포</dt><dd>Local Moran’s I와 Getis–Ord Gi*로 가격 군집과 핫스폿 분석. 서울 중부·강남 일대의 고가 군집과 북부·서남권 일부의 저가 군집을 지도화</dd>
-<dt>커널 밀도 추정</dt><dd>2010년까지 개업한 서울 고시원과 2011년 이후 개업한 고시원의 입지 분포 비교. 이후 개업군에 0.5·1·1.5·2 km의 대역폭을 적용해 국지적 밀집 구간과 도시 전반의 분포를 함께 식별할 수 있는 <b>1 km</b> 채택</dd></dl>
-<small>Lab 02　서울 아파트 매매가의 공간회귀와 예측</small>
-<dl><dt>분석 변수</dt><dd>2017~2018년 아파트 단위면적당 평균 실거래가를 목표변수로 설정. 특목·자립고 진학 비율, 아파트 노후 연수, 지하철역 접근성을 설명변수로 사용</dd>
+</dl><small>서울 고시원 개업 시기별 입지 분포 비교</small><dl><dt>커널 밀도 추정</dt><dd>개별 지점의 영향력을 거리별로 가중해 연속적인 밀도면으로 변환하는 원리 학습. 대역폭이 커질수록 밀도면이 평활화되어 작은 군집이 합쳐지는 현상 검토</dd><dt>대역폭 선정</dt><dd>2010년까지 개업한 서울 고시원과 2011년 이후 개업한 고시원의 입지 분포 비교. 이후 개업군에 0.5·1·1.5·2 km의 대역폭을 적용해 국지적 밀집 구간과 도시 전반의 분포를 함께 식별할 수 있는 <b>1 km</b> 채택</dd></dl>
+<small>서울 아파트 매매가의 공간 의존성과 지역별 가격 요인 분석</small>
+<dl><dt>공간회귀 이론</dt><dd>인접 지역의 가격을 설명변수로 반영하는 공간지체모형과 오차 간 공간 의존성을 반영하는 공간오차모형의 차이 학습. 위치별 회귀계수를 추정하는 GWR로 공간적 이질성 해석</dd><dt>분석 변수</dt><dd>2017~2018년 아파트 단위면적당 평균 실거래가를 목표변수로 설정. 특목·자립고 진학 비율, 아파트 노후 연수, 지하철역 접근성을 설명변수로 사용</dd>
 <dt>잔차 진단</dt><dd>일반 선형회귀(OLS) 잔차에서 강한 양의 공간적 자기상관 확인. 라그랑주 승수 검정으로 공간지체·공간오차 모형을 비교한 뒤, 이웃 지역의 가격을 반영하는 공간지체모형(SLM) 적용</dd>
 <dt>모형 비교</dt><dd>잔차 Moran’s I가 <b>0.7715 → 0.0337</b>로 감소. SLM 잔차에 대한 999회 순열검정에서 p = 0.099로 유의수준 5%에서 공간적 자기상관이 유의하지 않음</dd>
 <dt>지리가중회귀</dt><dd>가우시안 커널 기반 GWR로 노후 연수와 지하철역 접근성의 지역별 회귀계수를 지도화. 강남구·서초구를 중심으로 전역 모형의 단일 계수와 지역별 추정치 비교</dd></dl>
+<small>R 기반 아파트 가격 예측 모델 5종 비교</small><dl><dt>학습 이론</dt><dd>여러 트리의 예측을 평균하는 배깅, 분할마다 변수 후보를 무작위로 선택하는 랜덤 포레스트, 앞선 모델의 오차를 순차적으로 보완하는 부스팅의 학습 방식 비교</dd><dt>모델 평가</dt><dd>단일 회귀 나무와 세 가지 앙상블 모델, 서포트 벡터 회귀를 동일한 데이터 분할로 평가. 큰 예측 오차에 더 높은 가중치를 두는 평균제곱근오차(RMSE)로 성능 비교</dd></dl>
 <small>검정 데이터 RMSE · 만원/㎡ · 낮을수록 우수</small>
 <table style="width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:12px 0"><thead><tr><th style="text-align:left">예측 모델</th><th style="text-align:right">RMSE</th></tr></thead><tbody><tr style="border-top:1px solid var(--line);color:var(--accent);font-weight:600"><th scope="row" style="text-align:left;padding:8px 0;font-weight:inherit">배깅</th><td style="text-align:right">218.318</td></tr><tr style="border-top:1px solid var(--line);"><th scope="row" style="text-align:left;padding:8px 0;font-weight:inherit">부스팅</th><td style="text-align:right">219.693</td></tr><tr style="border-top:1px solid var(--line);"><th scope="row" style="text-align:left;padding:8px 0;font-weight:inherit">랜덤 포레스트</th><td style="text-align:right">219.802</td></tr><tr style="border-top:1px solid var(--line);"><th scope="row" style="text-align:left;padding:8px 0;font-weight:inherit">서포트 벡터 머신</th><td style="text-align:right">234.967</td></tr><tr style="border-top:1px solid var(--line);"><th scope="row" style="text-align:left;padding:8px 0;font-weight:inherit">회귀 나무</th><td style="text-align:right">244.898</td></tr></tbody></table>
 <p>관측치 250개를 무작위로 추출해 학습하고 나머지 자료로 평가. 동일한 검정 표본에서 배깅의 RMSE가 가장 낮았으며 부스팅과의 차이는 1.375만원/㎡. 새로운 지역에 대한 일반화 성능은 공간 단위로 분리한 검증이 추가로 필요</p>
-</div></details><details><summary><span>Remote Sensing</span><strong>원격탐사</strong><em>광학·열적외선·SAR 관측 원리와 위성영상 보정</em></summary><div class="study-text"><dl><dt>센서별 관측량</dt><dd>가시광·근적외선 반사율, 열적외선 복사량, SAR 후방산란의 물리적 의미 비교</dd><dt>영상 보정</dt><dd>지상기준점(GCP)을 이용한 어파인 변환과 독립 검사점(CP)을 이용한 위치 오차 평가. 대기 보정과 기하 보정의 목적 구분</dd><dt>시계열 분석</dt><dd>영상 모자이크·관심 영역 추출 및 시기별 영상 차분. 위치 불일치로 지표 경계에서 발생하는 변화 오탐 검토</dd></dl><div class="links"><a href="landsat-lake.html">연구 적용 사례 →</a></div></div></details><details id="spatial-dl"><summary><span>Spatial Deep Learning</span><strong>공간정보 딥러닝</strong><em>퍼셉트론과 신경망 학습 원리부터 위성영상의 지표 분류와 픽셀 단위 분할까지</em></summary>
+</div></details><details id="remote-sensing"><summary><span>Remote Sensing</span><strong>원격탐사</strong><em>센서별 관측 원리 · Python 및 ER Mapper 기반 영상 보정 · 시계열 변화 탐지</em></summary><div class="study-text">
+<small>센서별 관측 원리와 영상 해석</small><dl><dt>다분광 영상</dt><dd>파장에 따라 식생·수체·토양의 반사율이 달라지는 원리 학습. 가시광과 근적외선 밴드 조합에 따른 지표 구분 특성 비교</dd><dt>열적외선</dt><dd>물체의 온도와 방사율이 열복사량에 미치는 영향 분석. 센서에 도달한 복사휘도에서 산출한 밝기온도와 실제 지표면 온도의 차이 해석</dd><dt>레이더·SAR</dt><dd>능동형 센서의 마이크로파 송수신 원리와 지표 거칠기·수분에 따른 후방산란 특성 학습. 합성개구에 의한 방위 방향 해상도 향상과 스페클 발생 원리 검토</dd></dl>
+
+<small>위성영상의 통계 분석과 대기보정 실습</small><dl><dt>영상 통계·필터링</dt><dd>밴드별 히스토그램과 평균·표준편차를 이용한 화소값 분포 분석. 합성곱 마스크에 따른 평활화와 경계 강조 효과 비교</dd><dt>복사휘도 변환</dt><dd>Python으로 Landsat 밴드와 메타데이터를 읽고 밴드별 보정 계수를 적용해 디지털 화소값(DN)을 센서 복사휘도로 변환하는 절차 실습</dd><dt>대기 영향 분석</dt><dd>태양 고도와 일사량을 반영한 겉보기 반사율(AR) 산출 및 암화소를 이용해 대기 산란 성분을 추정·제거하는 DOS 기법 비교</dd></dl>
+
+<small>영상 좌표 보정과 시기별 변화 탐지</small><dl><dt>기하보정</dt><dd>ER Mapper에서 지상기준점(GCP)으로 영상 좌표와 지도 좌표 사이의 어파인 변환식을 추정하고 독립 검사점(CP)에서 위치 오차를 평가하는 절차 실습</dd><dt>공간 범위 통일</dt><dd>최근린·양선형 내삽에 따른 화소값 변화 비교. 인접 영상 모자이크와 관심 영역 클리핑을 통한 분석 범위 설정</dd><dt>차분영상 제작</dt><dd>두 시기의 비율 영상(Ratio Map)을 밴드로 통합한 뒤 Band Math로 차이 계산. 임계값을 적용해 변화 후보를 마스크로 추출하고 원영상에 중첩해 위치 확인</dd></dl>
+
+<small>연구 적용 · 백두산 천지 결빙 모니터링</small><dl><dt>영상 선별</dt><dd>Landsat 7·8 겨울 영상의 줄무늬 보정 및 구름·결측 영향 검토. 촬영일별로 천지 주변 200 × 200 픽셀 영역 추출</dd><dt>분할 데이터 구축</dt><dd>분광 지수로 융해 후보를 좁힌 뒤 수작업으로 영역 라벨 작성. RGB와 근적외선 영상을 분리 입력하는 이중 인코더 U-Net용 학습 자료 구성</dd></dl>
+
+<div class="links"><a href="landsat-lake.html">백두산 천지 연구의 전처리와 라벨 구축 과정 →</a></div></div></details><details id="spatial-dl"><summary><span>Spatial Deep Learning</span><strong>공간정보 딥러닝</strong><em>퍼셉트론과 신경망 학습 원리부터 위성영상의 지표 분류와 픽셀 단위 분할까지</em></summary>
 <div class="study-text">
 <small>01　신경망의 구조와 학습</small>
 <dl><dt>퍼셉트론</dt><dd>가중치와 편향에 따른 결정 경계 변화 분석. 단일 직선으로 분리할 수 없는 XOR 문제를 NAND·OR·AND 게이트의 다층 조합으로 해결하는 원리</dd>

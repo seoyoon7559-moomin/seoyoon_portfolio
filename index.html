@@ -162,8 +162,18 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
 #experience .xp-body{min-width:0;word-break:keep-all;overflow-wrap:anywhere}
 #experience .xp-text,#experience .career-detail{max-width:75ch}
 #experience .xp-text strong{color:var(--text);font-weight:600}
-#experience .xp-when{display:flex;gap:4px;flex-wrap:wrap;line-height:1.65;color:var(--text-dim);font-size:.78rem}
-#experience .xp-when time{white-space:nowrap}
+
+:is(#experience,#education,#awards) .xp{grid-template-columns:14rem minmax(0,1fr);column-gap:clamp(24px,4vw,64px);align-items:first baseline}
+:is(#experience,#education,#awards) .xp-when{white-space:nowrap;padding:0;margin:0;line-height:1.5;font:500 .84rem/1.5 var(--font-mono);font-variant-numeric:tabular-nums;color:var(--text-dim)}
+:is(#experience,#education,#awards) .xp-body h3{font-size:clamp(1.16rem,1.7vw,1.5rem);line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+#education .xp-text{margin-top:.35rem;word-break:keep-all}
+#education .xp{padding-block:24px}
+#awards .xp{padding-block:18px}
+#awards .xp-body{display:flex;align-items:baseline;justify-content:space-between;gap:6px 20px;flex-wrap:wrap}
+#awards .xp-body h3{font-size:1.05rem}
+#awards .xp-role{margin:0}
+@media(max-width:800px){:is(#experience,#education,#awards) .xp{grid-template-columns:minmax(0,1fr);row-gap:7px;align-items:start}}
+
 #experience .career-detail{margin-top:14px}
 #experience .career-detail summary{display:inline-flex;gap:8px;align-items:center;list-style:none;cursor:pointer;color:var(--text);font:500 .9rem var(--font-body);padding:8px 0}
 #experience .career-detail summary::-webkit-details-marker{display:none}
@@ -364,7 +374,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
 <p class="xp-when"><time datetime="2026-07">2026.07</time> <span>—</span> Present</p>
 <div class="xp-body">
 <h3>NaraSpace Technology</h3><p class="xp-role">Satellite Operations · 위성운용팀</p>
-<p class="xp-text">위성 관제와 미션 스케줄링을 담당하고, 촬영 범위 검증 도구와 Python·SQL 기반 운용 데이터 처리 자동화 도구를 개발했습니다.</p>
+<p class="xp-text">위성 관제 및 미션 스케줄 관리, 촬영 범위 검증, Python·SQL 기반 운용 데이터 처리 자동화</p>
 <details class="career-detail"><summary>세부 업무 <span aria-hidden="true">＋</span></summary>
 <dl><dt>위성 운용 및 촬영 검증</dt><dd>위성의 위치·자세와 센서 시야각으로 촬영 범위를 예측하고 수신 영상과 기준 지도를 정합해 위치 편차를 분석했습니다.</dd>
 <dt>SQL 데이터 관리</dt><dd>여러 시스템과 파일에 분산된 위성·프로젝트 운영 데이터를 조회하고 분석 용도에 맞춰 정제했습니다. 공통 항목과 형식을 표준화하고 누락·중복·형식 오류 검증 기준을 정리해 반복 분석에 활용했습니다.</dd>
@@ -376,7 +386,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
 <p class="xp-when"><time datetime="2026-05">2026.05</time> <span>—</span> <time datetime="2026-06">2026.06</time></p>
 <div class="xp-body">
 <h3>DeepAuto.ai</h3><p class="xp-role">Agent AI Engineer · 인턴</p>
-<p class="xp-text">플랜트 장비 GAD 도면에서 Vessel과 Nozzle 정보를 추출하는 VLM·LLM 개발에 참여했습니다. 학습 데이터 제작부터 추출 오류 분석과 재검증까지 담당했습니다.</p>
+<p class="xp-text">플랜트 GAD 도면 판독 및 VLM 학습 데이터 구축, Vessel·Nozzle 정보 추출 오류 분석과 프롬프트 개선</p>
 <details class="career-detail"><summary>세부 업무 <span aria-hidden="true">＋</span></summary>
 <dl><dt>도면 판독과 추출 항목 정의</dt><dd>Vessel과 배관 접속부의 Nozzle 위치·치수·방향·각도를 판독했습니다. 도면 본문과 치수선, Nozzle Table의 대응 관계를 기준으로 추출할 항목을 정의했습니다.</dd>
 <dt>VLM 학습 데이터 구축</dt><dd>도면 PDF를 수집·정제하고 추출 대상 영역을 지정해 학습 데이터를 제작했습니다. 도면별 표기 방식과 예외 사례를 분류하고 정답 데이터를 검수했습니다.</dd>
@@ -387,7 +397,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
 <p class="xp-when"><time datetime="2026-01-05">2026.01.05</time> <span>—</span> <time datetime="2026-03-13">2026.03.13</time></p>
 <div class="xp-body">
 <h3>General Motors Technical Center Korea (GMTCK)</h3><p class="xp-role">Engineering Operations · PLM Team · 인턴</p>
-<p class="xp-text">글로벌 차량 설계 변경과 BOM을 관리하고 Python으로 TKV 사양 조합 검증을 자동화했습니다. 동일 범위의 검증 시간을 <strong>56.67% 단축</strong>해 인턴 우수 프로젝트로 선정됐습니다.</p>
+<p class="xp-text">Teamcenter 기반 차량 BOM 및 설계 변경 검토. Python으로 TKV 사양 조합 검증을 자동화해 동일 범위 검증 시간 <strong>56.67% 단축</strong></p>
 <details class="career-detail"><summary>세부 업무 <span aria-hidden="true">＋</span></summary>
 <dl><dt>글로벌 차량 BOM 관리</dt><dd>Siemens Teamcenter에서 MPL(Engineering BOM)을 운영했습니다. Drawing·VDS를 기준으로 품번, 사양, 옵션 코드와 Assembly 구조를 검토하고 ECR·E-merge·gmLogic으로 설계 변경 이력과 Part Usage를 추적했습니다.</dd>
 <dt>설계 변경 영향 검증</dt><dd>사양 누락, 중복 적용, No Usage Part, 옵션 조건 충돌을 검증했습니다. 변경 버전과 적용 조건에 따라 후속 차량 제작과 검증에 미치는 영향을 추적했습니다.</dd>
@@ -399,7 +409,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
 <p class="xp-when"><time datetime="2024-01-02">2024.01.02</time> <span>—</span> <time datetime="2024-02-28">2024.02.28</time></p>
 <div class="xp-body">
 <h3>MindForge Inc.</h3><p class="xp-role">인공지능연구소 · 인턴</p>
-<p class="xp-text">YOLO 기반 원두 결점 탐지 모델을 학습하고 선별 설비의 피더 구조 개선에 참여했습니다. 원두 낙하 속도는 <strong>15% 향상</strong>됐고 막힘 오류율은 <strong>25%에서 5.5%로 감소</strong>했습니다.</p>
+<p class="xp-text">YOLO 기반 생두 결점 탐지 모델 학습 및 피더 구조 개선 참여. 원두 낙하 속도 <strong>15% 향상</strong>, 막힘 오류율 <strong>25% → 5.5%</strong></p>
 <details class="career-detail"><summary>세부 업무 <span aria-hidden="true">＋</span></summary>
 <dl><dt>원두 자동 선별 AI</dt><dd>원두의 종류·크기·색상·결점 유형별 판정 기준을 정의했습니다. 촬영 각도와 조명을 고려해 이미지를 수집·정제하고 클래스별 라벨과 학습·검증 세트를 구축했습니다. YOLO 모델의 오탐·미탐을 분석해 데이터 불균형과 라벨 오류를 보완했습니다.</dd>
 <dt>설비 설계와 공정 개선</dt><dd>SolidWorks로 컨베이어·피더 구조 설계를 지원하고 AI 모델 결과와 설비 작동 데이터를 함께 분석해 피더 구조를 개선했습니다.</dd>
@@ -414,43 +424,10 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
 <div class="study-stage" id="study-2"><h3><small>02　논문 분석</small>픽셀 단위 분할과 경계 복원</h3><details data-topic="both"><summary><span>Paper Presentation</span><strong>U-Net · Encoder–Decoder & Skip Connections</strong><em>영상 해상도를 줄이며 잃은 경계 정보를 skip connection으로 복원하는 원리 발표</em></summary><div class="study-text"><small>MindForge Inc. · 논문 리뷰 세미나 발표 · 2024.01.03</small><dl><dt>핵심 개념</dt><dd>인코더에서 추출한 특징 맵을 같은 해상도의 디코더 특징 맵과 연결해, 해상도를 낮추는 과정에서 손실된 위치 정보와 객체 경계를 복원하는 원리 분석.</dd><dt>발표</dt><dd>원 논문의 중첩 타일 추론, 경계 반사 패딩, 인접 객체 경계에 가중치를 주는 손실 함수 발표. 별도 LARS 연구에서는 RGB와 NIR을 분리한 Modified U-Net 적용.</dd></dl><div class="paperList"><b>Original Papers</b><a href="https://arxiv.org/abs/1505.04597" target="_blank" rel="noopener noreferrer">U-Net: Convolutional Networks for Biomedical Image Segmentation ↗</a></div><div class="links"><a href="landsat-lake.html">LARS 응용 사례 →</a><a href="study/unet.jpg" target="_blank" rel="noopener noreferrer">발표 슬라이드 모음 ↗</a></div></div></details>
 <details data-topic="both"><summary><span>Paper Review</span><strong>DeepLabv3+ · Hierarchical Multi-Scale Attention · OCRNet</strong><em>같은 장면에서 크기가 다른 물체를 구분하는 세 가지 접근법 비교 · ASPP, scale attention, object context</em></summary><div class="study-text"><small>MindForge Inc. · Semantic Segmentation 논문 리뷰</small><dl><dt>핵심 개념</dt><dd>DeepLabv3+의 Atrous Spatial Pyramid Pooling(ASPP)과 decoder를 통한 경계 복원. Hierarchical Multi-Scale Attention의 해상도별 예측 결합.</dd><dt>논문 분석</dt><dd>OCRNet에서 픽셀과 객체 영역 간 유사도를 활용하는 방식 검토. 세 모델이 문맥 정보를 수집하는 단위를 수용 영역, 영상 해상도, 객체 영역으로 구분해 비교.</dd></dl><div class="paperList"><b>Original Papers</b><a href="https://arxiv.org/abs/1802.02611" target="_blank" rel="noopener noreferrer">Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation ↗</a><a href="https://arxiv.org/abs/2005.10821" target="_blank" rel="noopener noreferrer">Hierarchical Multi-Scale Attention for Semantic Segmentation ↗</a><a href="https://arxiv.org/abs/1909.11065" target="_blank" rel="noopener noreferrer">Segmentation Transformer: Object-Contextual Representations for Semantic Segmentation ↗</a></div><div class="links"></div></div></details></div>
 </div><div class="skills-list"><h3>Tools</h3><p><b>AI 개발</b>Python · PyTorch · TensorFlow · OpenCV · TensorRT · C</p><p><b>공간 분석</b>QGIS · SQL · GeoJSON · Cesium · Orekit · Rugged</p></div>
-</section><section class="sec" id="education">
-      <header class="sec-head">
-        <div><h2>Education</h2></div>
-        
-      </header>
-      <article class="xp">
-        <p class="xp-when"><time datetime="2020-03">2020.03</time> — <time datetime="2025-08">2025.08</time></p>
-        <div class="xp-body">
-          <h3>서울시립대학교</h3>
-          <p class="xp-role">B.S.</p>
-          <p class="xp-text">주전공 : 기계정보공학<br>부전공 : 공간정보공학</p>
-        </div>
-      </article><h3 class="subhead">학부 연구 인턴</h3><article id="work-orbit" class="xp">
-        <p class="xp-when"><time datetime="2025-03">2025.03</time> — <time datetime="2025-06">2025.06</time></p>
-        <div class="xp-body">
-          <h3>연세대학교 · 천문우주학과</h3>
-          <p class="xp-role">학부 연구 인턴 · 지도교수 조한철</p>
-          <p class="xp-text">이체 궤도 운동 및 쿼터니언 기반 자세 제어 시뮬레이션</p>
-          <p class="xp-stack"><span>우주비행역학 · 이체 운동 · 쿼터니언</span></p>
-        </div>
-      </article><article class="xp">
-        <p class="xp-when"><time datetime="2023-07">2023.07</time> — <time datetime="2023-08">2023.08</time></p>
-        <div class="xp-body">
-          <h3>서울시립대학교 · 공간정보공학과 원격탐사 연구실</h3>
-          <p class="xp-role">학부 연구 인턴 · 지도교수 정형섭</p>
-          <p class="xp-text">Landsat 겨울 영상 111장 수집·보정. 가시광과 근적외선 입력을 분리한 Modified U-Net으로 백두산 천지의 얼음 변화 분석</p>
-          <p class="xp-stack"><span>원격탐사</span><span>Landsat · TensorFlow/Keras · Modified U-Net</span></p>
-        <div class="refs"><a href="landsat-lake.html">영상 선별과 라벨 구축 →</a></div></div>
-      </article><article class="xp"><p class="xp-when">2025</p>
-        <div class="xp-body">
-          <h3>자격증 및 어학</h3>
-          
-          <p class="xp-text">SQLD · PMP · ADsP · 토익스피킹 IH</p>
-        </div>
-      </article>
-      
-    </section></main>
+</section><section class="sec" id="education"><header class="sec-head"><h2>Education</h2></header>
+<article class="xp"><p class="xp-when"><time datetime="2020-03">2020.03</time> — <time datetime="2025-08">2025.08</time></p><div class="xp-body"><h3>서울시립대학교</h3><p class="xp-role">B.S.</p><p class="xp-text">주전공 기계정보공학　·　부전공 공간정보공학</p></div></article><article class="xp" id="work-orbit"><p class="xp-when"><time datetime="2025-03">2025.03</time> — <time datetime="2025-06">2025.06</time></p><div class="xp-body"><h3>연세대학교 천문우주학과</h3><p class="xp-role">학부 연구 인턴 · 지도교수 조한철</p><p class="xp-text">이체 궤도 운동 및 쿼터니언 기반 자세 제어 시뮬레이션</p></div></article><article class="xp"><p class="xp-when"><time datetime="2023-07">2023.07</time> — <time datetime="2023-08">2023.08</time></p><div class="xp-body"><h3>서울시립대학교 공간정보공학과 원격탐사 연구실</h3><p class="xp-role">학부 연구 인턴 · 지도교수 정형섭</p><p class="xp-text">Landsat 영상 전처리 및 백두산 천지 결빙 분석용 학습 데이터 구축</p></div></article>
+</section><section class="sec" id="awards"><header class="sec-head"><h2>Awards</h2></header>
+<article class="xp"><p class="xp-when">2026</p><div class="xp-body"><h3>GMTCK</h3><p class="xp-role">인턴 우수 프로젝트 선정</p></div></article><article class="xp"><p class="xp-when">2023</p><div class="xp-body"><h3>전국 자율주행 로봇 레이스</h3><p class="xp-role">전국 1위</p></div></article><article class="xp"><p class="xp-when">2023</p><div class="xp-body"><h3>LH 국토도시데이터 공모전</h3><p class="xp-role">3위</p></div></article><article class="xp"><p class="xp-when">2022</p><div class="xp-body"><h3>Urban Map Archiving</h3><p class="xp-role">1위</p></div></article></section></main>
 
   <footer style="border-top:1px solid var(--line);padding:24px 6vw">
     <div class="footer-inner">

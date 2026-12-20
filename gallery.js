@@ -32,11 +32,16 @@ document.querySelectorAll('.case figure img').forEach(img => {
  const prev=document.querySelector('.pager a:first-child');
  nav.classList.add('case-links');
  list.classList.add('case-list');
- list.textContent='← 프로젝트 목록';
+ function setBackIcon(link){
+   link.setAttribute('aria-label','프로젝트 목록으로 돌아가기');
+   link.classList.add('case-back');
+   link.innerHTML='<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 4.5 8 12l7.5 7.5"/></svg>';
+ }
+ setBackIcon(list);
  nav.prepend(list);
  if(prev?.querySelector('small')){
    prev.href=list.getAttribute('href');
-   prev.textContent='← 프로젝트 목록';
+   setBackIcon(prev);
  }
  const titles={'xycar.html':'Xycar 횡단보도 인식 및 갈림길 주행 제어','bean-inspection.html':'YOLO 기반 생두 결점 탐지 및 선별 공정 개선'};
  document.querySelectorAll('.pager a').forEach(link=>{
@@ -47,9 +52,12 @@ document.querySelectorAll('.case figure img').forEach(img => {
  const css=document.createElement('style');
  css.textContent=`
  body > nav.case-links{justify-content:space-between;gap:12px}
- nav.case-links a.case-list{display:inline-flex;align-items:center;justify-content:center;min-height:44px;white-space:nowrap;padding:8px 14px;border-radius:24px;border:1px solid var(--line-strong);background:var(--bg-raise);color:var(--text);font:600 14px var(--font-body)}
- nav.case-links a.case-list:is(:hover,:focus-visible){color:var(--accent);border-color:var(--accent)}
- nav.case-links a:last-child{margin-left:auto}
+ nav.case-links a.case-back,.pager a.case-back{display:inline-flex;align-items:center;justify-content:center;align-self:center;justify-self:start;width:44px;height:44px;min-width:44px;padding:0;border:none;background:none;box-shadow:none;color:var(--text);opacity:.72;text-decoration:none;transition:opacity .18s ease}
+ a.case-back svg{transition:transform .2s ease}
+ a.case-back:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px;opacity:1}
+ @media(hover:hover){nav.case-links a.case-back:hover,.pager a.case-back:hover{opacity:1}}
+ @media(hover:hover) and (prefers-reduced-motion:no-preference){a.case-back:hover svg{transform:translateX(-3px)}}
+  nav.case-links a:last-child{margin-left:auto}
  @media(min-width:1340px){nav.case-links .case-list{position:fixed;left:clamp(14px,calc(25vw - 312px),56px);top:48%;z-index:4}}
  @media(max-width:1339px){body:has(nav.case-links){overflow-x:clip}body > nav.case-links{position:sticky;top:0;z-index:4;background:var(--bg);padding:10px 0}}
  `;

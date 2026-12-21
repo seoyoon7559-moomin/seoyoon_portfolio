@@ -63,3 +63,15 @@ document.querySelectorAll('.case figure img').forEach(img => {
  `;
  document.head.appendChild(css);
 })();
+
+/* Keep measurements and short technical terms together in prose. */
+(() => {
+ const wrap = value=>value.replace(/(\d) (FPS|km|m|ms|cm|dB|GB|MB|초|분|시간|픽셀|장|건|개|쌍)(?![a-zA-Z])/g,'$1\u00a0$2').replace(/(\d+%?) → (?=\d)/g,'$1\u00a0→\u00a0').replace(/(\d+) × (\d+)/g,'$1\u00a0×\u00a0$2').replace(/ · /g,'\u00a0· ').replace(/\b(Edge Device|Geometric Vision|AI Development|Skip Connections|Top-5 Error|Remote Sensing|Deep Learning|Machine Learning|MobileNet V3|Image Classification|Multi-Scale|Object Context)\b/g,x=>x.replace(/ /g,'\u00a0')).replace(/\b(U-Net|Top-5|Multi-Scale|Overlap-Tile|Encoder-Decoder)\b/g,x=>x.replace(/-/g,'\u2011'));
+ document.querySelectorAll('.case :is(h1,h2,h3,p,dd,li,td,figcaption,.pager a)').forEach(el=>{
+   for(const node of el.childNodes){
+     if(node.nodeType!==Node.TEXT_NODE) continue;
+     const next=wrap(node.data);
+     if(next!==node.data) node.data=next;
+   }
+ });
+})();

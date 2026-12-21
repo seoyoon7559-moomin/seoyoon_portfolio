@@ -474,10 +474,7 @@ svg { display: block; }
 :root[data-theme=day] #solarPanel stop:nth-child(2){stop-color:var(--niagara)}
 :root[data-theme=day] :is(.scene-labels,.scene-small){fill:#173b50;paint-order:stroke;stroke:#f5f9f8;stroke-width:2px}
 :root[data-theme=day] #home .hero-skills{color:var(--text-dim)}
-:root[data-theme=day] #home .hero-project-grid a{border-top:3px solid var(--surf);color:var(--text);text-shadow:0 0 5px var(--bg),0 0 10px var(--bg)}
-:root[data-theme=day] #home .hero-project-grid a:nth-child(1){border-color:var(--niagara)}
-:root[data-theme=day] #home .hero-project-grid a:nth-child(2){border-color:var(--aqua)}
-:root[data-theme=day] #home .hero-project-grid a:nth-child(4){border-color:var(--foam)}
+:root[data-theme=day] #home .hero-project-grid a{border-top:3px solid var(--aqua);color:var(--text);text-shadow:0 0 5px var(--bg),0 0 10px var(--bg)}
 :root[data-theme=day] #home .hero-project-grid a:is(:hover,:focus-visible){color:var(--accent);border-color:var(--accent)}
 :root[data-theme=day] :is(.hero-bottomline,.visual-coordinates,.hero-hint .hint-key,.hero-hint .hint-touch){color:var(--text-dim)}
 :root[data-theme=day] .case .responsibilities li{background:#dceae5;border-color:var(--surf)}

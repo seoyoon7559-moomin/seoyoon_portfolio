@@ -47,3 +47,18 @@ body>nav a:last-child {color:var(--text-dim)}
  .case .labels button {font-size:.78rem;padding:7px}
  .case .responsibilities li {font-size:.86rem;padding:6px 10px}
 }
+
+.case .jump-links{display:flex;flex-wrap:wrap;gap:4px 22px;padding:14px 0;border-bottom:1px solid var(--line);position:static;background:none;width:100%;justify-content:flex-start}
+.case .jump-links a{display:inline-flex;align-items:center;gap:7px;min-height:36px;font:500 .91rem var(--font-body);color:var(--text);text-decoration:none}
+.case .jump-links span,.case .jump-links a:hover{color:var(--accent)}
+.case .jump-links span{font:500 .77rem var(--font-mono)}
+.case section{scroll-margin-top:95px}
+.case .chapter p+p{margin-top:12px}
+.case figure figcaption,.case .chart-note{margin-top:10px;font:400 .91rem/1.65 var(--font-body);color:var(--text-dim)}
+.case figure img[role=button]:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.case .rate{padding:20px;background:var(--bg-raise);border-radius:10px}
+.case .rate div{display:grid;grid-template-columns:3em 1fr 4em;align-items:center;gap:10px;margin:12px 0;font-variant-numeric:tabular-nums}
+.case .rate i{height:12px;background:var(--text-dim);border-radius:2px}
+.case .rate div+div i{background:var(--accent)}
+.case .pager a{min-width:0;max-width:48%;overflow-wrap:anywhere}
+@media(max-width:550px){.case .jump-links{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}.case .jump-links a{font-size:.86rem}.case .pager a{font-size:.87rem}.case .chapter figure{margin-inline:0}}

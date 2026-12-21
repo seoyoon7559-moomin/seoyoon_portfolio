@@ -21,17 +21,22 @@
   color-scheme: dark;
 }
 :root[data-theme="day"] {
-  --bg: #eceef1;
-  --bg-raise: #f8f9fb;
-  --line: #d3d8de;
-  --line-strong: #aeb6c0;
-  --text: #0e1116;
-  --text-dim: #414a56;
-  --text-faint: #5d6672;
-  --accent: #007775;
-  --accent-ink: #f5ffff;
-  --scan: #0d6672;
-  color-scheme: light;
+  --foam:#b5c4a5;
+  --surf:#afc2be;
+  --aqua:#96ced0;
+  --niagara:#678ca6;
+  --bg:#f5f9f8;
+  --bg-raise:#e6efed;
+  --line:#c5d7d5;
+  --line-strong:#829f9f;
+  --text:#152f41;
+  --text-dim:#334f5e;
+  --text-faint:#475f6d;
+  --accent:#245875;
+  --accent-ink:#fff;
+  --scan:#175663;
+  --navy-bar:#e2edeb;
+  color-scheme:light;
 }
 *,
 *::before,
@@ -452,3 +457,32 @@ svg { display: block; }
   .earth-surface,.orbit-ring-a,.orbit-ring-b { animation: none!important; }
   .row:hover .row-title-text { transform: none; }
 }
+
+/* Surf & Turf — light mode */
+:root[data-theme=day] .site-header{border-color:var(--surf);box-shadow:0 3px 18px #244f6410}
+:root[data-theme=day] :is(.site-title,.site-nav>a,.theme-toggle){color:var(--text)}
+:root[data-theme=day] .site-nav>a:is(:hover,[aria-current]){color:var(--accent)}
+:root[data-theme=day] .theme-toggle{background:var(--aqua);border-color:var(--niagara)}
+:root[data-theme=day] .theme-toggle:hover{background:var(--foam)}
+:root[data-theme=day] .orbital-visual{background:radial-gradient(ellipse at 68% 45%,#96ced08c,transparent 58%)}
+:root[data-theme=day] #earthGradient stop:nth-child(1){stop-color:var(--foam)}
+:root[data-theme=day] #earthGradient stop:nth-child(2){stop-color:var(--aqua)}
+:root[data-theme=day] #earthGradient stop:nth-child(3){stop-color:var(--niagara)}
+:root[data-theme=day] #earthGradient stop:nth-child(4){stop-color:#345771}
+:root[data-theme=day] #earthGradient stop:last-child{stop-color:#18374c}
+:root[data-theme=day] #satelliteBody stop:nth-child(2){stop-color:var(--surf)}
+:root[data-theme=day] #solarPanel stop:nth-child(2){stop-color:var(--niagara)}
+:root[data-theme=day] :is(.scene-labels,.scene-small){fill:#173b50;paint-order:stroke;stroke:#f5f9f8;stroke-width:2px}
+:root[data-theme=day] #home .hero-skills{color:var(--text-dim)}
+:root[data-theme=day] #home .hero-project-grid a{border-top:3px solid var(--surf);color:var(--text);text-shadow:0 0 5px var(--bg),0 0 10px var(--bg)}
+:root[data-theme=day] #home .hero-project-grid a:nth-child(1){border-color:var(--niagara)}
+:root[data-theme=day] #home .hero-project-grid a:nth-child(2){border-color:var(--aqua)}
+:root[data-theme=day] #home .hero-project-grid a:nth-child(4){border-color:var(--foam)}
+:root[data-theme=day] #home .hero-project-grid a:is(:hover,:focus-visible){color:var(--accent);border-color:var(--accent)}
+:root[data-theme=day] :is(.hero-bottomline,.visual-coordinates,.hero-hint .hint-key,.hero-hint .hint-touch){color:var(--text-dim)}
+:root[data-theme=day] .case .responsibilities li{background:#dceae5;border-color:var(--surf)}
+:root[data-theme=day] .case .responsibilities li:nth-child(even){background:#d7eeef;border-color:var(--aqua)}
+:root[data-theme=day] .case .jump-links{border-color:var(--surf)}
+:root[data-theme=day] .case .jump-links a:hover{text-decoration:underline;text-underline-offset:4px}
+:root[data-theme=day] .case th{background:#e4ecdc}
+:root[data-theme=day] ::selection{background:var(--aqua);color:#112d40}

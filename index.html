@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=surf1">
+  <link rel="stylesheet" href="style.css?v=aqua2">
 <style>
 .site-header{height:62px;background:transparent;border:0;box-shadow:none;transition:background .3s}
 .site-header.scrolled{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -199,7 +199,13 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
 .study-note dt,.study-note strong{font-weight:600;color:var(--text)}
 .study-archive>summary{cursor:pointer;padding:20px 0;line-height:1.6}
 @media(max-width:620px){.study-note dl{grid-template-columns:1fr;gap:4px}.study-note dd{margin-bottom:12px}}
-</style><style>#education .edu-tasks{display:grid;gap:.35rem;padding-left:1.12rem;margin-top:.85rem;color:var(--text-dim);font-size:.94rem;line-height:1.75;list-style:disc;word-break:keep-all;overflow-wrap:anywhere}#education .edu-tasks li::marker{color:var(--accent);font-size:.7em}#lessons>.study-archive{margin-top:28px;border-top:1px solid var(--line)}</style></head>
+</style><style>#education .edu-tasks{display:grid;gap:.35rem;padding-left:1.12rem;margin-top:.85rem;color:var(--text-dim);font-size:.94rem;line-height:1.75;list-style:disc;word-break:keep-all;overflow-wrap:anywhere}#education .edu-tasks li::marker{color:var(--accent);font-size:.7em}#lessons>.study-archive{margin-top:28px;border-top:1px solid var(--line)}</style><style>
+:root[data-theme=day] #home .hero-project-grid a:any-link,
+:root[data-theme=day] #home .hero-project-grid a:is(:hover,:focus-visible,:active){
+ border-top-color:var(--aqua,#96ced0);transition:color .2s
+}
+:root[data-theme=day] .sec .sec-head{border-bottom-color:var(--aqua,#96ced0)}
+</style></head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <div class="progress-bar" id="scrollProgress" aria-hidden="true"></div>
@@ -468,7 +474,7 @@ dialog summary{cursor:pointer;color:var(--accent);padding-top:14px;border-top:1p
 
 </details></div><div class="skills-list"><h3>Tools</h3><p><b>AI 개발</b>Python · PyTorch · TensorFlow · OpenCV · TensorRT</p><p><b>공간 분석</b>QGIS · ArcGIS · SQL</p></div>
 </section><section class="sec" id="education"><header class="sec-head"><h2>Education</h2></header>
-<article class="xp"><p class="xp-when"><time datetime="2020-03">2020.03</time> — <time datetime="2025-08">2025.08</time></p><div class="xp-body"><h3>서울시립대학교</h3><p class="xp-role">B.S.</p><p class="xp-text">주전공 기계정보공학 · 부전공 공간정보공학</p><ul class="edu-tasks"><li>스마트 모빌리티 설계에서 Xycar 횡단보도 검출 및 신호 기반 경로 선택 로직 공동 구현</li><li>창의공학종합설계에서 MobileNetV2 신발 분류 결과와 온습도 센서 데이터를 연동한 자동 건조 시스템 개발</li></ul></div></article><article class="xp" id="work-orbit"><p class="xp-when"><time datetime="2025-03">2025.03</time> — <time datetime="2025-06">2025.06</time></p><div class="xp-body"><h3>연세대학교 천문우주학과</h3><p class="xp-role">학부 연구 인턴 · 지도교수 조한철</p><ul class="edu-tasks"><li>MATLAB·Simulink 기반 이체 궤도 운동 시뮬레이션 및 시간에 따른 위성 위치 변화 분석</li><li>쿼터니언을 이용한 위성 자세 표현 및 PID 제어기 기반 3축 자세 안정화 시스템 설계</li></ul></div></article><article class="xp"><p class="xp-when"><time datetime="2023-07">2023.07</time> — <time datetime="2023-08">2023.08</time></p><div class="xp-body"><h3>서울시립대학교 공간정보공학과 원격탐사 연구실</h3><p class="xp-role">학부 연구 인턴 · 지도교수 정형섭</p><ul class="edu-tasks"><li>백두산 천지의 겨울철 결빙·융해 분석을 위한 Landsat 7·8 영상 111장 수집 및 전처리</li><li>줄무늬 보정과 구름·결측 영향 검토 후 천지 주변 200 × 200 픽셀 영역 추출 및 융해 영역 수작업 라벨링</li><li>학습용 88장과 시험용 23장 분리 후 학습 데이터 1,672장으로 증강</li><li>RGB·근적외선(NIR) 영상을 분리 입력하는 이중 인코더 U-Net 기반 융해 영역 분할 실험 참여</li></ul></div></article>
+<article class="xp"><div class="xp-body"><h3>서울시립대학교</h3></div><div class="xp-body"><p class="xp-text">주전공 기계정보공학 · 부전공 공간정보공학</p></div></article><article class="xp" id="work-orbit"><p class="xp-when"><time datetime="2025-03">2025.03</time> — <time datetime="2025-06">2025.06</time></p><div class="xp-body"><h3>연세대학교 천문우주학과</h3><p class="xp-role">학부 연구 인턴 · 지도교수 조한철</p><ul class="edu-tasks"><li>MATLAB·Simulink 기반 이체 궤도 운동 시뮬레이션 및 시간에 따른 위성 위치 변화 분석</li><li>쿼터니언을 이용한 위성 자세 표현 및 PID 제어기 기반 3축 자세 안정화 시스템 설계</li></ul></div></article><article class="xp"><p class="xp-when"><time datetime="2023-07">2023.07</time> — <time datetime="2023-08">2023.08</time></p><div class="xp-body"><h3>서울시립대학교 공간정보공학과 원격탐사 연구실</h3><p class="xp-role">학부 연구 인턴 · 지도교수 정형섭</p><ul class="edu-tasks"><li>백두산 천지의 겨울철 결빙·융해 분석을 위한 Landsat 7·8 영상 111장 수집 및 전처리</li><li>줄무늬 보정과 구름·결측 영향 검토 후 천지 주변 200 × 200 픽셀 영역 추출 및 융해 영역 수작업 라벨링</li><li>학습용 88장과 시험용 23장 분리 후 학습 데이터 1,672장으로 증강</li><li>RGB·근적외선(NIR) 영상을 분리 입력하는 이중 인코더 U-Net 기반 융해 영역 분할 실험 참여</li></ul></div></article>
 </section></main>
 
   <footer style="border-top:1px solid var(--line);padding:24px 6vw">

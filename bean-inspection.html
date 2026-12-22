@@ -64,12 +64,12 @@ a{color:inherit;text-decoration:none} a:hover,summary:hover{color:var(--accent)}
  <section class="responsibilities"><h2>담당 역할</h2><ul><li>샘플 촬영</li><li>이미지 정제</li><li>결점 라벨링</li><li>YOLO 학습·검증</li><li>피더 설계 지원</li><li>실험 리포트 자동화</li></ul></section>
  
  
-<section class="chapter" id="part-1"><div><h2>반사광과 실제 결점의 구분</h2><p>반사광이 결점처럼 보이는 조건을 확인하기 위해 같은 유형의 생두를 반복 촬영했다. 원본에서 결점의 윤곽을 구분할 수 있는지 확인했다.</p><ol class="flow"><li><small>01</small>촬영·정제</li><li><small>02</small>결점 라벨링</li><li><small>03</small>오분류 검토</li></ol></div></section>
-<section class="chapter" id="part-2"><div><h2>촬영 품질 관리</h2><p>반사광이나 촬영 각도 때문에 결점을 구분하기 어려운 이미지와 같은 샘플의 중복 이미지를 제외했다.</p></div></section>
-<section class="chapter" id="part-3"><div><h2>결점 라벨링 및 YOLO 학습</h2><p>품종과 결점 유형별로 라벨을 달고 학습용과 검증용으로 나눴다. YOLO 학습 후 오탐과 미탐 사례를 살펴 클래스 불균형과 라벨 오류를 보완했다.</p></div></section>
-<section class="chapter" id="part-4"><div><h2>혼동행렬 기반 오류 분석</h2><p>혼동행렬에서 서로 자주 혼동하는 클래스 쌍을 추렸다. 해당 이미지의 원본을 대조해 반사광과 촬영 각도가 판정에 미친 영향을 검토했다.</p></div></section>
-<section class="chapter" id="part-5"><div><h2>피더 구조 개선과 공정 평가</h2><p>모델 출력과 설비 작동 기록을 비교하고 SolidWorks로 컨베이어와 피더 설계를 지원했다. 피더 구조를 개선한 뒤 생두 낙하 속도가 15% 향상됐고 막힘 오류율은 19.5%p 낮아졌다.</p><figure class="rate"><strong>피더 막힘 오류율</strong><div>개선 전<i></i>25%</div><div>개선 후<i style="width:22%"></i>5.5%</div><figcaption>피더 구조 변경 전후의 설비 오류율</figcaption></figure></div></section>
-<section class="chapter" id="part-6"><div><h2>SQL 연동 실험 리포트</h2><p>모델 성능과 설비 개선 효과를 구분해 비교할 수 있도록 모델 성능, 투입량, 선별 속도, 오류율을 SQL로 연동하고 실험 조건별 집계 리포트를 만들었다.</p></div></section>
+<section class="chapter" id="part-1"><div><h2>반사광과 실제 결점의 구분</h2><p>반사광이 결점처럼 보이는 조건을 확인하기 위해 같은 유형의 생두를 반복 촬영. 원본에서 결점의 윤곽을 구분할 수 있는지 확인.</p><ol class="flow"><li><small>01</small>촬영·정제</li><li><small>02</small>결점 라벨링</li><li><small>03</small>오분류 검토</li></ol></div></section>
+<section class="chapter" id="part-2"><div><h2>촬영 품질 관리</h2><p>반사광이나 촬영 각도 때문에 결점을 구분하기 어려운 이미지와 같은 샘플의 중복 이미지를 제외.</p></div></section>
+<section class="chapter" id="part-3"><div><h2>결점 라벨링 및 YOLO 학습</h2><p>품종과 결점 유형별로 라벨을 달고 학습용과 검증용으로 분리. YOLO 학습 후 오탐과 미탐 사례를 살펴 클래스 불균형과 라벨 오류를 보완.</p></div></section>
+<section class="chapter" id="part-4"><div><h2>혼동행렬 기반 오류 분석</h2><p>혼동행렬에서 서로 자주 혼동하는 클래스 쌍을 선별. 해당 이미지의 원본을 대조해 반사광과 촬영 각도가 판정에 미친 영향을 검토.</p></div></section>
+<section class="chapter" id="part-5"><div><h2>피더 구조 개선과 공정 평가</h2><p>모델 출력과 설비 작동 기록을 비교하고 SolidWorks로 컨베이어와 피더 설계를 지원. 피더 구조를 개선한 뒤 생두 낙하 속도가 15% 향상됐고 막힘 오류율은 19.5%p 감소.</p><figure class="rate"><strong>피더 막힘 오류율</strong><div>개선 전<i></i>25%</div><div>개선 후<i style="width:22%"></i>5.5%</div><figcaption>피더 구조 변경 전후의 설비 오류율</figcaption></figure></div></section>
+<section class="chapter" id="part-6"><div><h2>SQL 연동 실험 리포트</h2><p>모델 성능과 설비 개선 효과를 구분해 비교할 수 있도록 모델 성능, 투입량, 선별 속도, 오류율을 SQL로 연동하고 실험 조건별 집계 리포트를 제작.</p></div></section>
 <section class="tech"><h2>기술 스택과 데이터</h2><table><tbody><tr><th scope="row">입력</th><td>품종과 결점 유형별 생두 사진</td></tr><tr><th scope="row">품질 관리</th><td>반사광 · 촬영 각도 · 중복 이미지 검토</td></tr><tr><th scope="row">객체 탐지</th><td>YOLO · 결점 위치 및 유형 탐지</td></tr><tr><th scope="row">공정 분석</th><td>SolidWorks · SQL</td></tr><tr><th scope="row">모델 평가</th><td>정확도 · 손실 곡선 · 혼동행렬</td></tr></tbody></table></section>
 <footer class="pager"><a href="road-segmentation.html"><small>← PREVIOUS</small>Combining Lightweight Segmentation with Geometric Vision for Edge Device</a><a href="fashion-multilabel.html"><small>NEXT →</small>T.P.O Fashion Prediction</a></footer></main><script>function progress(){document.querySelector('#reading').style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))+')'}
 addEventListener('scroll',progress,{passive:true});progress()
